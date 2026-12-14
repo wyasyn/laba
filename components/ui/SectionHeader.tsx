@@ -31,7 +31,7 @@ export function SectionHeader({ title, subtitle, onSeeAll, variant = "pill", act
       </View>
     );
     return (
-      <View className="items-start px-5">
+      <View className="items-start px-6">
         {onSeeAll ? (
           <PressableScale
             onPress={onSeeAll}
@@ -51,7 +51,7 @@ export function SectionHeader({ title, subtitle, onSeeAll, variant = "pill", act
   }
 
   return (
-    <View className="flex-row items-end justify-between px-5">
+    <View className="flex-row items-end justify-between px-6">
       <View className="flex-1 pr-3">
         <Text className="text-xl font-bold tracking-tight">{title}</Text>
         {subtitle ? (

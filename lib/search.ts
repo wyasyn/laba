@@ -82,12 +82,25 @@ export function languagesOf(s: Station) {
   return s.language
     .split(",")
     .map((l) => l.trim().toLowerCase().replace(/^english .*/, "english"))
+    .map((l) => LANGUAGE_ALIASES[l] ?? l)
     .filter(Boolean);
 }
 
-/** "bahasa indonesia" → "Bahasa Indonesia". */
+/** Short codes and variants in the station data, shown as full names. */
+const LANGUAGE_ALIASES: Record<string, string> = {
+  urd: "urdu",
+  ach: "acholi",
+  nyn: "runyankole",
+  pus: "pashto",
+  ron: "romanian",
+  kur: "kurdish",
+  id: "indonesian",
+  kiswahili: "swahili",
+};
+
+/** "bahasa indonesia" → "Bahasa Indonesia", "urd" → "Urdu". */
 export function languageName(language: string) {
-  return language.replace(/\b\w/g, (c) => c.toUpperCase());
+  return (LANGUAGE_ALIASES[language] ?? language).replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
 function rankBy(stations: Station[], keysOf: (s: Station) => string[], limit: number) {

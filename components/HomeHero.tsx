@@ -489,8 +489,8 @@ const styles = StyleSheet.create({
   },
   content: {
     position: "absolute",
-    left: 20,
-    right: 20,
+    left: 24,
+    right: 24,
     bottom: DOTS_AREA,
   },
   topScrim: {

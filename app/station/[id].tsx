@@ -235,18 +235,18 @@ function TvStation({ station, related, onBack }: StationViewProps) {
       >
         <Animated.View
           entering={enterFromBelow(0)}
-          className="px-5 pt-5"
+          className="px-6 pt-6"
           style={{ width: "100%", maxWidth: 760, alignSelf: "center" }}
         >
-          <View className="flex-row items-start gap-3">
-            <View className="h-14 w-14 overflow-hidden rounded-2xl border border-border">
+          <View className="flex-row items-start gap-4">
+            <View className="h-16 w-16 overflow-hidden rounded-2xl border border-border">
               <StationArtwork station={station} variant="tile" />
             </View>
             <View className="flex-1">
               <Text numberOfLines={2} className="text-[22px] font-bold leading-7 tracking-tight">
                 {station.name}
               </Text>
-              <View className="mt-1.5 flex-row items-center gap-2">
+              <View className="mt-2 flex-row flex-wrap items-center gap-2">
                 <TypePill type="tv" />
                 <View className="flex-row items-center gap-1">
                   <HugeiconsIcon icon={SignalFull02Icon} size={12} color={colors.success} />
@@ -265,17 +265,19 @@ function TvStation({ station, related, onBack }: StationViewProps) {
             <FavouriteButton stationId={station.id} variant="surface" size={20} />
           </View>
 
-          {station.description ? (
-            <Text className="mt-5 text-[15px] leading-[22px] text-text-secondary">
+          {/* Some catalogue entries only repeat their category as the description. */}
+          {station.description &&
+          !station.categories.some((c) => c.toLowerCase() === station.description?.trim().toLowerCase()) ? (
+            <Text className="mt-6 text-[15px] leading-6 text-text-secondary">
               {station.description}
             </Text>
           ) : null}
 
           {station.categories.length > 0 ? (
-            <View className="mt-4 flex-row flex-wrap gap-2">
+            <View className="mt-6 flex-row flex-wrap gap-2.5">
               {station.categories.map((c) => (
-                <View key={c} className="rounded-full border border-border bg-surface px-3 py-1.5">
-                  <Text className="text-xs font-medium capitalize text-text-secondary">{c}</Text>
+                <View key={c} className="rounded-full border border-border bg-surface px-4 py-2">
+                  <Text className="text-[13px] font-medium capitalize text-text-secondary">{c}</Text>
                 </View>
               ))}
             </View>
@@ -283,7 +285,7 @@ function TvStation({ station, related, onBack }: StationViewProps) {
         </Animated.View>
 
         {related.length > 0 ? (
-          <View className="mt-10">
+          <View className="mt-12">
             <CategoryRow index={1} title={t("station.moreLikeThis")} stations={related} />
           </View>
         ) : null}

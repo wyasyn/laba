@@ -27,7 +27,7 @@ interface FilterChipsProps {
 export const FILTER_CHIPS_HEIGHT = 44;
 /** Height of one pill, and of the filter button that sits beside the row. */
 export const CHIP_HEIGHT = 36;
-const GUTTER = 20;
+const GUTTER = 24;
 
 type Frame = { x: number; width: number };
 
@@ -87,7 +87,7 @@ export function FilterChips({
       style={{ flexGrow: trailing ? 1 : 0, flexShrink: 1, height: FILTER_CHIPS_HEIGHT }}
       contentContainerStyle={{
         alignItems: "center",
-        gap: 8,
+        gap: 10,
         paddingHorizontal: trailing ? 0 : GUTTER,
       }}
       onLayout={(e) => setViewport(e.nativeEvent.layout.width)}
@@ -107,7 +107,7 @@ export function FilterChips({
 
   if (!trailing) return rail;
   return (
-    <View className="flex-row items-center gap-2" style={{ marginHorizontal: GUTTER }}>
+    <View className="flex-row items-center gap-2.5" style={{ marginHorizontal: GUTTER }}>
       {rail}
       {trailing}
     </View>

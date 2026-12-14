@@ -30,11 +30,11 @@ interface CategoryRowProps {
 }
 
 const CARD_WIDTH = 148;
-const ROW_HEIGHT = CARD_WIDTH + CARD_META_HEIGHT + 12;
-const CONTENT_CONTAINER_STYLE = { paddingHorizontal: 20, paddingTop: 12 } as const;
+const ROW_HEIGHT = CARD_WIDTH + CARD_META_HEIGHT + 16;
+const CONTENT_CONTAINER_STYLE = { paddingHorizontal: 24, paddingTop: 16 } as const;
 
 function Gap() {
-  return <View style={{ width: 12 }} />;
+  return <View style={{ width: 14 }} />;
 }
 
 function keyExtractor(item: Station) {
@@ -67,7 +67,7 @@ export const CategoryRow = memo(function CategoryRow({
   const remaining = (totalCount ?? 0) - stations.length;
 
   return (
-    <Animated.View entering={enterFromBelow(index)} className="mb-8">
+    <Animated.View entering={enterFromBelow(index)} className="mb-10">
       <SectionHeader
         title={title}
         subtitle={subtitle}
@@ -104,7 +104,7 @@ function SeeAllTile({ title, remaining, onPress }: { title: string; remaining: n
       scaleTo={0.965}
       accessibilityRole="button"
       accessibilityLabel={t("section.seeAllMoreLabel", { title, count: remaining })}
-      containerStyle={{ width: CARD_WIDTH, marginLeft: 12 }}
+      containerStyle={{ width: CARD_WIDTH, marginLeft: 14 }}
     >
       <View
         className="items-center justify-center gap-3 border border-border bg-surface"

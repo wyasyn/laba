@@ -47,7 +47,7 @@ export const SearchBar = memo(
     }));
 
     return (
-      <View className={cn("mx-5 flex-row items-center gap-2", className)}>
+      <View className={cn("mx-6 flex-row items-center gap-2", className)}>
         <Animated.View
           style={shellStyle}
           className={cn("flex-1 flex-row items-center border px-4", compact ? "h-10 rounded-xl" : "h-12 rounded-2xl")}

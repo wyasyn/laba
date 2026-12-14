@@ -1,4 +1,5 @@
 import { PressableScale } from "@/components/ui/PressableScale";
+import { Sheet, SheetOption } from "@/components/ui/Sheet";
 import { Text } from "@/components/ui/Text";
 import { useT } from "@/lib/i18n";
 import { haptic } from "@/lib/motion";
@@ -7,8 +8,7 @@ import { usePlayerStore } from "@/stores/usePlayerStore";
 import { Tick02Icon, Timer02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react-native";
 import { useEffect, useState } from "react";
-import { Modal, Pressable, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { View } from "react-native";
 
 const OPTIONS = [15, 30, 45, 60, 90];
 
@@ -35,7 +35,6 @@ function useNow(active: boolean) {
 /** Pill under the radio controls: sets the sleep timer and counts it down. */
 export function SleepTimerButton() {
   const { colors } = useTheme();
-  const insets = useSafeAreaInsets();
   const sleepUntil = usePlayerStore((s) => s.sleepUntil);
   const setSleepTimer = usePlayerStore((s) => s.setSleepTimer);
   const [open, setOpen] = useState(false);
@@ -72,44 +71,30 @@ export function SleepTimerButton() {
         </Text>
       </PressableScale>
 
-      <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)} statusBarTranslucent>
-        <Pressable
-          className="flex-1 justify-end bg-black/40"
-          onPress={() => setOpen(false)}
-          accessibilityLabel={t("sleep.close")}
-        >
-          <Pressable
-            // Swallow taps on the sheet itself so they don't close it.
-            onPress={() => {}}
-            className="rounded-t-3xl bg-background px-5 pt-5"
-            style={{ paddingBottom: insets.bottom + 16, borderCurve: "continuous" }}
-          >
-            <Text className="text-lg font-bold">{t("sleep.button")}</Text>
-            <Text className="mt-1 text-sm text-text-secondary">{t("sleep.subtitle")}</Text>
-            <View className="mt-4">
-              {OPTIONS.map((minutes) => (
-                <SheetRow key={minutes} label={t("sleep.minutes", { count: minutes })} onPress={() => choose(minutes)} />
-              ))}
-              <SheetRow label={t("sleep.off")} selected={!active} onPress={() => choose(null)} />
-            </View>
-          </Pressable>
-        </Pressable>
-      </Modal>
+      <Sheet
+        visible={open}
+        onClose={() => setOpen(false)}
+        closeLabel={t("sleep.close")}
+        title={t("sleep.button")}
+        subtitle={t("sleep.subtitle")}
+      >
+        <View className="gap-1 px-4 pt-3">
+          {OPTIONS.map((minutes) => (
+            <SheetOption
+              key={minutes}
+              label={t("sleep.minutes", { count: minutes })}
+              onPress={() => choose(minutes)}
+              check={null}
+            />
+          ))}
+          <SheetOption
+            label={t("sleep.off")}
+            selected={!active}
+            onPress={() => choose(null)}
+            check={<HugeiconsIcon icon={Tick02Icon} size={20} color={colors.primary} strokeWidth={2.2} />}
+          />
+        </View>
+      </Sheet>
     </>
-  );
-}
-
-function SheetRow({ label, selected, onPress }: { label: string; selected?: boolean; onPress: () => void }) {
-  const { colors } = useTheme();
-  return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityState={{ selected }}
-      className="flex-row items-center justify-between border-b border-border py-4 active:opacity-60"
-    >
-      <Text className="text-base">{label}</Text>
-      {selected ? <HugeiconsIcon icon={Tick02Icon} size={18} color={colors.primary} /> : null}
-    </Pressable>
   );
 }

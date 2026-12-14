@@ -127,7 +127,7 @@ export function CompactHeader({
       <Animated.View
         pointerEvents="box-none"
         style={contentStyle}
-        className="flex-1 flex-row items-center justify-between px-5"
+        className="flex-1 flex-row items-center justify-between px-6"
       >
         {/* Equal flexible sides keep the title centred whatever sits on the right. */}
         <View className="flex-1" />
@@ -168,7 +168,7 @@ export function LargeTitle({
   });
 
   return (
-    <View style={{ paddingTop: insets.top + COMPACT_BAR_HEIGHT - 4 }} className="px-5 pb-4">
+    <View style={{ paddingTop: insets.top + COMPACT_BAR_HEIGHT - 4 }} className="px-6 pb-5">
       <View className="flex-row items-end justify-between">
         <Animated.View style={[{ transformOrigin: "left bottom" }, style]} className="flex-1 pr-3">
           <Text className="text-[34px] font-bold tracking-tight">{title}</Text>

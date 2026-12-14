@@ -1,4 +1,5 @@
 import { PressableScale } from "@/components/ui/PressableScale";
+import { Sheet } from "@/components/ui/Sheet";
 import { CHIP_HEIGHT } from "@/components/ui/FilterChips";
 import { Text } from "@/components/ui/Text";
 import { useT } from "@/lib/i18n";
@@ -7,6 +8,7 @@ import type { Station } from "@/lib/schemas";
 import {
   countryName,
   languageName,
+  matchesFilters,
   topCountries,
   topLanguages,
   type StationFilters,
@@ -15,8 +17,7 @@ import { useTheme } from "@/lib/useTheme";
 import { FilterHorizontalIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react-native";
 import { useMemo, useState } from "react";
-import { Modal, Pressable, ScrollView, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Pressable, ScrollView, View } from "react-native";
 
 export const NO_FILTERS: StationFilters = { country: null, language: null };
 
@@ -33,12 +34,12 @@ interface StationFilterButtonProps {
  */
 export function StationFilterButton({ stations, value, onChange }: StationFilterButtonProps) {
   const { colors } = useTheme();
-  const insets = useSafeAreaInsets();
   const [open, setOpen] = useState(false);
-  const { t } = useT();
+  const { t, plural } = useT();
 
-  const countries = useMemo(() => topCountries(stations), [stations]);
-  const languages = useMemo(() => topLanguages(stations), [stations]);
+  const countries = useMemo(() => topCountries(stations, 24), [stations]);
+  const languages = useMemo(() => topLanguages(stations, 24), [stations]);
+  const resultCount = useMemo(() => stations.filter((s) => matchesFilters(s, value)).length, [stations, value]);
   const activeCount = (value.country ? 1 : 0) + (value.language ? 1 : 0);
   const active = activeCount > 0;
 
@@ -72,58 +73,62 @@ export function StationFilterButton({ stations, value, onChange }: StationFilter
         ) : null}
       </PressableScale>
 
-      <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)} statusBarTranslucent>
-        <Pressable className="flex-1 justify-end bg-black/40" onPress={() => setOpen(false)} accessibilityLabel={t("filters.close")}>
-          <Pressable
-            onPress={() => {}}
-            className="max-h-[80%] rounded-t-3xl bg-background pt-5"
-            style={{ paddingBottom: insets.bottom + 16, borderCurve: "continuous" }}
+      <Sheet
+        visible={open}
+        onClose={() => setOpen(false)}
+        closeLabel={t("filters.close")}
+        title={t("filters.title")}
+        subtitle={t("filters.subtitle")}
+        headerAction={
+          active ? (
+            <Pressable
+              onPress={() => set(NO_FILTERS)}
+              hitSlop={12}
+              accessibilityRole="button"
+              className="mt-1 rounded-full bg-primary/10 px-3.5 py-1.5 active:opacity-60"
+            >
+              <Text className="text-[13px] font-semibold text-text-secondary">{t("filters.reset")}</Text>
+            </Pressable>
+          ) : null
+        }
+        footer={
+          <PressableScale
+            onPress={() => setOpen(false)}
+            accessibilityRole="button"
+            className="h-14 items-center justify-center rounded-full bg-primary"
           >
-            <View className="flex-row items-center justify-between px-5">
-              <Text className="text-lg font-bold">{t("filters.title")}</Text>
-              {active ? (
-                <Pressable onPress={() => set(NO_FILTERS)} hitSlop={10} accessibilityRole="button">
-                  <Text className="text-[15px] font-semibold text-text-secondary">{t("filters.reset")}</Text>
-                </Pressable>
-              ) : null}
-            </View>
-
-            <ScrollView className="mt-2" contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 8 }}>
-              <Group
-                title={t("filters.country")}
-                anyLabel={t("filters.any")}
-                options={countries}
-                labelOf={countryName}
-                selected={value.country}
-                onSelect={(country) => set({ ...value, country })}
-              />
-              <Group
-                title={t("filters.language")}
-                anyLabel={t("filters.any")}
-                options={languages}
-                labelOf={languageName}
-                selected={value.language}
-                onSelect={(language) => set({ ...value, language })}
-              />
-            </ScrollView>
-
-            <View className="px-5 pt-3">
-              <PressableScale
-                onPress={() => setOpen(false)}
-                accessibilityRole="button"
-                className="items-center rounded-2xl bg-primary py-4"
-              >
-                <Text className="text-[16px] font-semibold" style={{ color: colors.onPrimary }}>
-                  {t("common.done")}
-                </Text>
-              </PressableScale>
-            </View>
-          </Pressable>
-        </Pressable>
-      </Modal>
+            <Text className="text-[16px] font-semibold" style={{ color: colors.onPrimary }}>
+              {plural("filters.show", resultCount)}
+            </Text>
+          </PressableScale>
+        }
+      >
+        <ScrollView contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 24, paddingBottom: 4 }}>
+          <Group
+            title={t("filters.country")}
+            anyLabel={t("filters.any")}
+            options={countries}
+            labelOf={countryName}
+            selected={value.country}
+            onSelect={(country) => set({ ...value, country })}
+          />
+          <View className="my-6 h-px bg-border" />
+          <Group
+            title={t("filters.language")}
+            anyLabel={t("filters.any")}
+            options={languages}
+            labelOf={languageName}
+            selected={value.language}
+            onSelect={(language) => set({ ...value, language })}
+          />
+        </ScrollView>
+      </Sheet>
     </>
   );
 }
+
+/** Options shown before "Show all", so a long list doesn't crowd the sheet. */
+const COLLAPSED = 7;
 
 function Group({
   title,
@@ -140,15 +145,27 @@ function Group({
   selected: string | null;
   onSelect: (value: string | null) => void;
 }) {
+  const { t } = useT();
+  const [expanded, setExpanded] = useState(false);
   if (options.length < 2) return null;
+
+  // Keep the current choice visible even when the list is collapsed.
+  const pinned = selected !== null && options.indexOf(selected) >= COLLAPSED;
+  const visible = expanded ? options : options.slice(0, COLLAPSED);
   const items: { value: string | null; label: string }[] = [
     { value: null, label: anyLabel },
-    ...options.map((o) => ({ value: o, label: labelOf(o) })),
+    ...(pinned && !expanded ? [selected] : []).map((o) => ({ value: o, label: labelOf(o) })),
+    ...visible.map((o) => ({ value: o, label: labelOf(o) })),
   ];
+  const hidden = options.length - COLLAPSED;
+
   return (
-    <View className="mt-4">
-      <Text className="mb-2.5 text-xs font-semibold uppercase tracking-widest text-text-secondary">{title}</Text>
-      <View className="flex-row flex-wrap gap-2">
+    <View>
+      <View className="mb-4 flex-row items-baseline justify-between">
+        <Text className="text-[17px] font-semibold tracking-tight">{title}</Text>
+        <Text className="text-[14px] text-text-secondary">{selected === null ? anyLabel : labelOf(selected)}</Text>
+      </View>
+      <View className="flex-row flex-wrap" style={{ gap: 10 }}>
         {items.map(({ value, label }) => {
           const on = selected === value;
           return (
@@ -159,17 +176,32 @@ function Group({
               accessibilityState={{ selected: on }}
               className={
                 on
-                  ? "rounded-full border border-primary bg-primary px-4 py-2"
-                  : "rounded-full border border-border bg-surface px-4 py-2 active:opacity-60"
+                  ? "h-11 justify-center rounded-full border border-primary bg-primary px-5"
+                  : "h-11 justify-center rounded-full border border-border px-5 active:bg-primary/5"
               }
             >
-              <Text className={on ? "text-[14px] font-semibold text-primary-foreground" : "text-[14px] font-medium"}>
+              <Text className={on ? "text-[15px] font-semibold text-primary-foreground" : "text-[15px] font-medium"}>
                 {label}
               </Text>
             </Pressable>
           );
         })}
       </View>
+      {hidden > 0 ? (
+        <Pressable
+          onPress={() => {
+            haptic.select();
+            setExpanded((e) => !e);
+          }}
+          hitSlop={8}
+          accessibilityRole="button"
+          className="mt-4 self-start py-1 active:opacity-60"
+        >
+          <Text className="text-[14px] font-semibold underline">
+            {expanded ? t("filters.less") : t("filters.more", { count: options.length })}
+          </Text>
+        </Pressable>
+      ) : null}
     </View>
   );
 }

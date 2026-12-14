@@ -156,7 +156,7 @@ export default function SettingsScreen() {
         ) : null}
 
         {/* Capped and centred so rows stay readable on tablets. */}
-        <View style={{ paddingHorizontal: 20, gap: 28, width: "100%", maxWidth: 680, alignSelf: "center" }}>
+        <View style={{ paddingHorizontal: 24, gap: 36, width: "100%", maxWidth: 680, alignSelf: "center" }}>
           <View className="flex-row items-center gap-4">
             <View className="h-16 w-16 items-center justify-center rounded-full bg-primary/15">
               <HugeiconsIcon icon={UserIcon} size={28} color={colors.primary} />
@@ -245,16 +245,16 @@ function Section({ title, plain, children }: { title: string; plain?: boolean; c
   const items = Array.isArray(children) ? children.filter(Boolean) : [children];
   return (
     <View>
-      <Text className="mb-2 ml-1 text-xs font-semibold uppercase tracking-widest text-text-secondary">
+      <Text className="mb-3 ml-1 text-xs font-semibold uppercase tracking-widest text-text-secondary">
         {title}
       </Text>
       {plain ? (
         children
       ) : (
-        <View className="overflow-hidden rounded-2xl border border-border bg-surface" style={{ borderCurve: "continuous" }}>
+        <View className="overflow-hidden rounded-3xl border border-border bg-surface" style={{ borderCurve: "continuous" }}>
           {items.map((child, i) => (
             <View key={i}>
-              {i > 0 ? <View className="ml-[60px] h-px bg-border" /> : null}
+              {i > 0 ? <View className="ml-[62px] h-px bg-border" /> : null}
               {child}
             </View>
           ))}
@@ -282,7 +282,7 @@ function Row({ icon, tint, label, value, onPress }: RowProps) {
   }));
 
   const content = (
-    <Animated.View style={bgStyle} className="flex-row items-center gap-3 px-4 py-3">
+    <Animated.View style={bgStyle} className="min-h-[60px] flex-row items-center gap-3.5 px-4 py-3.5">
       <View style={{ backgroundColor: tint }} className="h-8 w-8 items-center justify-center rounded-[9px]">
         <HugeiconsIcon icon={icon} size={17} color="#FFFFFF" />
       </View>

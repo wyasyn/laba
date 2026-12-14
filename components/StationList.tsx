@@ -35,10 +35,10 @@ interface StationListProps {
 export const LIST_BOTTOM_PADDING = 180;
 
 /** Vertical room for the category rail, including its breathing space. */
-const TABS_SLOT = FILTER_CHIPS_HEIGHT + 20;
+const TABS_SLOT = FILTER_CHIPS_HEIGHT + 24;
 
-const GRID_OUTER = 20;
-const GRID_GAP = 14;
+const GRID_OUTER = 24;
+const GRID_GAP = 16;
 
 /** Two columns on phones, three on small tablets, four on large ones. */
 export function useGridColumns() {
@@ -47,14 +47,14 @@ export function useGridColumns() {
 }
 
 /**
- * Grid cell with even gutters (20 outside, 14 between) and equal card widths
+ * Grid cell with even gutters (24 outside, 16 between) and equal card widths
  * for any column count: each cell pads by its column so the gaps line up.
  */
 export function GridCell({ index, columns, children }: { index: number; columns: number; children: ReactNode }) {
   const column = index % columns;
   const padding = (2 * GRID_OUTER + (columns - 1) * GRID_GAP) / columns;
   const left = GRID_OUTER - column * (padding - GRID_GAP);
-  return <View style={{ paddingLeft: left, paddingRight: padding - left, paddingBottom: 16 }}>{children}</View>;
+  return <View style={{ paddingLeft: left, paddingRight: padding - left, paddingBottom: 24 }}>{children}</View>;
 }
 
 /**

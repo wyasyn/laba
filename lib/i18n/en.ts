@@ -80,6 +80,12 @@ export const en = {
   "filters.open": "Filter by country and language",
   "filters.active": "Filters: {summary}. Change filters",
   "filters.close": "Close filters",
+  "filters.subtitle": "Narrow the list by where a station broadcasts from and the language it speaks.",
+  "filters.show_one": "Show {count} station",
+  "filters.show_other": "Show {count} stations",
+  "filters.more": "Show all {count}",
+  "filters.less": "Show fewer",
+  "language.subtitle": "Choose the language Laba uses.",
 
   // Not found
   "notFound.title": "Page not found",

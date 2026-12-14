@@ -29,11 +29,21 @@ export default function TabLayout() {
 
 function JsTabLayout() {
   const insets = useSafeAreaInsets();
+  const { colors } = useTheme();
   const tabBarHidden = useChromeStore((s) => s.tabBarHidden);
 
   return (
     <View className="flex-1 bg-background">
-      <Tabs tabBar={(props) => <TabBar {...props} />} screenOptions={{ headerShown: false }}>
+      <Tabs
+        tabBar={(props) => <TabBar {...props} />}
+        screenOptions={{
+          headerShown: false,
+          // Tabs cross-fade with a small slide instead of cutting, and each scene
+          // paints the theme background so nothing flashes underneath.
+          animation: "shift",
+          sceneStyle: { backgroundColor: colors.background },
+        }}
+      >
         <Tabs.Screen name="index" />
         <Tabs.Screen name="tv" />
         <Tabs.Screen name="radio" />

@@ -55,12 +55,12 @@ export function EmptyState({
         </View>
       </View>
       <Text className="text-center text-lg font-bold">{title ?? t("empty.title")}</Text>
-      <Text className="mt-2 text-center text-sm leading-5 text-text-secondary">{message ?? t("empty.message")}</Text>
+      <Text className="mt-3 text-center text-[15px] leading-6 text-text-secondary">{message ?? t("empty.message")}</Text>
       {actionLabel && onAction ? (
         <PressableScale
           onPress={onAction}
           accessibilityRole="button"
-          className="mt-6 rounded-full bg-primary px-6 py-3"
+          className="mt-8 rounded-full bg-primary px-7 py-3.5"
         >
           <Text className="font-semibold text-primary-foreground">{actionLabel}</Text>
         </PressableScale>

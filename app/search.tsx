@@ -102,7 +102,7 @@ export default function SearchScreen() {
           />
         </>
       ) : (
-        <Animated.View entering={FadeIn.duration(duration.base)} className="px-5 pt-4">
+        <Animated.View entering={FadeIn.duration(duration.base)} className="px-6 pt-5">
           <Text className="mb-3 text-[12px] font-semibold uppercase tracking-widest text-text-tertiary">
             {t("search.browseByGenre")}
           </Text>

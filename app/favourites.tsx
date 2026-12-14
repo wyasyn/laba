@@ -36,7 +36,7 @@ export default function FavouritesScreen() {
 
   return (
     <View className="flex-1 bg-background">
-      <View style={{ paddingTop: insets.top + 4 }} className="flex-row items-center gap-3 px-4 pb-2">
+      <View style={{ paddingTop: insets.top + 8 }} className="flex-row items-center gap-3 px-5 pb-4">
         <IconButton icon={ArrowLeft01Icon} onPress={() => router.back()} accessibilityLabel={t("common.goBack")} />
         <View className="flex-1">
           <Text className="text-[17px] font-semibold">{t("favourites.title")}</Text>

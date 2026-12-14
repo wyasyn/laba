@@ -130,7 +130,7 @@ export default function HomeScreen() {
             <SkeletonHero height={heroHeight} />
             <View className="mt-8 gap-3">
               <SkeletonTitle />
-              <View className="flex-row gap-3 px-5">
+              <View className="flex-row gap-3.5 px-6">
                 {Array.from({ length: 3 }).map((_, i) => (
                   <View key={i} style={{ width: 148 }}>
                     <SkeletonCard />
@@ -155,13 +155,13 @@ export default function HomeScreen() {
                 <View
                   pointerEvents="box-none"
                   style={{ paddingTop: insets.top, height: barBottom }}
-                  className="flex-row items-center px-5"
+                  className="flex-row items-center px-6"
                 >
                   <Text className="text-[28px] font-bold tracking-tighter text-white">Laba</Text>
                 </View>
               }
             />
-            <View className="mt-6">
+            <View className="mt-10">
               <CategoryRow index={0} title={t("home.jumpBackIn")} headerVariant="inline" stations={personal.jumpBackIn} />
               <BackupInvite hasHistory={personal.jumpBackIn.length > 0} />
               <CategoryRow index={1} title={t("home.forYou")} headerVariant="inline" stations={personal.forYou} />

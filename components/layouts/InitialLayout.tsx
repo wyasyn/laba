@@ -89,9 +89,11 @@ function InitialLayout() {
             gestureDirection: "vertical",
           }}
         />
-        <Stack.Screen name="search" options={{ animation: "fade" }} />
-        <Stack.Screen name="favourites" options={{ animation: "slide_from_right" }} />
-        <Stack.Screen name="account" options={{ animation: "slide_from_right" }} />
+        <Stack.Screen name="search" options={{ animation: "fade_from_bottom" }} />
+        {/* ios_from_right slides the new screen in with a parallax on the old
+            one, smoother than the stock Android slide. */}
+        <Stack.Screen name="favourites" options={{ animation: "ios_from_right", gestureEnabled: true }} />
+        <Stack.Screen name="account" options={{ animation: "ios_from_right", gestureEnabled: true }} />
       </Stack>
       <OfflineBanner />
     </View>

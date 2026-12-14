@@ -75,6 +75,12 @@ export const lg: Partial<Record<MessageKey, string>> = {
   "filters.open": "Sengejja ng'okozesa ensi n'olulimi",
   "filters.active": "Ebisengejja: {summary}. Kyusa",
   "filters.close": "Ggalawo ebisengejja",
+  "filters.subtitle": "Kendeeza olukalala ng'okozesa ensi ne olulimi lwa siteegi.",
+  "filters.show_one": "Laga siteegi {count}",
+  "filters.show_other": "Laga siteegi {count}",
+  "filters.more": "Laga zonna {count}",
+  "filters.less": "Laga ntono",
+  "language.subtitle": "Londa olulimi Laba lw'ekozesa.",
 
   "notFound.title": "Olupapula terulabise",
   "notFound.message": "Olupapula luno terubeera mu app.",

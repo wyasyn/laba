@@ -47,7 +47,7 @@ export default function AccountScreen() {
 
   return (
     <KeyboardAvoidingView className="flex-1 bg-background" behavior={Platform.OS === "ios" ? "padding" : undefined}>
-      <View style={{ paddingTop: insets.top + 4 }} className="flex-row items-center gap-3 px-4 pb-2">
+      <View style={{ paddingTop: insets.top + 8 }} className="flex-row items-center gap-3 px-5 pb-4">
         <IconButton icon={ArrowLeft01Icon} onPress={() => router.back()} accessibilityLabel={t("common.goBack")} />
         <Text className="flex-1 text-[17px] font-semibold">{t("account.title")}</Text>
       </View>
@@ -58,7 +58,7 @@ export default function AccountScreen() {
         contentContainerStyle={{
           flexGrow: 1,
           justifyContent: "center",
-          paddingHorizontal: 20,
+          paddingHorizontal: 24,
           paddingTop: 16,
           paddingBottom: insets.bottom + HEADER_HEIGHT,
         }}

@@ -72,6 +72,12 @@ export const sw: Partial<Record<MessageKey, string>> = {
   "filters.open": "Chuja kwa nchi na lugha",
   "filters.active": "Vichujio: {summary}. Badilisha vichujio",
   "filters.close": "Funga vichujio",
+  "filters.subtitle": "Punguza orodha kwa nchi kituo kinapotangaza na lugha yake.",
+  "filters.show_one": "Onyesha kituo {count}",
+  "filters.show_other": "Onyesha vituo {count}",
+  "filters.more": "Onyesha zote {count}",
+  "filters.less": "Onyesha chache",
+  "language.subtitle": "Chagua lugha ya kutumia katika Laba.",
 
   "notFound.title": "Ukurasa haupatikani",
   "notFound.message": "Skrini hii haipo kwenye programu.",

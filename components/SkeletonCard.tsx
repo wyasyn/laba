@@ -36,7 +36,7 @@ export function SkeletonHero({ height }: { height: number }) {
 /** Placeholder for a section title row. */
 export function SkeletonTitle() {
   return (
-    <View className="gap-2 px-5">
+    <View className="gap-2 px-6">
       <Skeleton style={{ width: 140, height: 18, borderRadius: 6 }} />
     </View>
   );
