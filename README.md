@@ -11,7 +11,7 @@
 [![Platforms](https://img.shields.io/badge/platforms-iOS%20%7C%20Android%20%7C%20Web-lightgrey)]()
 [![License](https://img.shields.io/badge/license-MIT-green)]()
 
-<img src="assets/screenshots/home.png" alt="Laba home screen" width="280" />
+<img src="assets/screenshots/home-dark.webp" alt="Laba home screen" width="280" />
 
 </div>
 
@@ -29,13 +29,17 @@ Targets **iOS**, **Android**, and **Web** from a single Expo codebase.
 
 ## Screenshots
 
-| Home | Settings |
+| Home (light) | Home (dark) |
 | :---: | :---: |
-| <img src="assets/screenshots/home.png" width="260" /> | <img src="assets/screenshots/settings.png" width="260" /> |
-| **TV — Browse** | **TV — Detail & Player** |
-| <img src="assets/screenshots/list-tv.png" width="260" /> | <img src="assets/screenshots/detail-tv.png" width="260" /> |
-| **Radio — Browse** | **Radio — Detail & Player** |
-| <img src="assets/screenshots/list-radio.png" width="260" /> | <img src="assets/screenshots/detail-radio.png" width="260" /> |
+| <img src="assets/screenshots/home-light.webp" width="260" /> | <img src="assets/screenshots/home-dark.webp" width="260" /> |
+| **TV: browse** | **TV: live player** |
+| <img src="assets/screenshots/tv-light.webp" width="260" /> | <img src="assets/screenshots/player-tv-dark.webp" width="260" /> |
+| **Radio: browse** | **Radio: now playing** |
+| <img src="assets/screenshots/radio-dark.webp" width="260" /> | <img src="assets/screenshots/player-radio-dark.webp" width="260" /> |
+| **Filters** | **Settings** |
+| <img src="assets/screenshots/filters-light.webp" width="260" /> | <img src="assets/screenshots/settings-light.webp" width="260" /> |
+
+A short demo video of the app is on the [landing page](https://laba.yasinwalum.com/#demo).
 
 ---
 
