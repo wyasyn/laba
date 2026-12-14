@@ -27,5 +27,10 @@ jobs:
         with:
           folder: docs
           branch: gh-pages
-          clean: false
+          # Remove files deleted from docs/, but keep what lives only on
+          # gh-pages: the custom domain and the nightly stations.json.
+          clean: true
+          clean-exclude: |
+            CNAME
+            stations.json
           commit-message: "chore: update docs site [skip ci]"
