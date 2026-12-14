@@ -1,0 +1,204 @@
+---
+layout: base
+title: Laba | Live TV and radio, Uganda first
+description: Free-to-air live TV and radio in one app. Ugandan stations first, plus trusted channels from around the world. Free on Android.
+---
+{% assign shots = '/assets/screenshots/' | relative_url %}
+
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="kicker">Live TV &amp; radio</p>
+      <h1 class="display"><span class="soft">Uganda's stations,</span><br>live in your pocket<span class="dot" aria-hidden="true"></span></h1>
+      <p>Watch free-to-air TV and listen to live radio in one clean app. Ugandan broadcasters first, plus a hand-picked mix from around the world.</p>
+    </div>
+    <div class="hero-phone">
+      <div class="phone"><img src="{{ shots }}home-dark.webp" alt="Laba home screen in dark mode with featured stations"></div>
+    </div>
+    <div class="hero-side">
+      <div class="stats">
+        <div><small>Stations</small><strong>900+</strong></div>
+        <div><small>Languages</small><strong>3</strong></div>
+        <div><small>Price</small><strong>Free</strong></div>
+      </div>
+      <p>No sign-up needed. Open the app, pick a station and press play.</p>
+      <p class="label">Download now on</p>
+      {% include play-button.html %}
+    </div>
+  </div>
+</section>
+
+<!-- Feature tiles -->
+<div class="tiles" id="features">
+  <div class="tile light">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="m8 21 1-3m7 3-1-3M9 2l3 4 3-4"/></svg>
+    <h3>Live TV</h3>
+    <p>News, sport, music and faith channels streaming live, with picture-in-picture and full screen.</p>
+  </div>
+  <div class="tile red">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="3"/><circle cx="15.5" cy="14" r="2.5"/><path d="M7 12h3M7 16h3M6 8l11-5"/></svg>
+    <h3>Live radio</h3>
+    <p>FM stations that keep playing in the background, on the lock screen and in the car.</p>
+  </div>
+  <div class="tile mist">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z"/></svg>
+    <h3>Made for you</h3>
+    <p>Save favourites and get suggestions that learn what you watch, right on your device.</p>
+  </div>
+  <div class="tile dark">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3Z"/></svg>
+    <h3>Your language</h3>
+    <p>Use Laba in English, Kiswahili or Luganda, and filter stations by country and language.</p>
+  </div>
+</div>
+
+<!-- How it works -->
+<section id="how">
+  <div class="wrap center">
+    <h2 class="h2"><span class="soft on-light">How it</span> works</h2>
+    <p class="lede">From install to live in under a minute. No account, no subscription.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h3>Install Laba</h3>
+        <p>Get the app free from Google Play on your Android phone or tablet.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3>Pick a station</h3>
+        <p>Browse TV and radio, search by name, or filter by category, country and language.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h3>Watch and listen</h3>
+        <p>Press play. Save the ones you love, and sign in only if you want them on every device.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Video -->
+<section class="demo" id="demo">
+  <div class="wrap demo-grid">
+    <div class="phone phone-video">
+      <video src="{{ '/assets/video/laba-demo.mp4' | relative_url }}" poster="{{ '/assets/video/laba-demo-poster.jpg' | relative_url }}" autoplay muted loop playsinline preload="metadata" aria-label="Laba in use: browsing home, opening a live TV channel and playing a radio station"></video>
+    </div>
+    <div>
+      <p class="kicker">See it in action</p>
+      <h2 class="h2"><span class="soft on-light">Tap once,</span><br>you're live</h2>
+      <p class="lede">Scroll your home screen, jump into a TV channel and switch to the radio, all in a few seconds. This is the real app, recorded live.</p>
+      <ul class="ticks">
+        <li>Live TV starts playing straight from the station page</li>
+        <li>Radio shows the song on air and keeps going in the background</li>
+        <li>Pick up where you left off from Jump back in</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-top">
+      <div>
+        <p class="kicker">Why Laba</p>
+        <h2 class="h2"><span class="soft on-light">Less searching,</span><br>more listening</h2>
+      </div>
+      <div>
+        <p>Finding a working stream for your favourite Ugandan station used to mean dead links and pop-up-heavy websites. Laba puts them all in one place, with a player that just works.</p>
+        <p>Stations are kept fresh by an automated pipeline that checks every stream before an update ships. If a stream drops while you listen, Laba reconnects on its own and picks up again after a phone call.</p>
+        <p>Laba does not host any broadcasts. It connects you straight to each station's own stream.</p>
+      </div>
+    </div>
+    <div class="about-bottom">
+      <div class="bubbles" aria-label="Laba in numbers">
+        <div class="bubble b1"><strong>900+</strong><small>Live stations</small></div>
+        <div class="bubble b2"><strong>770+</strong><small>Radio stations</small></div>
+        <div class="bubble b3"><strong>3</strong><small>App languages</small></div>
+        <div class="bubble b4"><strong>130+</strong><small>TV channels</small></div>
+      </div>
+      <div class="duo">
+        <div class="phone"><img src="{{ shots }}tv-light.webp" alt="TV channel list in light mode" loading="lazy"></div>
+        <div class="phone"><img src="{{ shots }}player-radio-dark.webp" alt="Radio player showing the song now playing" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="gallery" id="screens">
+  <div class="wrap center">
+    <h2 class="h2"><span class="soft">Light or dark,</span><br>it looks the part</h2>
+    <p class="lede">A calm, clutter-free design with a theme for day and night.</p>
+  </div>
+  <div class="fan">
+    <div class="phone"><img src="{{ shots }}radio-dark.webp" alt="Radio station list in dark mode" loading="lazy"></div>
+    <div class="phone"><img src="{{ shots }}filters-light.webp" alt="Filters for category, country and language" loading="lazy"></div>
+    <div class="phone"><img src="{{ shots }}home-light.webp" alt="Laba home screen in light mode" loading="lazy"></div>
+    <div class="phone"><img src="{{ shots }}player-tv-dark.webp" alt="Live TV playing in the station screen" loading="lazy"></div>
+    <div class="phone"><img src="{{ shots }}settings-light.webp" alt="Settings with theme, language and sleep timer" loading="lazy"></div>
+  </div>
+  <div class="wrap caps">
+    <span>Home</span><span>TV &amp; radio</span><span>Filters</span><span>Players</span><span>Settings</span>
+  </div>
+</section>
+
+<!-- Everything else -->
+<section class="more">
+  <div class="wrap center">
+    <h2 class="h2"><span class="soft on-light">Small touches,</span><br>big difference</h2>
+    <p class="lede">The details that make Laba a pleasure to use every day.</p>
+  </div>
+  <div class="wrap grid">
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+      <h3>Now playing</h3><p>See the song a station is playing, in the player and on the lock screen.</p>
+    </div>
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></div>
+      <h3>Sleep timer</h3><p>Fall asleep to the radio. It fades out and stops after 15 to 90 minutes.</p>
+    </div>
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><rect x="12" y="12" width="7" height="5" rx="1"/></svg></div>
+      <h3>Picture-in-picture</h3><p>Keep a channel playing in a small window while you use other apps.</p>
+    </div>
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18M5 11l2-5h10l2 5M5 11v6h14v-6M7 17v2m10-2v2"/><circle cx="8" cy="14" r=".5"/><circle cx="16" cy="14" r=".5"/></svg></div>
+      <h3>Android Auto</h3><p>Browse and play your radio stations safely from the car screen.</p>
+    </div>
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4m0-11-6.8 4"/></svg></div>
+      <h3>Share stations</h3><p>Send a link to a station. It opens straight in Laba for anyone who has it.</p>
+    </div>
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 0 1 0 9Z"/></svg></div>
+      <h3>Optional sync</h3><p>Sign in with Google or email to back up favourites across your devices.</p>
+    </div>
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r=".8"/></svg></div>
+      <h3>Weak-network ready</h3><p>Station lists are cached, so browsing keeps working on a slow connection.</p>
+    </div>
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></div>
+      <h3>Phones and tablets</h3><p>Station grids adapt to bigger screens and landscape.</p>
+    </div>
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></svg></div>
+      <h3>Report a problem</h3><p>Tell us about a broken stream straight from the station screen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-copy">
+      <h2 class="display"><span class="soft">Press play on</span><br>Uganda<span class="red">.</span></h2>
+      <p>Laba is free on Android phones and tablets. Install it now and be watching in seconds.</p>
+      <p class="label">Download now on</p>
+      {% include play-button.html %}
+    </div>
+    <div class="phone"><img src="{{ shots }}player-tv-light.webp" alt="Live TV station screen in light mode" loading="lazy"></div>
+  </div>
+</section>
