@@ -1,0 +1,27 @@
+rules_version = '2';
+
+// One document per signed-in user: what the app syncs between their devices.
+// Only the owner can read, write or delete it; nobody can list the collection.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+
+      // Generous caps so a buggy or hostile client cannot store huge documents,
+      // and the server clock decides which copy is newer.
+      function validProfile(data) {
+        return data.keys().hasOnly(['favourites', 'recents', 'taste', 'updatedAt'])
+          && data.favourites is list && data.favourites.size() <= 1000
+          && data.recents is list && data.recents.size() <= 100
+          && data.taste is map
+          && data.taste.stations is map && data.taste.stations.size() <= 2000
+          && data.updatedAt == request.time;
+      }
+
+      allow get, delete: if isOwner();
+      allow create, update: if isOwner() && validProfile(request.resource.data);
+    }
+  }
+}

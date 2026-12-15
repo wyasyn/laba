@@ -3,7 +3,6 @@ import { OfflineBanner } from "@/components/OfflineBanner";
 import { watchCarLibrary } from "@/lib/carSync";
 import { watchCloudSync } from "@/lib/cloudSync";
 import { watchListening } from "@/lib/listenTracker";
-import { watchSessionRefresh } from "@/lib/supabase";
 import { setupTrackPlayer } from "@/lib/trackPlayerSetup";
 import { useTheme, useThemeVars } from "@/lib/useTheme";
 import { VideoWarmup } from "@/lib/utils";
@@ -58,7 +57,6 @@ function InitialLayout() {
   // Sync first, so it sees the session that watchAuth reports.
   useEffect(() => watchCloudSync(), []);
   useEffect(() => watchAuth(), []);
-  useEffect(() => watchSessionRefresh(), []);
 
   // Fonts are embedded natively (expo-font config plugin), so the only things
   // worth holding the splash for are the theme and the first route decision.

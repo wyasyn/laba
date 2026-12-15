@@ -1,7 +1,7 @@
 import { IconButton } from "@/components/ui/IconButton";
 import { PressableScale } from "@/components/ui/PressableScale";
 import { Text } from "@/components/ui/Text";
-import { t as translateNow, useT, type MessageKey } from "@/lib/i18n";
+import { useT, type MessageKey } from "@/lib/i18n";
 import { haptic } from "@/lib/motion";
 import { useTheme } from "@/lib/useTheme";
 import { useAuthStore, type AuthFailure } from "@/stores/useAuthStore";
@@ -17,14 +17,16 @@ import { HugeiconsIcon } from "@hugeicons/react-native";
 import { useRouter } from "expo-router";
 import { useState, type ComponentProps, type ReactNode } from "react";
 import Svg, { Path } from "react-native-svg";
-import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, ScrollView, TextInput, View } from "react-native";
+import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 type IconSvg = ComponentProps<typeof HugeiconsIcon>["icon"];
 
 const FAILURE_MESSAGES: Record<Exclude<AuthFailure, "cancelled">, MessageKey> = {
   network: "account.errorNetwork",
-  invalidCode: "account.errorInvalidCode",
+  wrongCredentials: "account.errorWrongCredentials",
+  emailInUse: "account.errorEmailInUse",
+  weakPassword: "account.errorWeakPassword",
   rateLimited: "account.errorRateLimited",
   playServices: "account.errorPlayServices",
   generic: "account.errorGeneric",
@@ -33,6 +35,9 @@ const FAILURE_MESSAGES: Record<Exclude<AuthFailure, "cancelled">, MessageKey> = 
 function failureMessage(failure: AuthFailure | null): MessageKey | null {
   return failure && failure !== "cancelled" ? FAILURE_MESSAGES[failure] : null;
 }
+
+/** Firebase's own minimum. */
+const MIN_PASSWORD = 6;
 
 /** Back button row under the status bar. */
 const HEADER_HEIGHT = 56;
@@ -81,18 +86,21 @@ function SignedOut() {
   const { t } = useT();
   const { colors } = useTheme();
   const signInWithGoogle = useAuthStore((s) => s.signInWithGoogle);
-  const sendEmailCode = useAuthStore((s) => s.sendEmailCode);
-  const verifyEmailCode = useAuthStore((s) => s.verifyEmailCode);
+  const signInWithPassword = useAuthStore((s) => s.signInWithPassword);
+  const createAccount = useAuthStore((s) => s.createAccount);
+  const sendPasswordReset = useAuthStore((s) => s.sendPasswordReset);
 
+  const [mode, setMode] = useState<"signIn" | "create">("signIn");
   const [email, setEmail] = useState("");
-  const [code, setCode] = useState("");
-  const [codeSentTo, setCodeSentTo] = useState<string | null>(null);
-  const [busy, setBusy] = useState<"google" | "email" | "code" | null>(null);
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState<"google" | "password" | "reset" | null>(null);
   const [error, setError] = useState<MessageKey | null>(null);
+  const [resetSentTo, setResetSentTo] = useState<string | null>(null);
 
-  const run = async (kind: "google" | "email" | "code", action: () => Promise<AuthFailure | null>) => {
+  const run = async (kind: "google" | "password" | "reset", action: () => Promise<AuthFailure | null>) => {
     setBusy(kind);
     setError(null);
+    setResetSentTo(null);
     const failure = await action();
     setBusy(null);
     setError(failureMessage(failure));
@@ -102,13 +110,18 @@ function SignedOut() {
 
   const trimmedEmail = email.trim().toLowerCase();
   const emailValid = EMAIL_PATTERN.test(trimmedEmail);
+  const canSubmit = emailValid && password.length >= MIN_PASSWORD && busy === null;
 
-  const sendCode = async () => {
-    const failure = await run("email", () => sendEmailCode(trimmedEmail));
-    if (!failure) {
-      setCodeSentTo(trimmedEmail);
-      setCode("");
-    }
+  const submit = () => {
+    if (!canSubmit) return;
+    void run("password", () =>
+      mode === "create" ? createAccount(trimmedEmail, password) : signInWithPassword(trimmedEmail, password),
+    );
+  };
+
+  const resetPassword = async () => {
+    const failure = await run("reset", () => sendPasswordReset(trimmedEmail));
+    if (!failure) setResetSentTo(trimmedEmail);
   };
 
   return (
@@ -121,81 +134,78 @@ function SignedOut() {
         <Text className="text-center text-[15px] leading-[22px] text-text-secondary">{t("account.pitchBody")}</Text>
       </View>
 
-      {codeSentTo === null ? (
-        <>
-          <ActionButton
-            leading={<GoogleLogo />}
-            label={t("account.google")}
-            busy={busy === "google"}
+      <ActionButton
+        leading={<GoogleLogo />}
+        label={t("account.google")}
+        busy={busy === "google"}
+        disabled={busy !== null}
+        onPress={() => void run("google", signInWithGoogle)}
+        variant="primary"
+      />
+
+      <View className="flex-row items-center gap-3">
+        <View className="h-px flex-1 bg-border" />
+        <Text className="text-[13px] text-text-tertiary">{t("account.or")}</Text>
+        <View className="h-px flex-1 bg-border" />
+      </View>
+
+      <View className="gap-3">
+        <Field
+          value={email}
+          onChangeText={setEmail}
+          placeholder={t("account.emailPlaceholder")}
+          keyboardType="email-address"
+          autoComplete="email"
+          textContentType="emailAddress"
+          returnKeyType="next"
+        />
+        <Field
+          value={password}
+          onChangeText={setPassword}
+          placeholder={t("account.passwordPlaceholder")}
+          secureTextEntry
+          autoComplete={mode === "create" ? "new-password" : "current-password"}
+          textContentType={mode === "create" ? "newPassword" : "password"}
+          returnKeyType="go"
+          onSubmitEditing={submit}
+        />
+        {mode === "create" ? (
+          <Text className="px-1 text-xs text-text-tertiary">{t("account.passwordHint")}</Text>
+        ) : null}
+        <ActionButton
+          icon={Mail01Icon}
+          label={mode === "create" ? t("account.createAccount") : t("account.signIn")}
+          busy={busy === "password"}
+          disabled={!canSubmit}
+          onPress={submit}
+        />
+        <View className="flex-row flex-wrap justify-center gap-x-6 gap-y-2 pt-1">
+          <LinkButton
+            label={mode === "create" ? t("account.switchToSignIn") : t("account.switchToCreate")}
             disabled={busy !== null}
-            onPress={() => void run("google", signInWithGoogle)}
-            variant="primary"
+            onPress={() => {
+              setMode(mode === "create" ? "signIn" : "create");
+              setError(null);
+              setResetSentTo(null);
+            }}
           />
-
-          <View className="flex-row items-center gap-3">
-            <View className="h-px flex-1 bg-border" />
-            <Text className="text-[13px] text-text-tertiary">{t("account.or")}</Text>
-            <View className="h-px flex-1 bg-border" />
-          </View>
-
-          <View className="gap-3">
-            <Field
-              value={email}
-              onChangeText={setEmail}
-              placeholder={t("account.emailPlaceholder")}
-              keyboardType="email-address"
-              autoComplete="email"
-              textContentType="emailAddress"
-              onSubmitEditing={() => emailValid && void sendCode()}
-            />
-            <ActionButton
-              icon={Mail01Icon}
-              label={t("account.sendCode")}
-              busy={busy === "email"}
-              disabled={!emailValid || busy !== null}
-              onPress={() => void sendCode()}
-            />
-          </View>
-        </>
-      ) : (
-        <View className="gap-3">
-          <Text className="text-center text-[15px] text-text-secondary">
-            {t("account.codeSent", { email: codeSentTo })}
-          </Text>
-          <Field
-            value={code}
-            onChangeText={(v) => setCode(v.replace(/\D/g, ""))}
-            placeholder={t("account.codePlaceholder")}
-            keyboardType="number-pad"
-            autoComplete="one-time-code"
-            textContentType="oneTimeCode"
-            maxLength={10}
-            autoFocus
-            center
-          />
-          <ActionButton
-            label={t("account.verify")}
-            busy={busy === "code"}
-            disabled={code.length < 6 || busy !== null}
-            onPress={() => void run("code", () => verifyEmailCode(codeSentTo, code))}
-            variant="primary"
-          />
-          <View className="flex-row justify-center gap-6 pt-1">
+          {mode === "signIn" ? (
             <LinkButton
-              label={t("account.changeEmail")}
-              onPress={() => {
-                setCodeSentTo(null);
-                setError(null);
-              }}
+              label={t("account.forgotPassword")}
+              disabled={!emailValid || busy !== null}
+              onPress={() => void resetPassword()}
             />
-            <LinkButton label={t("account.resend")} disabled={busy !== null} onPress={() => void sendCode()} />
-          </View>
+          ) : null}
         </View>
-      )}
+      </View>
 
       {error ? (
         <Text accessibilityLiveRegion="polite" className="text-center text-[14px] text-red-500">
           {t(error)}
+        </Text>
+      ) : resetSentTo ? (
+        <Text accessibilityLiveRegion="polite" className="text-center text-[14px] text-text-secondary">
+          {t("account.resetSent", { email: resetSentTo })}
         </Text>
       ) : null}
 
@@ -213,22 +223,23 @@ function SignedIn() {
   const signOut = useAuthStore((s) => s.signOut);
   const deleteAccount = useAuthStore((s) => s.deleteAccount);
   const [busy, setBusy] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<MessageKey | null>(null);
 
-  const confirmDelete = () => {
-    Alert.alert(translateNow("account.deleteConfirmTitle"), translateNow("account.deleteConfirmMessage"), [
-      { text: translateNow("common.cancel"), style: "cancel" },
-      {
-        text: translateNow("account.deleteAction"),
-        style: "destructive",
-        onPress: async () => {
-          setBusy(true);
-          const failure = await deleteAccount();
-          setBusy(false);
-          if (failure) Alert.alert(translateNow("account.errorGeneric"));
-          else router.back();
-        },
-      },
-    ]);
+  const usesPassword = user?.provider === "password";
+
+  const confirmDelete = async () => {
+    setBusy(true);
+    setError(null);
+    const failure = await deleteAccount(usesPassword ? password : undefined);
+    setBusy(false);
+    if (!failure) {
+      haptic.success();
+      router.back();
+      return;
+    }
+    setError(failureMessage(failure));
   };
 
   return (
@@ -259,16 +270,54 @@ function SignedIn() {
         <Text className="text-center text-xs text-text-tertiary">{t("account.signOutNote")}</Text>
       </View>
 
-      <View className="mt-6">
-        <ActionButton
-          icon={Delete02Icon}
-          label={t("account.delete")}
-          busy={busy}
-          disabled={busy}
-          onPress={confirmDelete}
-          variant="danger"
-        />
-      </View>
+      {confirming ? (
+        <View className="mt-6 gap-3 rounded-2xl border border-red-500/40 p-4">
+          <Text className="text-[16px] font-semibold">{t("account.deleteConfirmTitle")}</Text>
+          <Text className="text-[14px] leading-[20px] text-text-secondary">{t("account.deleteConfirmMessage")}</Text>
+          {usesPassword ? (
+            <>
+              <Text className="text-[14px] text-text-secondary">{t("account.deletePasswordPrompt")}</Text>
+              <Field
+                value={password}
+                onChangeText={setPassword}
+                placeholder={t("account.passwordPlaceholder")}
+                secureTextEntry
+                autoComplete="current-password"
+                textContentType="password"
+                autoFocus
+              />
+            </>
+          ) : (
+            <Text className="text-[14px] text-text-secondary">{t("account.deleteGoogleNote")}</Text>
+          )}
+          {error ? (
+            <Text accessibilityLiveRegion="polite" className="text-[14px] text-red-500">
+              {t(error)}
+            </Text>
+          ) : null}
+          <ActionButton
+            icon={Delete02Icon}
+            label={t("account.deleteAction")}
+            busy={busy}
+            disabled={busy || (usesPassword && password.length === 0)}
+            onPress={() => void confirmDelete()}
+            variant="danger"
+          />
+          <ActionButton
+            label={t("common.cancel")}
+            disabled={busy}
+            onPress={() => {
+              setConfirming(false);
+              setPassword("");
+              setError(null);
+            }}
+          />
+        </View>
+      ) : (
+        <View className="mt-6">
+          <ActionButton icon={Delete02Icon} label={t("account.delete")} onPress={() => setConfirming(true)} variant="danger" />
+        </View>
+      )}
     </View>
   );
 }

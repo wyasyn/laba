@@ -1,14 +1,37 @@
-import { supabase } from "@/lib/supabase";
+import { auth, db, USERS_COLLECTION } from "@/lib/firebase";
+import {
+  createUserWithEmailAndPassword,
+  deleteUser,
+  EmailAuthProvider,
+  GoogleAuthProvider,
+  onAuthStateChanged,
+  reauthenticateWithCredential,
+  sendPasswordResetEmail,
+  signInWithCredential,
+  signInWithEmailAndPassword,
+  signOut as firebaseSignOut,
+  type User,
+} from "@firebase/auth";
 import { GoogleSignin, isErrorWithCode, isSuccessResponse, statusCodes } from "@react-native-google-signin/google-signin";
-import type { AuthError } from "@supabase/supabase-js";
+import { deleteDoc, doc } from "firebase/firestore";
 import { create } from "zustand";
 
 /** Why a sign-in step failed, for the Account screen to explain. */
-export type AuthFailure = "cancelled" | "network" | "invalidCode" | "rateLimited" | "playServices" | "generic";
+export type AuthFailure =
+  | "cancelled"
+  | "network"
+  | "wrongCredentials"
+  | "emailInUse"
+  | "weakPassword"
+  | "rateLimited"
+  | "playServices"
+  | "generic";
 
 export interface AccountUser {
   id: string;
   email: string | null;
+  /** How the account signs in, which decides how deletion confirms who it is. */
+  provider: "google" | "password";
 }
 
 interface AuthStore {
@@ -17,13 +40,17 @@ interface AuthStore {
   user: AccountUser | null;
   /** Last successful sync with the cloud, ms since epoch (this session only). */
   lastSyncedAt: number | null;
+  /** True while the account is being deleted, so sync does not write the data back. */
+  deleting: boolean;
 
   // Actions. Each resolves to null on success or the reason it failed.
   signInWithGoogle: () => Promise<AuthFailure | null>;
-  sendEmailCode: (email: string) => Promise<AuthFailure | null>;
-  verifyEmailCode: (email: string, code: string) => Promise<AuthFailure | null>;
+  signInWithPassword: (email: string, password: string) => Promise<AuthFailure | null>;
+  createAccount: (email: string, password: string) => Promise<AuthFailure | null>;
+  sendPasswordReset: (email: string) => Promise<AuthFailure | null>;
   signOut: () => Promise<void>;
-  deleteAccount: () => Promise<AuthFailure | null>;
+  /** Password accounts pass their password; Google accounts confirm in the Google sheet. */
+  deleteAccount: (password?: string) => Promise<AuthFailure | null>;
   /** Sync only. */
   setLastSyncedAt: (time: number) => void;
 }
@@ -33,69 +60,149 @@ let googleConfigured = false;
 
 function configureGoogle() {
   if (googleConfigured) return;
-  // The ID token is issued for the web client, which Supabase checks it against.
+  // The ID token is issued for the Firebase project's web client, which Firebase checks it against.
   GoogleSignin.configure({ webClientId: WEB_CLIENT_ID });
   googleConfigured = true;
 }
 
-function fromSupabase(error: AuthError): AuthFailure {
-  if (error.status === 429 || error.code === "over_email_send_rate_limit" || error.code === "over_request_rate_limit") {
-    return "rateLimited";
+function errorCode(e: unknown): string {
+  return typeof e === "object" && e !== null && "code" in e ? String((e as { code: unknown }).code) : "";
+}
+
+function fromFirebase(e: unknown): AuthFailure {
+  switch (errorCode(e)) {
+    case "auth/invalid-credential":
+    case "auth/invalid-login-credentials":
+    case "auth/wrong-password":
+    case "auth/user-not-found":
+    case "auth/invalid-email":
+    case "auth/user-mismatch":
+      return "wrongCredentials";
+    case "auth/email-already-in-use":
+      return "emailInUse";
+    case "auth/weak-password":
+    case "auth/password-does-not-meet-requirements":
+      return "weakPassword";
+    case "auth/too-many-requests":
+      return "rateLimited";
+    case "auth/network-request-failed":
+    case "unavailable":
+      return "network";
+    default:
+      return "generic";
   }
-  if (error.code === "otp_expired" || error.code === "invalid_credentials") return "invalidCode";
-  if (error.name === "AuthRetryableFetchError") return "network";
-  return "generic";
+}
+
+/** Opens the Google sheet and returns a Firebase credential, or why it could not. */
+async function googleCredential() {
+  if (!WEB_CLIENT_ID) return { failure: "generic" as const };
+  configureGoogle();
+  try {
+    await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
+    const response = await GoogleSignin.signIn();
+    if (!isSuccessResponse(response)) return { failure: "cancelled" as const };
+    const token = response.data.idToken;
+    if (!token) return { failure: "generic" as const };
+    return { credential: GoogleAuthProvider.credential(token) };
+  } catch (e) {
+    if (isErrorWithCode(e)) {
+      if (e.code === statusCodes.IN_PROGRESS) return { failure: "cancelled" as const };
+      if (e.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) return { failure: "playServices" as const };
+    }
+    return { failure: "generic" as const };
+  }
+}
+
+function toAccountUser(user: User): AccountUser {
+  const google = user.providerData.some((p) => p.providerId === GoogleAuthProvider.PROVIDER_ID);
+  return { id: user.uid, email: user.email, provider: google ? "google" : "password" };
 }
 
 export const useAuthStore = create<AuthStore>((set) => ({
   status: "loading",
   user: null,
   lastSyncedAt: null,
+  deleting: false,
 
   signInWithGoogle: async () => {
-    if (!supabase || !WEB_CLIENT_ID) return "generic";
-    configureGoogle();
+    if (!auth) return "generic";
+    const result = await googleCredential();
+    if (!result.credential) return result.failure;
     try {
-      await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
-      const response = await GoogleSignin.signIn();
-      if (!isSuccessResponse(response)) return "cancelled";
-      const token = response.data.idToken;
-      if (!token) return "generic";
-      const { error } = await supabase.auth.signInWithIdToken({ provider: "google", token });
-      return error ? fromSupabase(error) : null;
+      await signInWithCredential(auth, result.credential);
+      return null;
     } catch (e) {
-      if (isErrorWithCode(e)) {
-        if (e.code === statusCodes.IN_PROGRESS) return "cancelled";
-        if (e.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) return "playServices";
-      }
-      return "generic";
+      return fromFirebase(e);
     }
   },
 
-  sendEmailCode: async (email) => {
-    if (!supabase) return "generic";
-    const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
-    return error ? fromSupabase(error) : null;
+  signInWithPassword: async (email, password) => {
+    if (!auth) return "generic";
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      return null;
+    } catch (e) {
+      return fromFirebase(e);
+    }
   },
 
-  verifyEmailCode: async (email, code) => {
-    if (!supabase) return "generic";
-    const { error } = await supabase.auth.verifyOtp({ email, token: code, type: "email" });
-    return error ? fromSupabase(error) : null;
+  createAccount: async (email, password) => {
+    if (!auth) return "generic";
+    try {
+      await createUserWithEmailAndPassword(auth, email, password);
+      return null;
+    } catch (e) {
+      return fromFirebase(e);
+    }
+  },
+
+  sendPasswordReset: async (email) => {
+    if (!auth) return "generic";
+    try {
+      await sendPasswordResetEmail(auth, email);
+      return null;
+    } catch (e) {
+      // Firebase does not reveal whether an address has an account; treat unknown ones as sent.
+      if (errorCode(e) === "auth/user-not-found") return null;
+      return fromFirebase(e);
+    }
   },
 
   signOut: async () => {
-    if (!supabase) return;
-    await supabase.auth.signOut({ scope: "local" });
+    if (!auth) return;
+    await firebaseSignOut(auth);
     // So the next Google sign-in offers the account picker again.
     if (googleConfigured) await GoogleSignin.signOut().catch(() => {});
   },
 
-  deleteAccount: async () => {
-    if (!supabase) return "generic";
-    const { error } = await supabase.rpc("delete_account");
-    if (error) return "generic";
-    await supabase.auth.signOut({ scope: "local" });
+  deleteAccount: async (password) => {
+    const user = auth?.currentUser;
+    if (!auth || !db || !user) return "generic";
+    const account = toAccountUser(user);
+
+    // Firebase only deletes a recently confirmed sign-in, so confirm it first.
+    let credential;
+    if (account.provider === "google") {
+      // Shows the picker again: the person confirms by choosing the same account.
+      await GoogleSignin.signOut().catch(() => {});
+      const result = await googleCredential();
+      if (!result.credential) return result.failure;
+      credential = result.credential;
+    } else {
+      if (!password || !user.email) return "wrongCredentials";
+      credential = EmailAuthProvider.credential(user.email, password);
+    }
+
+    set({ deleting: true });
+    try {
+      await reauthenticateWithCredential(user, credential);
+      await deleteDoc(doc(db, USERS_COLLECTION, user.uid));
+      await deleteUser(user);
+    } catch (e) {
+      set({ deleting: false });
+      return fromFirebase(e);
+    }
+    set({ deleting: false });
     if (googleConfigured) await GoogleSignin.revokeAccess().catch(() => {});
     return null;
   },
@@ -103,22 +210,18 @@ export const useAuthStore = create<AuthStore>((set) => ({
   setLastSyncedAt: (time) => set({ lastSyncedAt: time }),
 }));
 
-/** Follows the Supabase session. Call once at startup; returns the unsubscribe. */
+/** Follows the Firebase session. Call once at startup; returns the unsubscribe. */
 export function watchAuth() {
-  const client = supabase;
-  if (!client) {
+  if (!auth) {
     useAuthStore.setState({ status: "signedOut" });
     return () => {};
   }
-  const { data } = client.auth.onAuthStateChange((_event, session) => {
-    const user = session?.user;
+  return onAuthStateChanged(auth, (firebaseUser) => {
+    const next = firebaseUser ? toAccountUser(firebaseUser) : null;
     const current = useAuthStore.getState().user;
-    if (user && current?.id === user.id && current.email === (user.email ?? null)) return;
+    if (next && current?.id === next.id && current.email === next.email && current.provider === next.provider) return;
     useAuthStore.setState(
-      user
-        ? { status: "signedIn", user: { id: user.id, email: user.email ?? null } }
-        : { status: "signedOut", user: null, lastSyncedAt: null },
+      next ? { status: "signedIn", user: next } : { status: "signedOut", user: null, lastSyncedAt: null },
     );
   });
-  return () => data.subscription.unsubscribe();
 }

@@ -1,6 +1,6 @@
 import { CACHE_KEYS } from "@/lib/constants";
 import { t } from "@/lib/i18n";
-import { accountsEnabled } from "@/lib/supabase";
+import { accountsEnabled } from "@/lib/firebase";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
 import { Alert } from "react-native";

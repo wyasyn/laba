@@ -1,5 +1,5 @@
 import { CACHE_KEYS } from "@/lib/constants";
-import { supabase } from "@/lib/supabase";
+import { db, USERS_COLLECTION } from "@/lib/firebase";
 import { mergeFirstSync, parseRemote, type SyncedData } from "@/lib/syncMerge";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { useFavouritesStore } from "@/stores/useFavouritesStore";
@@ -7,6 +7,7 @@ import { useNetworkStore } from "@/stores/useNetworkStore";
 import { useRecentsStore } from "@/stores/useRecentsStore";
 import { useTasteStore } from "@/stores/useTasteStore";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { doc, getDocFromServer, serverTimestamp, setDoc, type Timestamp } from "firebase/firestore";
 import { AppState } from "react-native";
 
 /** Coalesce a burst of local changes into one upload. */
@@ -46,6 +47,12 @@ function saveMeta(meta: SyncMeta | null) {
   write.catch(() => {});
 }
 
+/** The server's write time as an ISO string, or null for a missing or pending one. */
+function updatedAtOf(data: { updatedAt?: unknown } | undefined): string | null {
+  const ts = data?.updatedAt as Timestamp | null | undefined;
+  return ts && typeof ts.toDate === "function" ? ts.toDate().toISOString() : null;
+}
+
 /** Resolves once the local stores have read their saved data. */
 function whenHydrated() {
   const ready = () =>
@@ -71,8 +78,9 @@ function whenHydrated() {
  * Call once at startup; returns the unsubscribe.
  */
 export function watchCloudSync() {
-  const client = supabase;
-  if (!client) return () => {};
+  const firestore = db;
+  if (!firestore) return () => {};
+  const userDoc = (id: string) => doc(firestore, USERS_COLLECTION, id);
 
   let meta: SyncMeta | null = null;
   let userId: string | null = null;
@@ -103,36 +111,37 @@ export function watchCloudSync() {
   const push = async () => {
     const id = userId;
     if (!id || !meta?.dirty || !useNetworkStore.getState().isOnline) return;
+    if (useAuthStore.getState().deleting) return;
     const { favourites, recents, taste } = readLocal();
-    const { data, error } = await client
-      .from("profiles")
-      .upsert({ user_id: id, favourites, recents, taste })
-      .select("updated_at")
-      .single();
-    if (error || id !== userId) return; // Stays dirty; retried later.
-    synced(id, data.updated_at, false);
+    // Stays dirty if a step throws; retried later.
+    await setDoc(userDoc(id), { favourites, recents, taste, updatedAt: serverTimestamp() });
+    // Read back the server's clock, which decides which copy is newer.
+    const written = await getDocFromServer(userDoc(id));
+    if (id !== userId) return;
+    synced(id, updatedAtOf(written.data()), false);
   };
 
   const pull = async (first: boolean) => {
     const id = userId;
     if (!id) return;
-    const { data, error } = await client
-      .from("profiles")
-      .select("favourites, recents, taste, updated_at")
-      .eq("user_id", id)
-      .maybeSingle();
-    if (error || id !== userId) return;
+    const snapshot = await getDocFromServer(userDoc(id));
+    if (id !== userId) return;
+    const data = snapshot.exists() ? snapshot.data() : undefined;
+    const remoteUpdatedAt = updatedAtOf(data);
 
     if (first) {
       apply(data ? mergeFirstSync(readLocal(), parseRemote(data)) : readLocal());
-      synced(id, data?.updated_at ?? null, true);
+      synced(id, remoteUpdatedAt, true);
       await push();
       return;
     }
-    const newer = data && (!meta?.remoteUpdatedAt || Date.parse(data.updated_at) > Date.parse(meta.remoteUpdatedAt));
+    const newer =
+      data &&
+      remoteUpdatedAt &&
+      (!meta?.remoteUpdatedAt || Date.parse(remoteUpdatedAt) > Date.parse(meta.remoteUpdatedAt));
     if (newer) {
       apply(parseRemote(data));
-      synced(id, data.updated_at, false);
+      synced(id, remoteUpdatedAt, false);
     } else {
       useAuthStore.getState().setLastSyncedAt(Date.now());
     }

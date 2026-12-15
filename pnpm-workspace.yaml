@@ -1,7 +1,10 @@
 allowBuilds:
   # Only needed to upload source maps, which isn't set up yet (see ROADMAP 3.3).
+  # Writes autoinit config for Firebase Hosting; the app passes its config itself.
+  '@firebase/util': false
   '@sentry/cli': false
   bufferutil: true
+  protobufjs: false
   unrs-resolver: true
 minimumReleaseAgeExclude:
   - '@expo/ui@57.0.21'

@@ -6,7 +6,7 @@ import { PressableScale } from "@/components/ui/PressableScale";
 import { Text } from "@/components/ui/Text";
 import { LanguageSheet } from "@/components/LanguageSheet";
 import { SUPPORT_EMAIL } from "@/lib/constants";
-import { accountsEnabled } from "@/lib/supabase";
+import { accountsEnabled } from "@/lib/firebase";
 import { LANGUAGE_NAMES, t as translateNow, useT, type MessageKey } from "@/lib/i18n";
 import { haptic, spring } from "@/lib/motion";
 import type { Station } from "@/lib/schemas";

@@ -2,7 +2,7 @@ import { PressableScale } from "@/components/ui/PressableScale";
 import { Text } from "@/components/ui/Text";
 import { useT } from "@/lib/i18n";
 import { duration } from "@/lib/motion";
-import { accountsEnabled } from "@/lib/supabase";
+import { accountsEnabled } from "@/lib/firebase";
 import { useTheme } from "@/lib/useTheme";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { useBackupInviteStore } from "@/stores/useBackupInviteStore";
