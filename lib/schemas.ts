@@ -8,6 +8,8 @@ export const stationSchema = z.object({
   name: z.string(),
   type: stationTypeSchema,
   logo: z.string().optional(),
+  /** Accent colour picked from the logo by the station builder (#rrggbb); absent for neutral logos. */
+  color: z.string().regex(/^#[0-9a-f]{6}$/i).optional().catch(undefined),
   // streamUrl is optional only for YouTube-based channels that use youtubeChannelId
   streamUrl: z.string().url().optional(),
   // Present only for channels that stream via YouTube Live (e.g. NBS TV, NTV Uganda)

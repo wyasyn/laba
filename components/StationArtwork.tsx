@@ -26,6 +26,25 @@ interface StationArtworkProps {
 /** Words that say nothing about which station this is. */
 const GENERIC_WORDS = new Set(["tv", "fm", "am", "radio", "uganda", "the", "channel", "station", "online", "live"]);
 
+/** How much of the logo's colour goes into the tile; more on dark, where tints read weaker. */
+const TINT = { light: 0.2, dark: 0.3 } as const;
+
+function mixHex(a: string, b: string, amount: number) {
+  const pa = parseInt(a.slice(1, 7), 16);
+  const pb = parseInt(b.slice(1, 7), 16);
+  const channel = (shift: number) => {
+    const x = (pa >> shift) & 255;
+    const y = (pb >> shift) & 255;
+    return Math.round(x * amount + y * (1 - amount));
+  };
+  return `#${((1 << 24) | (channel(16) << 16) | (channel(8) << 8) | channel(0)).toString(16).slice(1)}`;
+}
+
+/** The tile colour: the neutral surface, tinted with the logo's colour when it has one. */
+export function tileColor(station: Station, surface: string, scheme: "light" | "dark") {
+  return station.color ? mixHex(station.color, surface, TINT[scheme]) : surface;
+}
+
 /** Below this size the logo fills the tile with less padding and no watermark. */
 const SMALL_MAX_SIZE = 64;
 
@@ -44,8 +63,9 @@ export function stationMonogram(name: string) {
 }
 
 /**
- * Station artwork on one neutral tile colour (the same for every station): the logo as it
- * is when there is one, else a monogram, with a faint TV or radio mark in the corner.
+ * Station artwork on a tile tinted with the logo's colour (neutral for black, white or
+ * grey logos): the logo as it is when there is one, else a monogram, with a faint TV or
+ * radio mark in the corner.
  */
 export const StationArtwork = memo(function StationArtwork({
   station,
@@ -54,7 +74,7 @@ export const StationArtwork = memo(function StationArtwork({
   blurRadius,
   transition = 220,
 }: StationArtworkProps) {
-  const { colors } = useTheme();
+  const { colors, resolved } = useTheme();
   // Remember which logo URL failed rather than a boolean, so a recycled list
   // cell showing a different station never inherits the failure.
   const [failedLogo, setFailedLogo] = useState<string | null>(null);
@@ -62,7 +82,7 @@ export const StationArtwork = memo(function StationArtwork({
 
   const showLogo = Boolean(station.logo) && failedLogo !== station.logo;
   const onError = showLogo ? () => setFailedLogo(station.logo ?? null) : undefined;
-  const background = { backgroundColor: colors.surfaceLight };
+  const background = { backgroundColor: tileColor(station, colors.surfaceLight, resolved) };
 
   const onLayout = (e: LayoutChangeEvent) => {
     const { width, height } = e.nativeEvent.layout;

@@ -14,6 +14,7 @@ import { memo, type ReactNode } from "react";
 import { View } from "react-native";
 import Animated from "react-native-reanimated";
 import { CARD_META_HEIGHT, CARD_RADIUS, StationCard } from "./StationCard";
+import { StationWideCard, WIDE_CARD_HEIGHT, WIDE_CARD_WIDTH } from "./StationWideCard";
 
 interface CategoryRowProps {
   title: string;
@@ -27,10 +28,14 @@ interface CategoryRowProps {
   headerAction?: ReactNode;
   /** Position on the page, used to stagger the entrance. */
   index?: number;
+  /** `wide`: two rows of landscape cards, for short personal rows like Jump back in. */
+  layout?: "square" | "wide";
 }
 
 const CARD_WIDTH = 148;
 const ROW_HEIGHT = CARD_WIDTH + CARD_META_HEIGHT + 16;
+const WIDE_GAP = 10;
+const WIDE_ROW_HEIGHT = WIDE_CARD_HEIGHT * 2 + WIDE_GAP + 16;
 const CONTENT_CONTAINER_STYLE = { paddingHorizontal: 24, paddingTop: 16 } as const;
 
 function Gap() {
@@ -39,6 +44,27 @@ function Gap() {
 
 function keyExtractor(item: Station) {
   return item.id;
+}
+
+/** Stations in columns of two, filled top to bottom. */
+function pairs(stations: Station[]) {
+  const out: Station[][] = [];
+  for (let i = 0; i < stations.length; i += 2) out.push(stations.slice(i, i + 2));
+  return out;
+}
+
+function pairKey(item: Station[]) {
+  return item[0].id;
+}
+
+function renderPair({ item }: { item: Station[] }) {
+  return (
+    <View style={{ width: WIDE_CARD_WIDTH, gap: WIDE_GAP }}>
+      {item.map((station) => (
+        <StationWideCard key={station.id} station={station} />
+      ))}
+    </View>
+  );
 }
 
 function renderItem({ item }: { item: Station }) {
@@ -58,10 +84,33 @@ export const CategoryRow = memo(function CategoryRow({
   headerVariant,
   headerAction,
   index = 0,
+  layout = "square",
 }: CategoryRowProps) {
   const router = useRouter();
 
   if (stations.length === 0) return null;
+
+  if (layout === "wide") {
+    // One column reads better than a half-empty pair of rows.
+    const columns = stations.length <= 2 ? stations.map((s) => [s]) : pairs(stations);
+    const rows = Math.max(...columns.map((c) => c.length));
+    return (
+      <Animated.View entering={enterFromBelow(index)} className="mb-10">
+        <SectionHeader title={title} subtitle={subtitle} variant={headerVariant} action={headerAction} />
+        <View style={{ height: rows === 1 ? WIDE_CARD_HEIGHT + 16 : WIDE_ROW_HEIGHT }}>
+          <FlashList
+            data={columns}
+            keyExtractor={pairKey}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={CONTENT_CONTAINER_STYLE}
+            ItemSeparatorComponent={Gap}
+            renderItem={renderPair}
+          />
+        </View>
+      </Animated.View>
+    );
+  }
 
   const onSeeAll = seeAllHref != null ? () => router.push(seeAllHref) : undefined;
   const remaining = (totalCount ?? 0) - stations.length;

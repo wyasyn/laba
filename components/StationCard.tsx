@@ -46,7 +46,7 @@ export const StationCard = memo(function StationCard({ station }: StationCardPro
       accessibilityLabel={t(station.type === "tv" ? "card.playTv" : "card.playRadio", { name: station.name })}
       scaleTo={0.965}
     >
-      <View style={[styles.art, { backgroundColor: colors.surfaceLight }]}>
+      <View style={styles.art}>
         <StationArtwork station={station} variant="tile" />
 
         <View style={StyleSheet.absoluteFill} className="flex-row items-start p-2">
