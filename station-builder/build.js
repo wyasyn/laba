@@ -15,6 +15,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 import { addLogoColours } from "./logoColor.js";
+import { cleanCategories } from "./categories.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUTPUT_DIR = join(__dirname, "output");
@@ -1149,14 +1150,8 @@ async function fetchRadioStations(previous) {
       [item.url_resolved.trim(), ...item.alternateUrls]
         .map((url) => previousIdByUrl.get(url))
         .find(Boolean);
-    const categories = [
-      ...new Set(
-        (item.tags ?? "")
-          .split(",")
-          .map((t) => t.trim().toLowerCase())
-          .filter(Boolean)
-      ),
-    ].slice(0, 5);
+    // Cleaned before the cap, so places and languages do not take the five slots.
+    const categories = cleanCategories((item.tags ?? "").split(",")).slice(0, 5);
     const language = (item.language ?? "").split(",")[0].trim();
 
     const station = {
@@ -1323,6 +1318,9 @@ async function main() {
       );
     }
   }
+
+  // Every source, so supplements and TV group names follow the same rules.
+  for (const s of all) s.categories = cleanCategories(s.categories);
 
   console.log("\nPicking logo colours...");
   const colours = await addLogoColours(all, await fetchPreviousColours());
