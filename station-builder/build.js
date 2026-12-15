@@ -14,10 +14,12 @@
 import { readFileSync, writeFileSync, mkdirSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
+import { addLogoColours } from "./logoColor.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUTPUT_DIR = join(__dirname, "output");
 const OUTPUT_FILE = join(OUTPUT_DIR, "stations.json");
+const COLOURS_FILE = join(OUTPUT_DIR, "logo-colors.json");
 // Channel avatars by YouTube channel id, collected once from a machine YouTube
 // serves normally; CI runners get a bot check instead of the channel page.
 const YOUTUBE_LOGOS = JSON.parse(readFileSync(join(__dirname, "youtube-logos.json"), "utf8"));
@@ -32,6 +34,8 @@ const UGANDA_M3U = "https://iptv-org.github.io/iptv/countries/ug.m3u";
 // The catalog the apps use today: its ids are kept stable (favourites and
 // recents are stored by id) and its radio stations stay while they still work.
 const PREVIOUS_CATALOG = "https://laba.yasinwalum.com/stations.json";
+// Logo URL to accent colour (null for neutral logos) from the last run.
+const PREVIOUS_COLOURS = "https://laba.yasinwalum.com/logo-colors.json";
 
 // User-Agent required by radio-browser.info to avoid being blocked
 const RADIO_USER_AGENT = "Laba/1.0 (github.com/wyasyn/laba)";
@@ -945,6 +949,17 @@ async function fetchPreviousCatalog() {
   return [];
 }
 
+async function fetchPreviousColours() {
+  try {
+    const res = await fetch(PREVIOUS_COLOURS, { signal: AbortSignal.timeout(15000) });
+    const raw = res.ok ? await res.json() : null;
+    if (raw && typeof raw === "object" && !Array.isArray(raw)) return new Map(Object.entries(raw));
+  } catch {
+    // first run with colours: every logo is downloaded once
+  }
+  return new Map();
+}
+
 function isNotUgandanName(name) {
   return NOT_UGANDAN_NAME.test(name) || NOT_UGANDAN_NAME_CASED.test(name);
 }
@@ -1309,8 +1324,15 @@ async function main() {
     }
   }
 
+  console.log("\nPicking logo colours...");
+  const colours = await addLogoColours(all, await fetchPreviousColours());
+  // Only logos still in use, so the cache does not grow forever.
+  const inUse = new Set(all.map((s) => s.logo).filter(Boolean));
+  const colourCache = Object.fromEntries([...colours].filter(([url]) => inUse.has(url)));
+
   mkdirSync(OUTPUT_DIR, { recursive: true });
   writeFileSync(OUTPUT_FILE, JSON.stringify(all, null, 2));
+  writeFileSync(COLOURS_FILE, JSON.stringify(colourCache));
   console.log(`\nWritten to: ${OUTPUT_FILE}`);
 }
 

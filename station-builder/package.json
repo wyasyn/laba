@@ -4,9 +4,13 @@
   "type": "module",
   "description": "Builds a validated stations.json for the Laba app",
   "scripts": {
-    "build": "node build.js"
+    "build": "node build.js",
+    "colors": "node logoColor.js"
   },
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "sharp": "^0.34.0"
   }
 }

@@ -29,6 +29,10 @@ jobs:
         with:
           node-version: '24'
 
+      - name: Install builder dependencies
+        working-directory: station-builder
+        run: npm ci --no-audit --no-fund
+
       - name: Build stations.json
         working-directory: station-builder
         run: node build.js
