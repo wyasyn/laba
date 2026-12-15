@@ -3,7 +3,7 @@ layout: default
 title: Privacy Policy
 ---
 
-**Effective date:** 5 October 2026
+**Effective date:** 15 December 2026
 
 ## 1. Who we are
 
@@ -27,7 +27,7 @@ Release builds of the App send crash reports and stream-failure reports to **Sen
 
 ### 2.4 Optional account
 
-You can use the App without an account. If you choose to sign in (with Google or with a code sent to your email), we store your **email address** and, to back up and sync your stations between your devices, your **favourite stations, recently opened stations and the listening profile** described in 2.1. This is stored with **Supabase**, our database provider. Signing out keeps your data on the device. You can delete your account at any time under **Settings > Account > Delete account**, which permanently deletes the account and its backup.
+You can use the App without an account. If you choose to sign in (with Google or with an email address and password), we store your **email address** and, to back up and sync your stations between your devices, your **favourite stations, recently opened stations and the listening profile** described in 2.1. This is stored with **Google Firebase** (Firebase Authentication and Cloud Firestore, hosted in the European Union). Passwords are handled by Firebase Authentication; we never see them. Signing out keeps your data on the device. You can delete your account at any time under **Settings > Account > Delete account**, which permanently deletes the account and its backup. If you no longer have the App, see [Delete your Laba account]({{ '/delete-account/' | relative_url }}).
 
 ### 2.5 Problem reports you send
 
@@ -48,8 +48,8 @@ We **do not sell** your personal information.
 We share data only as needed to operate the App, including with:
 
 - **broadcasters / streaming infrastructure** when you play content;
-- **Supabase** (Supabase, Inc.), which stores account and sync data described in 2.4 if you sign in;
-- **Google**, which confirms your identity if you choose to sign in with Google;
+- **Google Firebase** (Google LLC), which handles sign-in and stores the account and sync data described in 2.4 if you sign in;
+- **Google**, which also confirms your identity if you choose to sign in with Google;
 - **Sentry** (Functional Software, Inc.), which processes the crash and stream-failure reports described in 2.3 on our behalf.
 
 We do not share your data for unrelated marketing.
