@@ -162,9 +162,9 @@ export default function HomeScreen() {
               }
             />
             <View className="mt-10">
-              <CategoryRow index={0} title={t("home.jumpBackIn")} headerVariant="inline" layout="wide" stations={personal.jumpBackIn} />
+              <CategoryRow index={0} title={t("home.jumpBackIn")} headerVariant="inline" stations={personal.jumpBackIn} />
               <BackupInvite hasHistory={personal.jumpBackIn.length > 0} />
-              <CategoryRow index={1} title={t("home.forYou")} headerVariant="inline" layout="wide" stations={personal.forYou} />
+              <CategoryRow index={1} title={t("home.forYou")} headerVariant="inline" stations={personal.forYou} />
               {personal.topCategory ? (
                 <CategoryRow
                   index={2}
