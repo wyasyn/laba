@@ -3,6 +3,7 @@ import { Slider } from "@/components/ui/Slider";
 import { Text } from "@/components/ui/Text";
 import { useT } from "@/lib/i18n";
 import { duration } from "@/lib/motion";
+import { applyDefaultOrientation } from "@/lib/orientation";
 import { useTheme } from "@/lib/useTheme";
 import { usePlayerStore } from "@/stores/usePlayerStore";
 import {
@@ -190,9 +191,7 @@ export function VideoPlayer({
     return () => {
       mountedRef.current = false;
       if (hideTimer.current) clearTimeout(hideTimer.current);
-      ScreenOrientation.lockAsync(
-        ScreenOrientation.OrientationLock.PORTRAIT_UP,
-      );
+      void applyDefaultOrientation();
       StatusBar.setHidden(false);
     };
   }, []);
@@ -246,9 +245,7 @@ export function VideoPlayer({
   const toggleFullscreen = useCallback(async () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     if (isFullscreen) {
-      await ScreenOrientation.lockAsync(
-        ScreenOrientation.OrientationLock.PORTRAIT_UP,
-      );
+      await applyDefaultOrientation();
       StatusBar.setHidden(false);
     } else {
       await ScreenOrientation.lockAsync(

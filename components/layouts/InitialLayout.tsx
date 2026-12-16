@@ -3,6 +3,7 @@ import { OfflineBanner } from "@/components/OfflineBanner";
 import { watchCarLibrary } from "@/lib/carSync";
 import { watchCloudSync } from "@/lib/cloudSync";
 import { watchListening } from "@/lib/listenTracker";
+import { applyDefaultOrientation } from "@/lib/orientation";
 import { setupTrackPlayer } from "@/lib/trackPlayerSetup";
 import { useTheme, useThemeVars } from "@/lib/useTheme";
 import { VideoWarmup } from "@/lib/utils";
@@ -19,7 +20,7 @@ import { useThemeStore } from "@/stores/useThemeStore";
 import { SplashScreen, Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
-import { Platform, View } from "react-native";
+import { Dimensions, Platform, View } from "react-native";
 
 function InitialLayout() {
   const { resolved, colors } = useTheme();
@@ -50,6 +51,16 @@ function InitialLayout() {
       setupTrackPlayer(),
     ]);
   }, [fetchStations, hydrateFavourites, hydrateTheme, hydrateOnboarding, hydrateRecents, hydrateLocale, hydrateTaste]);
+
+  // Portrait on phones, free rotation on large screens. Re-applied when a
+  // foldable opens or closes, since that changes which one it is.
+  useEffect(() => {
+    void applyDefaultOrientation();
+    const sub = Dimensions.addEventListener("change", () => {
+      void applyDefaultOrientation();
+    });
+    return () => sub.remove();
+  }, []);
 
   useEffect(() => watchNetwork(), []);
   useEffect(() => watchCarLibrary(), []);

@@ -1,4 +1,5 @@
 import { useT } from "@/lib/i18n";
+import { applyDefaultOrientation } from "@/lib/orientation";
 import {
   ArrowDown01Icon,
   FullscreenIcon,
@@ -60,9 +61,7 @@ export function YouTubePlayer({
   }, []);
 
   const exitFullscreen = useCallback(async () => {
-    await ScreenOrientation.lockAsync(
-      ScreenOrientation.OrientationLock.PORTRAIT_UP
-    );
+    await applyDefaultOrientation();
     StatusBar.setHidden(false);
     setIsFullscreen(false);
   }, []);
