@@ -29,17 +29,19 @@ Targets **iOS**, **Android**, and **Web** from a single Expo codebase.
 
 ## Screenshots
 
+Taken from the production build of version 1.0.0 (build 5).
+
 | Home (light) | Home (dark) |
 | :---: | :---: |
-| <img src="assets/screenshots/home-light.webp" width="260" /> | <img src="assets/screenshots/home-dark.webp" width="260" /> |
+| <img src="assets/screenshots/home-light.webp" alt="Home screen in light mode" width="260" /> | <img src="assets/screenshots/home-dark.webp" alt="Home screen in dark mode with Jump back in" width="260" /> |
 | **TV: browse** | **TV: live player** |
-| <img src="assets/screenshots/tv-light.webp" width="260" /> | <img src="assets/screenshots/player-tv-dark.webp" width="260" /> |
+| <img src="assets/screenshots/tv-light.webp" alt="Live TV channel list" width="260" /> | <img src="assets/screenshots/player-tv-dark.webp" alt="BBS TV playing live" width="260" /> |
 | **Radio: browse** | **Radio: now playing** |
-| <img src="assets/screenshots/radio-dark.webp" width="260" /> | <img src="assets/screenshots/player-radio-dark.webp" width="260" /> |
+| <img src="assets/screenshots/radio-dark.webp" alt="Radio station list" width="260" /> | <img src="assets/screenshots/player-radio-dark.webp" alt="Radio player with the song now playing" width="260" /> |
 | **Filters** | **Settings** |
-| <img src="assets/screenshots/filters-light.webp" width="260" /> | <img src="assets/screenshots/settings-light.webp" width="260" /> |
+| <img src="assets/screenshots/filters-light.webp" alt="Filters for country and language" width="260" /> | <img src="assets/screenshots/settings-light.webp" alt="Settings with account, appearance and language" width="260" /> |
 
-A short demo video of the app is on the [landing page](https://laba.yasinwalum.com/#demo).
+A short demo video, recorded on the same build, is on the [landing page](https://laba.yasinwalum.com/#demo).
 
 ---
 
