@@ -195,7 +195,7 @@ section { padding: 120px 0; }
 .footer h4 { color: #fff; font-size: 14px; margin: 0 0 16px; }
 .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .footer a { text-decoration: none; }
-.footer a:hover { color: #fff; }
+.footer a:not(.store):hover { color: #fff; }
 .footer .about-col p { max-width: 320px; margin: 16px 0 0; }
 .footer .base { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-top: 1px solid var(--line-dark); padding-top: 28px; font-size: 13px; }
 .footer .base a { color: #fff; font-weight: 500; }
