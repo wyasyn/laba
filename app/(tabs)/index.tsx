@@ -129,7 +129,6 @@ export default function HomeScreen() {
     (next, prev) => {
       if (next !== prev) scheduleOnRN(setPastField, next);
     },
-    [handoff[1]],
   );
 
   // While the page top is the photo, the status bar uses light content. In
@@ -141,7 +140,6 @@ export default function HomeScreen() {
     (next, prev) => {
       if (next !== prev) scheduleOnRN(setOverPhoto, next);
     },
-    [threshold],
   );
 
   return (

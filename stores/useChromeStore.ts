@@ -27,7 +27,6 @@ export function useHideTabBarOnScroll(hideY: SharedValue<number>, hideDistance: 
     (next, prev) => {
       if (next !== prev) scheduleOnRN(setTabBarHidden, next);
     },
-    [hideDistance],
   );
 
   // The reset runs as the focus effect's cleanup, on blur. useIsFocused would

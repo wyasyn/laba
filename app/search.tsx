@@ -172,7 +172,6 @@ export default function SearchScreen() {
     (next, prev) => {
       if (next !== prev) scheduleOnRN(setOverPhoto, next);
     },
-    [pinOffset],
   );
 
   // Typing glides the field up to the top so the results have the room under

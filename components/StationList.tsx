@@ -134,7 +134,6 @@ export function StationList({ type, title, subtitle, backdrop }: StationListProp
     (next, prev) => {
       if (next !== prev) scheduleOnRN(setOverPhoto, next);
     },
-    [threshold],
   );
 
   const changeFilters = (next: StationFilters) => {
