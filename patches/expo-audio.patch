@@ -1,5 +1,5 @@
 diff --git a/android/src/main/java/expo/modules/audio/AudioPlayer.kt b/android/src/main/java/expo/modules/audio/AudioPlayer.kt
-index c76a9fd2a53743a691782e0f67d0d71401df58f6..1c870f9312be007fac8601d44987da5286fcd8c9 100644
+index fb2d0b57fb8718df04e5c073b70837b2658f2c16..8150f4e3f0d8577ca22ad48672bad016888095b5 100644
 --- a/android/src/main/java/expo/modules/audio/AudioPlayer.kt
 +++ b/android/src/main/java/expo/modules/audio/AudioPlayer.kt
 @@ -15,6 +15,7 @@ import androidx.media3.common.util.UnstableApi
@@ -9,9 +9,9 @@ index c76a9fd2a53743a691782e0f67d0d71401df58f6..1c870f9312be007fac8601d44987da52
 +import androidx.media3.extractor.metadata.icy.IcyInfo
  import androidx.media3.session.MediaSession
  import expo.modules.audio.service.AudioPlaybackServiceConnection
- import expo.modules.audio.service.ServiceBindingState
-@@ -76,6 +77,9 @@ class AudioPlayer(
-       return if (offset == C.TIME_UNSET) null else offset / 1000.0
+ import expo.modules.kotlin.AppContext
+@@ -82,6 +83,9 @@ class AudioPlayer(
+       }
      }
  
 +  // Live "now playing" text from in-stream metadata (ICY StreamTitle), if any.
@@ -20,7 +20,7 @@ index c76a9fd2a53743a691782e0f67d0d71401df58f6..1c870f9312be007fac8601d44987da52
    private var samplingEnabled = false
    private var visualizer: Visualizer? = null
    private val context by lazy {
-@@ -85,13 +89,34 @@ class AudioPlayer(
+@@ -91,13 +95,34 @@ class AudioPlayer(
  
    init {
      installPlayerListeners()
@@ -55,7 +55,7 @@ index c76a9fd2a53743a691782e0f67d0d71401df58f6..1c870f9312be007fac8601d44987da52
      ref.setMediaSource(source)
      ref.prepare()
      startUpdating()
-@@ -215,6 +240,7 @@ class AudioPlayer(
+@@ -196,6 +221,7 @@ class AudioPlayer(
        "isBuffering" to isBuffering,
        "isLive" to isLive,
        "currentOffsetFromLive" to currentOffsetFromLive,

@@ -6,7 +6,7 @@ import type { MessageKey } from "@/lib/i18n";
 import { duration, easing, haptic } from "@/lib/motion";
 import { useTheme } from "@/lib/useTheme";
 import { useChromeStore } from "@/stores/useChromeStore";
-import type { Tabs } from "expo-router";
+import { router, type Href, type Tabs } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
 import { useEffect, useState, type ComponentProps } from "react";
 import { Image, StyleSheet, View, type ImageSourcePropType } from "react-native";
@@ -15,6 +15,9 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 /** expo-router ships its own copy of the bottom-tabs types, so take them from its Tabs. */
 type TabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>["tabBar"]>>[0];
+
+/** URL of a tab route in the (tabs) group: "index" is the root. */
+const tabHref = (name: string) => (name === "index" ? "/" : `/${name}`) as Href;
 
 /** Height of the floating pill itself. */
 const PILL_HEIGHT = 64;
@@ -57,7 +60,7 @@ const TABS: Record<string, { label: MessageKey; icon: ImageSourcePropType; selec
  * Floating pill tab bar drawn over the screens so it can slide away while a
  * list scrolls down (see useHideTabBarOnScroll) and give that space to the content.
  */
-export function TabBar({ state, navigation }: TabBarProps) {
+export function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
   const insets = useSafeAreaInsets();
   const { colors, resolved } = useTheme();
   const { t } = useT();
@@ -79,7 +82,7 @@ export function TabBar({ state, navigation }: TabBarProps) {
         idle = requestIdleCallback(
           () => {
             preloadNames.forEach((name, i) => {
-              timers.push(setTimeout(() => navigation.preload(name), i * PRELOAD_GAP_MS));
+              timers.push(setTimeout(() => router.prefetch(tabHref(name)), i * PRELOAD_GAP_MS));
             });
           },
           { timeout: 2000 },
@@ -90,7 +93,7 @@ export function TabBar({ state, navigation }: TabBarProps) {
       timers.forEach(clearTimeout);
       if (idle !== undefined) cancelIdleCallback(idle);
     };
-  }, [navigation, preloadNames]);
+  }, [preloadNames]);
 
   const progress = useSharedValue(hidden ? 1 : 0);
   useEffect(() => {
@@ -141,19 +144,19 @@ export function TabBar({ state, navigation }: TabBarProps) {
             // rests on the screen isn't added to the switch. The haptic goes with
             // it. A tap on the tab already open still reports on release.
             const emitPress = () =>
-              navigation.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
+              emitter.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
 
             const onPressIn = () => {
               haptic.tap();
               if (focused) return;
-              if (!emitPress().defaultPrevented) navigation.navigate(route.name, route.params);
+              if (!emitPress().defaultPrevented) navigateToTab(route.key);
             };
 
             const onPress = () => {
               if (focused) emitPress();
             };
 
-            const onLongPress = () => navigation.emit({ type: "tabLongPress", target: route.key });
+            const onLongPress = () => emitter.emit({ type: "tabLongPress", target: route.key });
 
             return (
               <PressableScale

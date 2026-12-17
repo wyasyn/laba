@@ -1,6 +1,6 @@
 import { useT } from "@/lib/i18n";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ScrollView, View, type LayoutChangeEvent } from "react-native";
+import { ScrollView, View, type LayoutChangeEvent, type ScrollViewInstance } from "react-native";
 import { Chip, CHIP_HEIGHT } from "./Chip";
 
 interface FilterChipsProps {
@@ -37,7 +37,7 @@ export function FilterChips({
   trailing,
 }: FilterChipsProps) {
   const { t } = useT();
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const frames = useRef<Record<string, Frame>>({});
   const [viewport, setViewport] = useState(0);
 

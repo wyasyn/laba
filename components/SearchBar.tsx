@@ -4,8 +4,8 @@ import { useTheme } from "@/lib/useTheme";
 import { cn } from "@/lib/utils";
 import { Cancel01Icon, Search01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react-native";
-import { forwardRef, memo, type ReactNode } from "react";
-import { Pressable, TextInput, View } from "react-native";
+import { memo, type ReactNode, type Ref } from "react";
+import { Pressable, TextInput, View, type TextInputInstance } from "react-native";
 import Animated, {
   ZoomIn,
   ZoomOut,
@@ -25,13 +25,20 @@ interface SearchBarProps {
   compact?: boolean;
   autoFocus?: boolean;
   className?: string;
+  ref?: Ref<TextInputInstance>;
 }
 
 export const SearchBar = memo(
-  forwardRef<TextInput, SearchBarProps>(function SearchBar(
-    { value, onChangeText, placeholder, trailingAccessory, compact, autoFocus, className },
+  function SearchBar({
+    value,
+    onChangeText,
+    placeholder,
+    trailingAccessory,
+    compact,
+    autoFocus,
+    className,
     ref,
-  ) {
+  }: SearchBarProps) {
     const { colors } = useTheme();
     const { t } = useT();
     const focus = useSharedValue(0);
@@ -90,5 +97,5 @@ export const SearchBar = memo(
         {trailingAccessory != null ? <View className="shrink-0">{trailingAccessory}</View> : null}
       </View>
     );
-  }),
+  },
 );

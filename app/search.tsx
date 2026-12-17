@@ -29,7 +29,15 @@ import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import { useIsFocused, useLocalSearchParams, useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { memo, useCallback, type RefObject, useEffect, useMemo, useRef, useState } from "react";
-import { Keyboard, Pressable, StyleSheet, TextInput, View, useWindowDimensions } from "react-native";
+import {
+  Keyboard,
+  Pressable,
+  StyleSheet,
+  TextInput,
+  View,
+  useWindowDimensions,
+  type TextInputInstance,
+} from "react-native";
 import Animated, {
   Extrapolation,
   FadeIn,
@@ -211,7 +219,7 @@ export default function SearchScreen() {
 
   // Focus once the screen is in place: the keyboard sliding up during the
   // open animation is what made it stutter.
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<TextInputInstance>(null);
   useEffect(() => {
     if (settled && !openedWithSearch) inputRef.current?.focus();
     // Only on arrival: later filter changes shouldn't pull the keyboard up.
@@ -409,7 +417,7 @@ function SearchField({
   placeholder,
   clearLabel,
 }: {
-  inputRef: RefObject<TextInput | null>;
+  inputRef: RefObject<TextInputInstance | null>;
   value: string;
   onChangeText: (text: string) => void;
   placeholder: string;
