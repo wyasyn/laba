@@ -1,4 +1,7 @@
 import { haptic } from "@/lib/motion";
+import { useTheme } from "@/lib/useTheme";
+import { Cancel01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react-native";
 import { cn } from "@/lib/utils";
 import { memo } from "react";
 import { Pressable, View, type AccessibilityRole, type LayoutChangeEvent } from "react-native";
@@ -14,6 +17,8 @@ interface ChipProps {
   selected?: boolean;
   /** Small number after the label, e.g. how many results it leads to. */
   count?: number;
+  /** Shows a small cross after the label: pressing the chip removes it. */
+  removable?: boolean;
   onLayout?: (e: LayoutChangeEvent) => void;
   accessibilityRole?: AccessibilityRole;
   accessibilityLabel?: string;
@@ -30,10 +35,12 @@ export const Chip = memo(function Chip({
   onPress,
   selected = false,
   count,
+  removable = false,
   onLayout,
   accessibilityRole = "button",
   accessibilityLabel,
 }: ChipProps) {
+  const { colors } = useTheme();
   return (
     <Pressable
       onLayout={onLayout}
@@ -71,6 +78,14 @@ export const Chip = memo(function Chip({
             >
               {count}
             </Text>
+          ) : null}
+          {removable ? (
+            <HugeiconsIcon
+              icon={Cancel01Icon}
+              size={14}
+              strokeWidth={2.2}
+              color={selected ? colors.onPrimary : colors.textSecondary}
+            />
           ) : null}
         </View>
       )}

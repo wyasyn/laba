@@ -1,59 +1,81 @@
-import { GenreChip } from "@/components/ui/GenreChip";
+import { FilterSheet, NO_FILTERS } from "@/components/StationFilterButton";
 import { GlassView } from "@/components/ui/GlassView";
-import { PressableScale } from "@/components/ui/PressableScale";
 import { Text } from "@/components/ui/Text";
 import { useT } from "@/lib/i18n";
+import type { StationFilters } from "@/lib/search";
 import { useTheme } from "@/lib/useTheme";
-import { Search01Icon } from "@hugeicons/core-free-icons";
+import { useStationStore } from "@/stores/useStationStore";
+import { FilterHorizontalIcon, Search01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react-native";
 import { useRouter } from "expo-router";
-import { ScrollView, StyleSheet, View, type LayoutChangeEvent } from "react-native";
+import { useState } from "react";
+import { Pressable, StyleSheet, View, type LayoutChangeEvent } from "react-native";
+
+const FIELD_HEIGHT = 56;
+const BUTTON_SIZE = 44;
 
 /**
  * The big search field on Home. It looks like an input but is a button: the
- * Search screen does the typing, with the keyboard already up.
+ * Search screen does the typing, with the keyboard already up. The round
+ * button at its end opens the filter sheet; its choices open Search with
+ * those filters on.
  */
 export function HomeSearchField({ onLayout }: { onLayout?: (e: LayoutChangeEvent) => void }) {
   const router = useRouter();
   const { t } = useT();
   const { colors } = useTheme();
+  const stations = useStationStore((s) => s.stations);
+  const [open, setOpen] = useState(false);
+  const [filters, setFilters] = useState<StationFilters>(NO_FILTERS);
+
+  const showResults = () => {
+    setOpen(false);
+    const params: Record<string, string> = {};
+    if (filters.genre) params.genre = filters.genre;
+    if (filters.country) params.country = filters.country;
+    if (filters.language) params.language = filters.language;
+    router.push({ pathname: "/search", params });
+    // Home only launches the search; the filters live on in Search from here.
+    setFilters(NO_FILTERS);
+  };
 
   return (
     <View onLayout={onLayout} className="px-6">
-      <PressableScale
-        onPress={() => router.push("/search")}
-        scaleTo={0.98}
-        accessibilityRole="search"
-        accessibilityLabel={t("search.open")}
-        style={styles.shadow}
-      >
-        <GlassView intensity={50} className="h-14 flex-row items-center gap-3 rounded-full px-5" style={styles.field}>
-          <HugeiconsIcon icon={Search01Icon} size={20} color={colors.textSecondary} />
-          <Text numberOfLines={1} className="flex-1 text-[16px] text-text-tertiary">
-            {t("search.placeholder")}
-          </Text>
+      <View style={styles.shadow}>
+        <GlassView intensity={50} className="flex-row items-center rounded-full" style={styles.field}>
+          {/* Side by side with the filter button (not wrapping it), so each is its own target. */}
+          <Pressable
+            onPress={() => router.push("/search")}
+            accessibilityRole="search"
+            accessibilityLabel={t("search.open")}
+            style={({ pressed }) => [styles.input, { opacity: pressed ? 0.6 : 1 }]}
+          >
+            <HugeiconsIcon icon={Search01Icon} size={20} color={colors.textSecondary} />
+            <Text numberOfLines={1} className="flex-1 text-[16px] text-text-tertiary">
+              {t("search.placeholder")}
+            </Text>
+          </Pressable>
+          <Pressable
+            onPress={() => setOpen(true)}
+            hitSlop={6}
+            accessibilityRole="button"
+            accessibilityLabel={t("filters.open")}
+            style={({ pressed }) => [styles.button, { backgroundColor: colors.primary, opacity: pressed ? 0.8 : 1 }]}
+          >
+            <HugeiconsIcon icon={FilterHorizontalIcon} size={20} color={colors.onPrimary} />
+          </Pressable>
         </GlassView>
-      </PressableScale>
+      </View>
+
+      <FilterSheet
+        visible={open}
+        onClose={() => setOpen(false)}
+        onConfirm={showResults}
+        stations={stations}
+        value={filters}
+        onChange={setFilters}
+      />
     </View>
-  );
-}
-
-/** Popular genres under the search field. Each opens Search with that genre filled in. */
-export function HomeGenreChips({ genres }: { genres: string[] }) {
-  const router = useRouter();
-
-  if (genres.length === 0) return null;
-
-  return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
-      {genres.map((genre) => (
-        <GenreChip
-          key={genre}
-          genre={genre}
-          onPress={() => router.push({ pathname: "/search", params: { q: genre } })}
-        />
-      ))}
-    </ScrollView>
   );
 }
 
@@ -66,9 +88,27 @@ const styles = StyleSheet.create({
     borderRadius: 999,
   },
   field: {
+    height: FIELD_HEIGHT,
+    overflow: "hidden",
     borderCurve: "continuous",
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: "rgba(255,255,255,0.18)",
   },
-  chips: { gap: 8, paddingHorizontal: 24 },
+  input: {
+    flex: 1,
+    height: FIELD_HEIGHT,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    paddingLeft: 20,
+    paddingRight: 8,
+  },
+  button: {
+    width: BUTTON_SIZE,
+    height: BUTTON_SIZE,
+    marginRight: (FIELD_HEIGHT - BUTTON_SIZE) / 2,
+    borderRadius: BUTTON_SIZE / 2,
+    alignItems: "center",
+    justifyContent: "center",
+  },
 });

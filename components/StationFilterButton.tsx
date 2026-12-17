@@ -7,9 +7,13 @@ import { useT } from "@/lib/i18n";
 import { haptic } from "@/lib/motion";
 import type { Station } from "@/lib/schemas";
 import {
+  activeFilterCount,
   countryName,
+  genreName,
   languageName,
   matchesFilters,
+  NO_FILTERS,
+  topCategories,
   topCountries,
   topLanguages,
   type StationFilters,
@@ -20,7 +24,18 @@ import { HugeiconsIcon } from "@hugeicons/react-native";
 import { useMemo, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 
-export const NO_FILTERS: StationFilters = { country: null, language: null };
+export { NO_FILTERS };
+
+/** "News, Uganda, Luganda": the filters that are set, for labels and summaries. */
+export function filterSummary(value: StationFilters) {
+  return [
+    value.genre && genreName(value.genre),
+    value.country && countryName(value.country),
+    value.language && languageName(value.language),
+  ]
+    .filter(Boolean)
+    .join(", ");
+}
 
 interface StationFilterButtonProps {
   /** Matches IconButton: surface on themed backgrounds, glass over a photo. */
@@ -32,26 +47,16 @@ interface StationFilterButtonProps {
 }
 
 /**
- * Round header button, sized like the search button beside it, that opens a
- * sheet to narrow the list by country and language. Filled while any filter is on.
+ * Round header button, sized like the search button beside it, that opens the
+ * filter sheet. Filled while any filter is on, with a badge for how many.
  */
 export function StationFilterButton({ variant = "surface", stations, value, onChange }: StationFilterButtonProps) {
   const { colors } = useTheme();
   const [open, setOpen] = useState(false);
-  const { t, plural } = useT();
+  const { t } = useT();
 
-  const countries = useMemo(() => topCountries(stations, 24), [stations]);
-  const languages = useMemo(() => topLanguages(stations, 24), [stations]);
-  const resultCount = useMemo(() => stations.filter((s) => matchesFilters(s, value)).length, [stations, value]);
-  const activeCount = (value.country ? 1 : 0) + (value.language ? 1 : 0);
+  const activeCount = activeFilterCount(value);
   const active = activeCount > 0;
-
-  // Chips give their own haptic; the reset button adds one where it's pressed.
-  const set = (next: StationFilters) => onChange(next);
-
-  const summary = [value.country && countryName(value.country), value.language && languageName(value.language)]
-    .filter(Boolean)
-    .join(", ");
 
   return (
     <>
@@ -59,7 +64,7 @@ export function StationFilterButton({ variant = "surface", stations, value, onCh
         onPress={() => setOpen(true)}
         hitSlop={8}
         accessibilityRole="button"
-        accessibilityLabel={active ? t("filters.active", { summary }) : t("filters.open")}
+        accessibilityLabel={active ? t("filters.active", { summary: filterSummary(value) }) : t("filters.open")}
         scaleTo={0.9}
       >
         {active ? (
@@ -85,65 +90,109 @@ export function StationFilterButton({ variant = "surface", stations, value, onCh
         ) : null}
       </PressableScale>
 
-      <Sheet
+      <FilterSheet
         visible={open}
         onClose={() => setOpen(false)}
-        closeLabel={t("filters.close")}
-        title={t("filters.title")}
-        subtitle={t("filters.subtitle")}
-        headerAction={
-          active ? (
-            <Pressable
-              onPress={() => {
-                haptic.select();
-                set(NO_FILTERS);
-              }}
-              hitSlop={12}
-              accessibilityRole="button"
-              className="mt-1 rounded-full bg-primary/10 px-3.5 py-1.5 active:opacity-60"
-            >
-              <Text className="text-[13px] font-semibold text-text-secondary">{t("filters.reset")}</Text>
-            </Pressable>
-          ) : null
-        }
-        footer={
-          <PressableScale
-            onPress={() => setOpen(false)}
-            accessibilityRole="button"
-            className="h-14 items-center justify-center rounded-full bg-primary"
-          >
-            <Text className="text-[16px] font-semibold" style={{ color: colors.onPrimary }}>
-              {plural("filters.show", resultCount)}
-            </Text>
-          </PressableScale>
-        }
-      >
-        <ScrollView contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 24, paddingBottom: 4 }}>
-          <Group
-            title={t("filters.country")}
-            anyLabel={t("filters.any")}
-            options={countries}
-            labelOf={countryName}
-            selected={value.country}
-            onSelect={(country) => set({ ...value, country })}
-          />
-          <View className="my-6 h-px bg-border" />
-          <Group
-            title={t("filters.language")}
-            anyLabel={t("filters.any")}
-            options={languages}
-            labelOf={languageName}
-            selected={value.language}
-            onSelect={(language) => set({ ...value, language })}
-          />
-        </ScrollView>
-      </Sheet>
+        onConfirm={() => setOpen(false)}
+        stations={stations}
+        value={value}
+        onChange={onChange}
+      />
     </>
   );
 }
 
 /** Same size as IconButton, so it pairs with the search button. */
 const SIZE = { width: 40, height: 40, borderRadius: 20 };
+
+interface FilterSheetProps {
+  visible: boolean;
+  onClose: () => void;
+  /** The footer button, labelled with how many stations match. */
+  onConfirm: () => void;
+  /** Stations the options and the count are drawn from. */
+  stations: Station[];
+  value: StationFilters;
+  onChange: (next: StationFilters) => void;
+}
+
+/**
+ * The one filter sheet in the app: genre first, then country and language.
+ * Home, the TV and Radio lists and Search all open this, so they match.
+ */
+export function FilterSheet({ visible, onClose, onConfirm, stations, value, onChange }: FilterSheetProps) {
+  const { colors } = useTheme();
+  const { t, plural } = useT();
+
+  const genres = useMemo(() => topCategories(stations, 24), [stations]);
+  const countries = useMemo(() => topCountries(stations, 24), [stations]);
+  const languages = useMemo(() => topLanguages(stations, 24), [stations]);
+  const resultCount = useMemo(() => stations.filter((s) => matchesFilters(s, value)).length, [stations, value]);
+  const active = activeFilterCount(value) > 0;
+
+  // Genre first: it's what people browse by. A group with fewer than two
+  // options has nothing to choose, so it's left out.
+  const groups = (
+    [
+      { key: "genre", title: t("filters.genre"), anyLabel: t("filters.all"), options: genres, labelOf: genreName },
+      { key: "country", title: t("filters.country"), anyLabel: t("filters.any"), options: countries, labelOf: countryName },
+      { key: "language", title: t("filters.language"), anyLabel: t("filters.any"), options: languages, labelOf: languageName },
+    ] satisfies { key: keyof StationFilters; title: string; anyLabel: string; options: string[]; labelOf: (v: string) => string }[]
+  ).filter((g) => g.options.length >= 2);
+
+  return (
+    <Sheet
+      visible={visible}
+      onClose={onClose}
+      closeLabel={t("filters.close")}
+      title={t("filters.title")}
+      subtitle={t("filters.subtitle")}
+      headerAction={
+        active ? (
+          <Pressable
+            onPress={() => {
+              // Chips give their own haptic; the reset button adds one here.
+              haptic.select();
+              onChange(NO_FILTERS);
+            }}
+            hitSlop={12}
+            accessibilityRole="button"
+            className="mt-1 rounded-full bg-primary/10 px-3.5 py-1.5 active:opacity-60"
+          >
+            <Text className="text-[13px] font-semibold text-text-secondary">{t("filters.reset")}</Text>
+          </Pressable>
+        ) : null
+      }
+      footer={
+        <PressableScale
+          onPress={onConfirm}
+          accessibilityRole="button"
+          className="h-14 items-center justify-center rounded-full bg-primary"
+        >
+          <Text className="text-[16px] font-semibold" style={{ color: colors.onPrimary }}>
+            {plural("filters.show", resultCount)}
+          </Text>
+        </PressableScale>
+      }
+    >
+      <ScrollView contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 24, paddingBottom: 4 }}>
+        {groups.map((group, i) => (
+          <View key={group.key}>
+            {i > 0 ? <View className="my-6 h-px bg-border" /> : null}
+            <Group
+              title={group.title}
+              anyLabel={group.anyLabel}
+              options={group.options}
+              labelOf={group.labelOf}
+              selected={value[group.key]}
+              onSelect={(next) => onChange({ ...value, [group.key]: next })}
+            />
+          </View>
+        ))}
+      </ScrollView>
+    </Sheet>
+  );
+}
 
 /** Options shown before "Show all", so a long list doesn't crowd the sheet. */
 const COLLAPSED = 7;
@@ -165,7 +214,6 @@ function Group({
 }) {
   const { t } = useT();
   const [expanded, setExpanded] = useState(false);
-  if (options.length < 2) return null;
 
   // Keep the current choice visible even when the list is collapsed.
   const pinned = selected !== null && options.indexOf(selected) >= COLLAPSED;

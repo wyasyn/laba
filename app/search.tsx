@@ -1,6 +1,6 @@
 import { EmptyState } from "@/components/EmptyState";
 import { HomeBackdrop } from "@/components/HomeBackdrop";
-import { NO_FILTERS, StationFilterButton } from "@/components/StationFilterButton";
+import { StationFilterButton } from "@/components/StationFilterButton";
 import { useGridColumns, useStationGrid } from "@/components/StationList";
 import { FilterChips } from "@/components/ui/FilterChips";
 import { GENRE_COLORS, GenreCard } from "@/components/ui/GenreCard";
@@ -11,7 +11,14 @@ import { useT } from "@/lib/i18n";
 import { duration, haptic } from "@/lib/motion";
 import type { Station, StationType } from "@/lib/schemas";
 import type { SharedValue } from "react-native-reanimated";
-import { hasCategory, matchesFilters, matchesQuery, topCategories, type StationFilters } from "@/lib/search";
+import {
+  activeFilterCount,
+  hasCategory,
+  matchesFilters,
+  matchesQuery,
+  topCategories,
+  type StationFilters,
+} from "@/lib/search";
 import { useDebounce } from "@/lib/useDebounce";
 import { useTransitionDone } from "@/lib/useTransitionDone";
 import { useTheme } from "@/lib/useTheme";
@@ -83,14 +90,23 @@ export default function SearchScreen() {
   // grid wait until it has finished.
   const settled = useTransitionDone();
 
-  // Home's genre chips open this screen with the genre already typed in.
-  const { q } = useLocalSearchParams<{ q?: string }>();
+  // Home's filter sheet opens this screen with its filters already on.
+  const params = useLocalSearchParams<{ q?: string; genre?: string; country?: string; language?: string }>();
+  const { q } = params;
   const [query, setQuery] = useState(q ?? "");
   const [type, setType] = useState<StationType | null>(null);
-  const [filters, setFilters] = useState<StationFilters>(NO_FILTERS);
+  const [filters, setFilters] = useState<StationFilters>(() => ({
+    genre: params.genre ?? null,
+    country: params.country ?? null,
+    language: params.language ?? null,
+  }));
   const debouncedQuery = useDebounce(query, 200);
-  const hasQuery = query.trim().length > 0;
-  const isSearching = debouncedQuery.trim().length > 0;
+  // Filters alone are enough to show results: "all news stations" needs no text.
+  const filtered = activeFilterCount(filters) > 0;
+  const hasQuery = query.trim().length > 0 || filtered;
+  const isSearching = debouncedQuery.trim().length > 0 || filtered;
+  // Opened with a search already set up, so the keyboard stays down.
+  const openedWithSearch = !!(q || params.genre || params.country || params.language);
 
   // Layout. The field sits about a third of the way down the photo, and pins
   // just under the status bar.
@@ -197,8 +213,10 @@ export default function SearchScreen() {
   // open animation is what made it stutter.
   const inputRef = useRef<TextInput>(null);
   useEffect(() => {
-    if (settled && !q) inputRef.current?.focus();
-  }, [settled, q]);
+    if (settled && !openedWithSearch) inputRef.current?.focus();
+    // Only on arrival: later filter changes shouldn't pull the keyboard up.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [settled]);
 
   // A memoised header, so each keystroke re-renders only the field and not the
   // photo or the genre grid.
@@ -234,7 +252,13 @@ export default function SearchScreen() {
         renderItem={renderItem}
         ListHeaderComponent={header}
         ListEmptyComponent={
-          isSearching ? <EmptyState message={t("search.noMatch", { query: debouncedQuery.trim() })} /> : null
+          isSearching ? (
+            debouncedQuery.trim() ? (
+              <EmptyState message={t("search.noMatch", { query: debouncedQuery.trim() })} />
+            ) : (
+              <EmptyState />
+            )
+          ) : null
         }
         ListFooterComponent={<View style={{ height: footer }} />}
         onContentSizeChange={onContentSizeChange}

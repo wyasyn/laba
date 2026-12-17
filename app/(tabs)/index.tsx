@@ -2,7 +2,7 @@ import { BackupInvite } from "@/components/BackupInvite";
 import { CategoryRow } from "@/components/CategoryRow";
 import { HeaderActions } from "@/components/HeaderActions";
 import { HomeBackdrop, useHomeBackdropHeight } from "@/components/HomeBackdrop";
-import { HomeGenreChips, HomeSearchField } from "@/components/HomeSearchField";
+import { HomeSearchField } from "@/components/HomeSearchField";
 import { RefreshIndicator } from "@/components/RefreshIndicator";
 import { SkeletonCard, SkeletonTitle } from "@/components/SkeletonCard";
 import { LIST_BOTTOM_PADDING } from "@/components/StationList";
@@ -12,7 +12,6 @@ import { Text } from "@/components/ui/Text";
 import { useT, type MessageKey } from "@/lib/i18n";
 import { duration } from "@/lib/motion";
 import { mixInternational, rankFeatured } from "@/lib/homeSections";
-import { topCategories } from "@/lib/search";
 import { personalRows } from "@/lib/taste";
 import { useTheme } from "@/lib/useTheme";
 import { useHideTabBarOnScroll } from "@/stores/useChromeStore";
@@ -94,7 +93,6 @@ export default function HomeScreen() {
 
   const featuredRow = useMemo(() => rankFeatured(featuredStations, ROW_LIMIT), [featuredStations]);
   const worldStations = useMemo(() => mixInternational(internationalStations, ROW_LIMIT), [internationalStations]);
-  const genres = useMemo(() => topCategories(stations, 8), [stations]);
 
   // The tab stays mounted, so the clock is re-read on every visit to keep the
   // greeting and the time-of-day order fresh. Within the same hour the old value
@@ -188,9 +186,6 @@ export default function HomeScreen() {
             setField((f) => (f.y === y && f.height === height ? f : { y, height }));
           }}
         />
-        <View className="mt-4" style={{ minHeight: 42 }}>
-          <HomeGenreChips genres={genres} />
-        </View>
         {showSkeleton ? (
           <ShimmerGroup>
             <View className="mt-10 gap-3">

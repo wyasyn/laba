@@ -125,11 +125,26 @@ export function topLanguages(stations: Station[], limit = 12) {
 }
 
 export interface StationFilters {
+  /** A category from topCategories (lower case). */
+  genre: string | null;
   country: string | null;
   language: string | null;
 }
 
-export function matchesFilters(s: Station, { country, language }: StationFilters) {
+export const NO_FILTERS: StationFilters = { genre: null, country: null, language: null };
+
+/** How many of the filters are set. */
+export function activeFilterCount({ genre, country, language }: StationFilters) {
+  return (genre ? 1 : 0) + (country ? 1 : 0) + (language ? 1 : 0);
+}
+
+/** "news" → "News", for genres shown as text rather than in a capitalised chip. */
+export function genreName(genre: string) {
+  return genre.charAt(0).toUpperCase() + genre.slice(1);
+}
+
+export function matchesFilters(s: Station, { genre, country, language }: StationFilters) {
+  if (genre !== null && !hasCategory(s, genre)) return false;
   if (country !== null && s.country.toUpperCase() !== country) return false;
   if (language !== null && !languagesOf(s).includes(language)) return false;
   return true;

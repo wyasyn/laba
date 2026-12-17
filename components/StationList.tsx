@@ -1,11 +1,11 @@
 import { CompactHeader, COMPACT_BAR_HEIGHT, LargeTitle, useCollapsingHeader } from "@/components/ui/CollapsingHeader";
-import { FilterChips, FILTER_CHIPS_HEIGHT } from "@/components/ui/FilterChips";
-import { GlassView } from "@/components/ui/GlassView";
+import { Chip } from "@/components/ui/Chip";
 import { ShimmerGroup } from "@/components/ui/Shimmer";
 import { HomeBackdrop, useHomeBackdropHeight } from "@/components/HomeBackdrop";
 import { useTheme } from "@/lib/useTheme";
 import type { Station, StationType } from "@/lib/schemas";
-import { hasCategory, matchesFilters, topCategories, type StationFilters } from "@/lib/search";
+import { useT } from "@/lib/i18n";
+import { countryName, genreName, languageName, matchesFilters, type StationFilters } from "@/lib/search";
 import { useHideTabBarOnScroll } from "@/stores/useChromeStore";
 import { useIsFocused } from "expo-router";
 import { StatusBar } from "expo-status-bar";
@@ -13,8 +13,8 @@ import type { ImageSource } from "expo-image";
 import { useStationStore } from "@/stores/useStationStore";
 import { FlashList, type FlashListRef, type ListRenderItemInfo } from "@shopify/flash-list";
 import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
-import { RefreshControl, StyleSheet, View, useWindowDimensions } from "react-native";
-import Animated, { useAnimatedReaction, useAnimatedStyle, useSharedValue } from "react-native-reanimated";
+import { RefreshControl, ScrollView, View, useWindowDimensions } from "react-native";
+import Animated, { useAnimatedReaction } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { EmptyState } from "./EmptyState";
@@ -30,7 +30,7 @@ interface StationListProps {
   type: StationType;
   title: string;
   subtitle: string;
-  /** Photo behind the title and the category rail. */
+  /** Photo behind the title. */
   backdrop: ImageSource | number;
 }
 
@@ -42,11 +42,6 @@ function PhotoStatusBar({ overPhoto }: { overPhoto: boolean }) {
 
 /** Bottom padding so the last row clears the tab bar and the mini-player. */
 export const LIST_BOTTOM_PADDING = 180;
-
-/** Space under the category chips, in the page and when pinned under the bar. */
-const RAIL_GAP = 12;
-/** Height of the pinned rail: the chips plus their gap. */
-const RAIL_HEIGHT = FILTER_CHIPS_HEIGHT + RAIL_GAP;
 
 const GRID_OUTER = 24;
 const GRID_GAP = 16;
@@ -103,24 +98,16 @@ export function StationList({ type, title, subtitle, backdrop }: StationListProp
   const refreshStations = useStationStore((s) => s.refreshStations);
   const sourceStations = useStationStore((s) => (type === "tv" ? s.tvStations : s.radioStations));
 
-  const [category, setCategory] = useState<string | null>(null);
   const [filters, setFilters] = useState<StationFilters>(NO_FILTERS);
 
-  // Where the rail sits in the scroll content. Once it scrolls up to the bar,
-  // a pinned copy takes over just under the bar; a new choice brings the top
-  // of its results into view under it.
-  const tabsY = useRef(0);
-  const tabsYValue = useSharedValue(0);
+  // Where the results start in the scroll content, so a new filter can bring
+  // the top of its results into view under the bar.
+  const resultsY = useRef(0);
   const barBottom = insets.top + COMPACT_BAR_HEIGHT;
 
-  const categories = useMemo(() => topCategories(sourceStations), [sourceStations]);
-
   const stations = useMemo(
-    () =>
-      sourceStations.filter(
-        (s) => (category === null || hasCategory(s, category)) && matchesFilters(s, filters),
-      ),
-    [sourceStations, category, filters],
+    () => sourceStations.filter((s) => matchesFilters(s, filters)),
+    [sourceStations, filters],
   );
 
   const showSkeleton = isLoading && sourceStations.length === 0;
@@ -130,29 +117,13 @@ export function StationList({ type, title, subtitle, backdrop }: StationListProp
   const introSpacer = Math.round(windowHeight * 0.14);
   const handoff: [number, number] = [introSpacer + 24, introSpacer + 64];
 
-  // Scrolling down slides the bar, the pinned chips and the tab bar away so
-  // the grid gets the whole screen; scrolling up brings them back.
-  const hideDistance = COMPACT_BAR_HEIGHT + RAIL_HEIGHT;
-  const { scrollY, hideY, onScroll } = useCollapsingHeader({ hideDistance, hideAfter: handoff[1] });
-  useHideTabBarOnScroll(hideY, hideDistance);
-
-  // The pinned copy mounts only while the page's own rail is under the bar.
-  // Until the rail has been measured, the page's copy is the one on screen.
-  const [pinned, setPinned] = useState(false);
-  useAnimatedReaction(
-    () => {
-      const y = tabsYValue.get();
-      return y > 0 && y - scrollY.get() <= barBottom - hideY.get();
-    },
-    (next, prev) => {
-      if (next !== prev) scheduleOnRN(setPinned, next);
-    },
-    [barBottom],
-  );
-
-  const pinnedStyle = useAnimatedStyle(() => ({
-    transform: [{ translateY: Math.max(tabsYValue.get() - scrollY.get(), barBottom - hideY.get()) }],
-  }));
+  // Scrolling down slides the bar and the tab bar away so the grid gets the
+  // whole screen; scrolling up brings them back.
+  const { scrollY, hideY, onScroll } = useCollapsingHeader({
+    hideDistance: COMPACT_BAR_HEIGHT,
+    hideAfter: handoff[1],
+  });
+  useHideTabBarOnScroll(hideY, COMPACT_BAR_HEIGHT);
 
   // While the photo is behind the status bar and the header buttons, they use
   // light content. In light mode the photo fades to white, so that ends partway down.
@@ -166,24 +137,15 @@ export function StationList({ type, title, subtitle, backdrop }: StationListProp
     [threshold],
   );
 
-  const scrollToResults = () => {
-    // If the list was scrolled past the rail, bring the rail back to just
-    // under the bar so the new results start in view.
-    const offset = tabsY.current - barBottom;
+  const changeFilters = (next: StationFilters) => {
+    setFilters(next);
+    // If the list was scrolled past the start of the results, bring it back
+    // to just under the bar so the new results start in view.
+    const offset = resultsY.current - barBottom;
     hideY.set(0);
     if (scrollY.get() > offset) {
       listRef.current?.scrollToOffset({ offset, animated: false });
     }
-  };
-
-  const selectCategory = (next: string | null) => {
-    setCategory(next);
-    scrollToResults();
-  };
-
-  const changeFilters = (next: StationFilters) => {
-    setFilters(next);
-    scrollToResults();
   };
 
   const header = (
@@ -198,15 +160,13 @@ export function StationList({ type, title, subtitle, backdrop }: StationListProp
         onPhoto
         accessory={<RefreshIndicator />}
       />
-      {/* Rendered in place with the header, so it shows as soon as the title does. */}
       <View
         onLayout={(e) => {
-          tabsY.current = e.nativeEvent.layout.y;
-          tabsYValue.set(e.nativeEvent.layout.y);
+          resultsY.current = e.nativeEvent.layout.y;
         }}
-        style={{ paddingBottom: RAIL_GAP + 8 }}
+        style={{ paddingBottom: 20 }}
       >
-        <FilterChips options={categories} selected={category} onSelect={selectCategory} />
+        <ActiveFilters value={filters} onChange={changeFilters} />
       </View>
       {showSkeleton ? (
         <ShimmerGroup>
@@ -259,23 +219,11 @@ export function StationList({ type, title, subtitle, backdrop }: StationListProp
         }
       />
 
-      {pinned ? (
-        // Shares the bar's frosted glass, so the bar and the chips read as one header.
-        <Animated.View pointerEvents="box-none" style={[styles.pinned, pinnedStyle]}>
-          <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-            <GlassView style={StyleSheet.absoluteFill} intensity={60} />
-            <View className="absolute bottom-0 left-0 right-0 h-px bg-border" />
-          </View>
-          <FilterChips options={categories} selected={category} onSelect={selectCategory} />
-        </Animated.View>
-      ) : null}
-
       <CompactHeader
         title={title}
         scrollY={scrollY}
         handoff={handoff}
         hideY={hideY}
-        divider={!pinned}
         right={
           <>
             <StationFilterButton
@@ -292,12 +240,35 @@ export function StationList({ type, title, subtitle, backdrop }: StationListProp
   );
 }
 
-const styles = StyleSheet.create({
-  pinned: {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    right: 0,
-    height: RAIL_HEIGHT,
-  },
-});
+/**
+ * The filters that are on, as filled chips under the title; tapping one
+ * clears it. The filter button in the bar is where they are chosen.
+ */
+function ActiveFilters({ value, onChange }: { value: StationFilters; onChange: (next: StationFilters) => void }) {
+  const { t } = useT();
+  const chips = [
+    value.genre && { key: "genre" as const, label: genreName(value.genre) },
+    value.country && { key: "country" as const, label: countryName(value.country) },
+    value.language && { key: "language" as const, label: languageName(value.language) },
+  ].filter((c) => !!c);
+  if (chips.length === 0) return null;
+
+  return (
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      contentContainerStyle={{ gap: 8, paddingHorizontal: 24 }}
+    >
+      {chips.map((c) => (
+        <Chip
+          key={c.key}
+          label={c.label}
+          selected
+          removable
+          accessibilityLabel={t("filters.remove", { label: c.label })}
+          onPress={() => onChange({ ...value, [c.key]: null })}
+        />
+      ))}
+    </ScrollView>
+  );
+}

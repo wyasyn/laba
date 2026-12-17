@@ -4,6 +4,7 @@ import {
   languageName,
   languagesOf,
   matchesFilters,
+  NO_FILTERS,
   matchesQuery,
   topCategories,
   topCountries,
@@ -77,15 +78,16 @@ describe("countries", () => {
 });
 
 describe("matchesFilters", () => {
-  const s = station({ id: "a", country: "ug", language: "English,Luganda" });
+  const s = station({ id: "a", country: "ug", language: "English,Luganda", categories: ["News", "talk"] });
 
   it("passes with no filters", () => {
-    expect(matchesFilters(s, { country: null, language: null })).toBe(true);
+    expect(matchesFilters(s, NO_FILTERS)).toBe(true);
   });
 
   it("requires every filter that is set", () => {
-    expect(matchesFilters(s, { country: "UG", language: "luganda" })).toBe(true);
-    expect(matchesFilters(s, { country: "US", language: null })).toBe(false);
-    expect(matchesFilters(s, { country: "UG", language: "french" })).toBe(false);
+    expect(matchesFilters(s, { genre: "news", country: "UG", language: "luganda" })).toBe(true);
+    expect(matchesFilters(s, { genre: null, country: "US", language: null })).toBe(false);
+    expect(matchesFilters(s, { genre: null, country: "UG", language: "french" })).toBe(false);
+    expect(matchesFilters(s, { genre: "music", country: null, language: null })).toBe(false);
   });
 });
