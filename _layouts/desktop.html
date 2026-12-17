@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <meta name="theme-color" content="#121212">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:image" content="{{ '/assets/desktop/home.webp' | absolute_url }}">
+  <link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/img/icon-192.png' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/Inter_700Bold.ttf' | relative_url }}" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="{{ '/assets/desktop/bg-home.webp' | relative_url }}" as="image">
+  <link rel="stylesheet" href="{{ '/assets/css/desktop.css' | relative_url }}">
+</head>
+<body>
+  <header class="d-nav">
+    <div class="d-wrap">
+      <a class="d-brand" href="{{ '/desktop/' | relative_url }}"><img src="{{ '/assets/img/icon-192.png' | relative_url }}" alt="">Laba <span>for desktop</span></a>
+      <nav aria-label="Page">
+        <a href="#features">Features</a>
+        <a href="#tour">Tour</a>
+        <a href="#download">Download</a>
+        <a href="{{ '/' | relative_url }}">Mobile app</a>
+      </nav>
+      <a class="d-btn d-btn-light d-btn-sm" href="#download">Download</a>
+    </div>
+  </header>
+
+  {{ content }}
+
+  <footer class="d-footer">
+    <div class="d-wrap">
+      <div class="d-footer-cols">
+        <div>
+          <a class="d-brand" href="{{ '/desktop/' | relative_url }}"><img src="{{ '/assets/img/icon-192.png' | relative_url }}" alt="">Laba <span>for desktop</span></a>
+          <p>Free-to-air live TV and radio on your computer. Ugandan stations first, with trusted channels from around the world.</p>
+        </div>
+        <div>
+          <h4>Laba</h4>
+          <ul>
+            <li><a href="#download">Desktop downloads</a></li>
+            <li><a href="{{ '/' | relative_url }}">Laba for Android</a></li>
+            <li><a href="{{ site.play_url }}">Google Play</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="{{ '/privacy/' | relative_url }}">Privacy Policy</a></li>
+            <li><a href="{{ '/terms/' | relative_url }}">Terms of Service</a></li>
+            <li><a href="{{ '/delete-account/' | relative_url }}">Delete your account</a></li>
+            <li><a href="mailto:ywalum@gmail.com">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="d-footer-base">
+        <span>&copy; {{ site.time | date: "%Y" }} Laba. All rights reserved.</span>
+        <span>Made by <a href="https://yasinwalum.com">Yasin Walum</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="{{ '/assets/js/desktop.js' | relative_url }}" defer></script>
+</body>
+</html>
