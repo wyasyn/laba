@@ -15,7 +15,6 @@ import type { Station } from "@/lib/schemas";
 import { countryName, languageName, languagesOf } from "@/lib/search";
 import { shareStation } from "@/lib/share";
 import { SKIP_MS } from "@/lib/taste";
-import { logStreamFailure } from "@/lib/telemetry";
 import { useTheme } from "@/lib/useTheme";
 import { useTransitionDone } from "@/lib/useTransitionDone";
 import { usePlayerStore } from "@/stores/usePlayerStore";
@@ -230,7 +229,6 @@ function TvStation({ station, related, onBack }: StationViewProps) {
             title={station.name}
             artworkUrl={station.logo}
             onReport={(error) => void reportStation(station, error)}
-            onError={(error) => logStreamFailure(station, error)}
             borderless
             onBack={onBack}
           />

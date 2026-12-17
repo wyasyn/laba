@@ -1,6 +1,5 @@
 import { t } from "@/lib/i18n";
 import { streamTitleOf } from "@/lib/streamTitle";
-import { logStreamFailure } from "@/lib/telemetry";
 import { LabaAuto } from "@/modules/laba-auto";
 import { useNetworkStore } from "@/stores/useNetworkStore";
 import { usePlayerStore } from "@/stores/usePlayerStore";
@@ -194,16 +193,6 @@ export function AudioEngine() {
     const t = setTimeout(reconnect, RETRY_DELAYS_MS[reconnectAttempt]);
     return () => clearTimeout(t);
   }, [failed, wantsPlaying, interrupted, canRetry, isOnline, reconnectAttempt, reconnect]);
-
-  // Report a station that would not play after every retry, once per attempt.
-  // Offline failures say nothing about the station, so they are left out.
-  const gaveUp = failed && !canRetry && isOnline && wantsPlaying;
-  const loggedKey = useRef<string | null>(null);
-  useEffect(() => {
-    if (!gaveUp || !station || !loadKey || loggedKey.current === loadKey) return;
-    loggedKey.current = loadKey;
-    logStreamFailure(station, lastFailure ?? `no audio within ${CONNECT_TIMEOUT_MS / 1000}s`);
-  }, [gaveUp, station, loadKey, lastFailure]);
 
   // Translate native status into the app's simpler status.
   const reconnecting = reconnectAttempt > 0 || (stationId !== undefined && heardStationId === stationId);

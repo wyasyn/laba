@@ -282,16 +282,9 @@ before coding.
     phone player and does not show in the car until one is picked there.
   - CarPlay: Apple's audio-app entitlement (request via developer.apple.com,
     can take weeks), then a `CPTemplateApplicationScene`.
-- [x] **3.3 Crash and stream-failure reporting.** `@sentry/react-native`,
-  on only when `EXPO_PUBLIC_SENTRY_DSN` is set in a release build
-  (`lib/telemetry.ts`). Radio stations that fail every retry and TV
-  stream errors are reported per station. `docs/privacy.md` updated.
-  Deferred by choice: no Sentry project for now, so nothing is sent and
-  the code stays inert. When wanted: create the project, set the DSN in
-  EAS env vars, turn on "Prevent storing of IP addresses", and for
-  readable stack traces add the `@sentry/react-native/expo` plugin with
-  `SENTRY_AUTH_TOKEN` (the `@sentry/cli` postinstall is disabled in
-  `pnpm-workspace.yaml` until then).
+- [x] **3.3 Crash and stream-failure reporting.** Dropped 2026-12-17:
+  Sentry was never given a DSN, so it sent nothing. Removed with the
+  SDK 58 upgrade.
 - [x] **3.4 Localization.** `expo-localization` plus `lib/i18n` (typed
   keys, `{param}` fill, `_one`/`_other` plurals); English, Kiswahili and
   Luganda; picker in Settings; every UI string extracted. A test checks

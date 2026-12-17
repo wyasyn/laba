@@ -189,12 +189,6 @@ Android Auto's settings, enable "Unknown sources" and "Start head unit
 server", then run `adb forward tcp:5277 tcp:5277` and `desktop-head-unit`.
 Unknown sources is needed until the app is installed from Google Play.
 
-### Crash reporting
-
-Release builds report crashes and failing streams to Sentry when
-`EXPO_PUBLIC_SENTRY_DSN` is set (for example as an EAS environment
-variable). Without it, nothing is sent.
-
 ---
 
 ## Roadmap
