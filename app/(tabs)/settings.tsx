@@ -251,7 +251,7 @@ function Section({ title, plain, children }: { title: string; plain?: boolean; c
       {plain ? (
         children
       ) : (
-        <View className="overflow-hidden rounded-3xl border border-border bg-surface" style={{ borderCurve: "continuous" }}>
+        <View className="overflow-hidden rounded-[28px] border border-border bg-surface" style={{ borderCurve: "continuous" }}>
           {items.map((child, i) => (
             <View key={i}>
               {i > 0 ? <View className="ml-[62px] h-px bg-border" /> : null}
@@ -283,7 +283,7 @@ function Row({ icon, tint, label, value, onPress }: RowProps) {
 
   const content = (
     <Animated.View style={bgStyle} className="min-h-[60px] flex-row items-center gap-3.5 px-4 py-3.5">
-      <View style={{ backgroundColor: tint }} className="h-8 w-8 items-center justify-center rounded-[9px]">
+      <View style={{ backgroundColor: tint }} className="h-8 w-8 items-center justify-center rounded-full">
         <HugeiconsIcon icon={icon} size={17} color="#FFFFFF" />
       </View>
       <Text className="flex-1 text-[15px] font-medium">{label}</Text>

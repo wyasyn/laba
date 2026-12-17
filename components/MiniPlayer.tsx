@@ -184,7 +184,7 @@ export function FloatingMiniPlayer({ bottom }: { bottom: number }) {
     >
       <GestureDetector gesture={pan}>
         <Animated.View style={[styles.shadow, dragStyle]}>
-          <GlassView intensity={70} className="rounded-[22px] border border-border" style={{ borderCurve: "continuous" }}>
+          <GlassView intensity={70} className="rounded-[28px] border border-border" style={{ borderCurve: "continuous" }}>
             <MiniPlayerRow />
           </GlassView>
         </Animated.View>
@@ -200,7 +200,7 @@ const styles = StyleSheet.create({
     right: 12,
   },
   shadow: {
-    borderRadius: 22,
+    borderRadius: 28,
     shadowColor: "#000",
     shadowOpacity: 0.25,
     shadowRadius: 18,

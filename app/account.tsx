@@ -272,7 +272,7 @@ function SignedIn() {
       </View>
 
       {confirming ? (
-        <View className="mt-6 gap-3 rounded-2xl border border-red-500/40 p-4">
+        <View className="mt-6 gap-3 rounded-[28px] border border-red-500/40 p-5">
           <Text className="text-[16px] font-semibold">{t("account.deleteConfirmTitle")}</Text>
           <Text className="text-[14px] leading-[20px] text-text-secondary">{t("account.deleteConfirmMessage")}</Text>
           {usesPassword ? (
@@ -331,7 +331,7 @@ function Field({ center, ...props }: FieldProps) {
   const { colors } = useTheme();
   return (
     <TextInput
-      className="h-12 rounded-2xl border border-border bg-surface px-4 font-sans text-[16px] text-foreground"
+      className="h-12 rounded-full border border-border bg-surface px-5 font-sans text-[16px] text-foreground"
       style={{
         paddingVertical: 0,
         includeFontPadding: false,
@@ -395,8 +395,8 @@ function ActionButton({ label, onPress, icon, leading, busy, disabled, variant =
       accessibilityState={{ disabled: Boolean(disabled), busy: Boolean(busy) }}
       className={
         primary
-          ? "h-12 flex-row items-center justify-center gap-2 rounded-2xl bg-primary"
-          : "h-12 flex-row items-center justify-center gap-2 rounded-2xl border border-border bg-surface"
+          ? "h-12 flex-row items-center justify-center gap-2 rounded-full bg-primary"
+          : "h-12 flex-row items-center justify-center gap-2 rounded-full border border-border bg-surface"
       }
       style={{ opacity: disabled && !busy ? 0.5 : 1 }}
     >

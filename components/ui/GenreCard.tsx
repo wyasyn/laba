@@ -1,4 +1,5 @@
 import { StationArtwork } from "@/components/StationArtwork";
+import { RADIUS } from "@/constants/theme";
 import { PressableScale } from "@/components/ui/PressableScale";
 import { Text } from "@/components/ui/Text";
 import { useT } from "@/lib/i18n";
@@ -76,10 +77,11 @@ export const GenreCard = memo(function GenreCard({
 const styles = StyleSheet.create({
   card: {
     height: GENRE_CARD_HEIGHT,
-    borderRadius: 12,
+    borderRadius: RADIUS.card,
     borderCurve: "continuous",
     overflow: "hidden",
-    padding: 14,
+    paddingVertical: 16,
+    paddingHorizontal: 18,
   },
   sheen: {
     position: "absolute",
@@ -92,11 +94,12 @@ const styles = StyleSheet.create({
   },
   art: {
     position: "absolute",
-    right: -12,
-    bottom: -10,
+    right: -10,
+    bottom: -8,
     width: ART_SIZE,
     height: ART_SIZE,
-    borderRadius: 6,
+    borderRadius: RADIUS.tile,
+    borderCurve: "continuous",
     overflow: "hidden",
     transform: [{ rotate: "25deg" }],
     shadowColor: "#000",

@@ -306,7 +306,7 @@ export function VideoPlayer({
           </Text>
           <Pressable
             onPress={handleRetry}
-            className="flex-row items-center gap-2 rounded-lg bg-primary px-6 py-3"
+            className="flex-row items-center gap-2 rounded-full bg-primary px-6 py-3"
             accessibilityRole="button"
             accessibilityLabel={t("video.retryLabel")}
           >
@@ -435,7 +435,7 @@ export function VideoPlayer({
                         />
                       </Animated.View>
                     ) : null}
-                    <View className="flex-row items-center gap-1.5 rounded-md bg-error px-2 py-1">
+                    <View className="flex-row items-center gap-1.5 rounded-full bg-error px-2.5 py-1">
                       <LiveDot color="#FFFFFF" size={6} />
                       <Text className="text-[11px] font-bold uppercase tracking-widest text-white">
                         {t("player.live")}
@@ -498,7 +498,7 @@ export function VideoPlayer({
     <>
       {/* Inline player */}
       <View
-        className={`aspect-video w-full overflow-hidden bg-black ${borderless ? "" : "rounded-xl"}`}
+        className={`aspect-video w-full overflow-hidden bg-black ${borderless ? "" : "rounded-[28px]"}`}
       >
         {!isFullscreen && (
           <>

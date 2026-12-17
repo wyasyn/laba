@@ -117,8 +117,8 @@ export function SheetOption({
       accessibilityState={{ selected }}
       className={
         selected
-          ? "min-h-[60px] flex-row items-center justify-between rounded-2xl bg-primary/10 px-5 py-4"
-          : "min-h-[60px] flex-row items-center justify-between rounded-2xl px-5 py-4 active:bg-primary/5"
+          ? "min-h-[60px] flex-row items-center justify-between rounded-full bg-primary/10 px-6 py-4"
+          : "min-h-[60px] flex-row items-center justify-between rounded-full px-6 py-4 active:bg-primary/5"
       }
       style={{ borderCurve: "continuous" }}
     >

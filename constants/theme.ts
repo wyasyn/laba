@@ -39,6 +39,20 @@ export type ThemePalette = { [K in keyof typeof darkColors]: string };
 /** Font family embedded via the expo-font config plugin (weights 400-700). */
 export const FONT_FAMILY = "Inter";
 
+/**
+ * Corner radii. The app uses large, soft corners everywhere: anything you tap
+ * that holds a single line (fields, buttons, chips, pills) is fully round, and
+ * cards and panels use `card`. Don't add smaller one-off radii.
+ */
+export const RADIUS = {
+  /** Cards, panels, artwork, sheets, banners. */
+  card: 28,
+  /** Small tiles inside a card, such as artwork in a genre card. */
+  tile: 18,
+  /** Fields, buttons, chips, pills: fully round. */
+  pill: 999,
+} as const;
+
 /** Appends an alpha channel to a 6-digit hex colour. `alpha` is 0 to 1. */
 export function withAlpha(hex: string, alpha: number) {
   const a = Math.round(Math.min(1, Math.max(0, alpha)) * 255)

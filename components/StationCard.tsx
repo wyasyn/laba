@@ -1,3 +1,4 @@
+import { RADIUS } from "@/constants/theme";
 import { StationTypeIcon } from "@/components/icons/StationTypeIcon";
 import { StationArtwork } from "@/components/StationArtwork";
 import { Equalizer } from "@/components/ui/Equalizer";
@@ -18,7 +19,7 @@ interface StationCardProps {
   width?: number;
 }
 
-export const CARD_RADIUS = 20;
+export const CARD_RADIUS = RADIUS.card;
 /** Height of the name and meta lines under the artwork. Rows size themselves from this. */
 export const CARD_META_HEIGHT = 50;
 

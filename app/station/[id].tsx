@@ -247,7 +247,7 @@ function TvStation({ station, related, onBack }: StationViewProps) {
           style={{ width: "100%", maxWidth: 760, alignSelf: "center" }}
         >
           <View className="flex-row items-start gap-4">
-            <View className="h-16 w-16 overflow-hidden rounded-2xl border border-border">
+            <View className="h-16 w-16 overflow-hidden rounded-[22px] border border-border">
               <StationArtwork station={station} variant="tile" size={64} />
             </View>
             <View className="flex-1">

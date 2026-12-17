@@ -6,6 +6,7 @@ import { FilterChips } from "@/components/ui/FilterChips";
 import { GENRE_COLORS, GenreCard } from "@/components/ui/GenreCard";
 import { IconButton } from "@/components/ui/IconButton";
 import { Text } from "@/components/ui/Text";
+import { RADIUS } from "@/constants/theme";
 import { useT } from "@/lib/i18n";
 import { duration, haptic } from "@/lib/motion";
 import type { Station, StationType } from "@/lib/schemas";
@@ -295,7 +296,7 @@ export default function SearchScreen() {
 
 const BACKDROP = require("@/assets/images/search/backdrop.jpg");
 
-/** A plain white field, in both themes: it reads on the photo and on the page. */
+/** A plain white pill, in both themes: it reads on the photo and on the page. */
 function SearchField({
   value,
   onChangeText,
@@ -358,8 +359,8 @@ const styles = StyleSheet.create({
     height: FIELD_HEIGHT,
     flexDirection: "row",
     alignItems: "center",
-    paddingHorizontal: 16,
-    borderRadius: 14,
+    paddingHorizontal: 18,
+    borderRadius: RADIUS.pill,
     borderCurve: "continuous",
     backgroundColor: "#FFFFFF",
     shadowColor: "#000",

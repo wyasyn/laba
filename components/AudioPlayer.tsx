@@ -175,7 +175,7 @@ export function AudioPlayer({ station }: { station: Station }) {
         <Animated.View
           entering={FadeIn.duration(duration.base)}
           exiting={FadeOut.duration(duration.fast)}
-          className="mx-6 mt-6 w-auto rounded-2xl border border-error/30 bg-error/10 px-4 py-3"
+          className="mx-6 mt-6 w-auto rounded-[28px] border border-error/30 bg-error/10 px-4 py-3"
         >
           <Text className="text-center text-sm font-medium">{error ?? t("player.errorFallback")}</Text>
           <Text className="mt-1 text-center text-xs text-text-secondary">

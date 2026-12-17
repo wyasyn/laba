@@ -30,7 +30,7 @@ export function BackupInvite({ hasHistory }: { hasHistory: boolean }) {
     <Animated.View
       entering={FadeIn.duration(duration.base)}
       exiting={FadeOut.duration(duration.fast)}
-      className="mx-6 mb-10 gap-3 rounded-3xl border border-border bg-surface p-4"
+      className="mx-6 mb-10 gap-3 rounded-[28px] border border-border bg-surface p-4"
       style={{ borderCurve: "continuous" }}
     >
       <View className="flex-row items-center gap-3">

@@ -121,7 +121,7 @@ export function YouTubePlayer({
     <>
       {/* Inline player */}
       <View
-        className={`aspect-video w-full overflow-hidden bg-black ${borderless ? "" : "rounded-xl"}`}
+        className={`aspect-video w-full overflow-hidden bg-black ${borderless ? "" : "rounded-[28px]"}`}
       >
         {!isFullscreen && (
           <>
