@@ -1,5 +1,6 @@
 import { FilterSheet, NO_FILTERS } from "@/components/StationFilterButton";
 import { GlassView } from "@/components/ui/GlassView";
+import { PressableScale } from "@/components/ui/PressableScale";
 import { Text } from "@/components/ui/Text";
 import { useT } from "@/lib/i18n";
 import type { StationFilters } from "@/lib/search";
@@ -9,7 +10,7 @@ import { FilterHorizontalIcon, Search01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react-native";
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Pressable, StyleSheet, View, type LayoutChangeEvent } from "react-native";
+import { StyleSheet, View, type LayoutChangeEvent } from "react-native";
 
 const FIELD_HEIGHT = 56;
 const BUTTON_SIZE = 44;
@@ -44,26 +45,33 @@ export function HomeSearchField({ onLayout }: { onLayout?: (e: LayoutChangeEvent
       <View style={styles.shadow}>
         <GlassView intensity={50} className="flex-row items-center rounded-full" style={styles.field}>
           {/* Side by side with the filter button (not wrapping it), so each is its own target. */}
-          <Pressable
+          {/* Static styles only: NativeWind drops a Pressable's function style, which
+              stacked the icon and text and pushed the filter button out of view. */}
+          <PressableScale
             onPress={() => router.push("/search")}
             accessibilityRole="search"
             accessibilityLabel={t("search.open")}
-            style={({ pressed }) => [styles.input, { opacity: pressed ? 0.6 : 1 }]}
+            haptics={false}
+            scaleTo={0.98}
+            containerStyle={styles.inputTarget}
+            style={styles.input}
           >
             <HugeiconsIcon icon={Search01Icon} size={20} color={colors.textSecondary} />
             <Text numberOfLines={1} className="flex-1 text-[16px] text-text-tertiary">
               {t("search.placeholder")}
             </Text>
-          </Pressable>
-          <Pressable
+          </PressableScale>
+          <PressableScale
             onPress={() => setOpen(true)}
             hitSlop={6}
             accessibilityRole="button"
             accessibilityLabel={t("filters.open")}
-            style={({ pressed }) => [styles.button, { backgroundColor: colors.primary, opacity: pressed ? 0.8 : 1 }]}
+            scaleTo={0.9}
+            containerStyle={styles.buttonTarget}
+            style={[styles.button, { backgroundColor: colors.primary }]}
           >
             <HugeiconsIcon icon={FilterHorizontalIcon} size={20} color={colors.onPrimary} />
-          </Pressable>
+          </PressableScale>
         </GlassView>
       </View>
 
@@ -94,8 +102,11 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: "rgba(255,255,255,0.18)",
   },
-  input: {
+  inputTarget: {
     flex: 1,
+    minWidth: 0,
+  },
+  input: {
     height: FIELD_HEIGHT,
     flexDirection: "row",
     alignItems: "center",
@@ -103,10 +114,12 @@ const styles = StyleSheet.create({
     paddingLeft: 20,
     paddingRight: 8,
   },
+  buttonTarget: {
+    marginRight: (FIELD_HEIGHT - BUTTON_SIZE) / 2,
+  },
   button: {
     width: BUTTON_SIZE,
     height: BUTTON_SIZE,
-    marginRight: (FIELD_HEIGHT - BUTTON_SIZE) / 2,
     borderRadius: BUTTON_SIZE / 2,
     alignItems: "center",
     justifyContent: "center",
