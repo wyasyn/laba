@@ -165,10 +165,19 @@ export function TabBar({ state, navigation }: TabBarProps) {
                     { backgroundColor: `${colors.textPrimary}14`, opacity: focused ? 1 : 0 },
                   ]}
                 />
-                <Image
-                  source={focused ? tab.selected : tab.icon}
-                  style={[styles.icon, { tintColor: color }]}
-                />
+                {/* Both icons stay mounted and only their opacity changes. Swapping the
+                    source made Android load the other image on the switch, and in a
+                    dev build without Metro that load failed and left a blank slot. */}
+                <View style={styles.icon}>
+                  <Image
+                    source={tab.icon}
+                    style={[styles.iconLayer, { tintColor: color, opacity: focused ? 0 : 1 }]}
+                  />
+                  <Image
+                    source={tab.selected}
+                    style={[styles.iconLayer, { tintColor: color, opacity: focused ? 1 : 0 }]}
+                  />
+                </View>
                 <Text
                   numberOfLines={1}
                   className="text-[11px]"
@@ -215,6 +224,13 @@ const styles = StyleSheet.create({
     borderRadius: (PILL_HEIGHT - 10) / 2,
   },
   icon: {
+    width: 24,
+    height: 24,
+  },
+  iconLayer: {
+    position: "absolute",
+    top: 0,
+    left: 0,
     width: 24,
     height: 24,
   },
