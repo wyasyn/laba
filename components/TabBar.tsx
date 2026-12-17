@@ -9,7 +9,7 @@ import { useChromeStore } from "@/stores/useChromeStore";
 import type { Tabs } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
 import { useEffect, useState, type ComponentProps } from "react";
-import { Image, InteractionManager, StyleSheet, View, type ImageSourcePropType } from "react-native";
+import { Image, StyleSheet, View, type ImageSourcePropType } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -73,19 +73,22 @@ export function TabBar({ state, navigation }: TabBarProps) {
   );
   useEffect(() => {
     const timers: ReturnType<typeof setTimeout>[] = [];
-    let task: { cancel: () => void } | undefined;
+    let idle: number | undefined;
     timers.push(
       setTimeout(() => {
-        task = InteractionManager.runAfterInteractions(() => {
-          preloadNames.forEach((name, i) => {
-            timers.push(setTimeout(() => navigation.preload(name), i * PRELOAD_GAP_MS));
-          });
-        });
+        idle = requestIdleCallback(
+          () => {
+            preloadNames.forEach((name, i) => {
+              timers.push(setTimeout(() => navigation.preload(name), i * PRELOAD_GAP_MS));
+            });
+          },
+          { timeout: 2000 },
+        );
       }, PRELOAD_DELAY_MS),
     );
     return () => {
       timers.forEach(clearTimeout);
-      task?.cancel();
+      if (idle !== undefined) cancelIdleCallback(idle);
     };
   }, [navigation, preloadNames]);
 

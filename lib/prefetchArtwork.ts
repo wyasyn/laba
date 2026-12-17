@@ -2,7 +2,6 @@ import type { Station } from "@/lib/schemas";
 import { useNetworkStore } from "@/stores/useNetworkStore";
 import { useStationStore } from "@/stores/useStationStore";
 import { Image } from "expo-image";
-import { InteractionManager } from "react-native";
 
 /** Cards per list that are on screen, or one swipe away, when it first opens. */
 const PER_LIST = 12;
@@ -27,9 +26,12 @@ export function prefetchFirstArtwork() {
     const urls = [
       ...new Set([...logosOf(featuredStations), ...logosOf(tvStations), ...logosOf(radioStations)]),
     ];
-    InteractionManager.runAfterInteractions(() => {
-      void Image.prefetch(urls, "memory-disk").catch(() => {});
-    });
+    requestIdleCallback(
+      () => {
+        void Image.prefetch(urls, "memory-disk").catch(() => {});
+      },
+      { timeout: 2000 },
+    );
     return true;
   };
 
