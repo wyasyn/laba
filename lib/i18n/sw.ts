@@ -11,11 +11,6 @@ export const sw: Partial<Record<MessageKey, string>> = {
   "tabs.radio": "Redio",
   "tabs.settings": "Mipangilio",
 
-  "onboarding.badge": "TV na Redio mubashara",
-  "onboarding.headline": "Kila kitu mubashara.\nMahali pamoja.",
-  "onboarding.body": "Tazama na usikilize chaneli za TV na vituo vya redio unavyopenda vya Uganda, pamoja na habari za kimataifa, bure.",
-  "onboarding.cta": "Anza",
-
   "home.title": "Nyumbani",
   "home.featured": "Vilivyochaguliwa",
   "home.world": "Kote duniani",

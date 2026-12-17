@@ -15,12 +15,6 @@ export const en = {
   "tabs.radio": "Radio",
   "tabs.settings": "Settings",
 
-  // Onboarding
-  "onboarding.badge": "Live TV & Radio",
-  "onboarding.headline": "Everything live.\nAll in one place.",
-  "onboarding.body": "Stream Uganda's favourite TV channels and radio stations, plus international news, free.",
-  "onboarding.cta": "Get started",
-
   // Home
   "home.title": "Home",
   "home.featured": "Featured",

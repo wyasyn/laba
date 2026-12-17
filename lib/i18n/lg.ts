@@ -14,11 +14,6 @@ export const lg: Partial<Record<MessageKey, string>> = {
   "tabs.radio": "Leediyo",
   "tabs.settings": "Ensengeka",
 
-  "onboarding.badge": "TV ne Leediyo mu butereevu",
-  "onboarding.headline": "Byonna mu butereevu.\nMu kifo kimu.",
-  "onboarding.body": "Laba era owulirize emikutu gya TV ne leediyo gy'oyagala egya Uganda, n'amawulire g'ensi yonna, ku bwereere.",
-  "onboarding.cta": "Tandika",
-
   "home.title": "Awaka",
   "home.featured": "Ebirondeddwa",
   "home.world": "Okwetooloola ensi",

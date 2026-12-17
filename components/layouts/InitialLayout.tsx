@@ -12,7 +12,6 @@ import { useBackupInviteStore } from "@/stores/useBackupInviteStore";
 import { useFavouritesStore } from "@/stores/useFavouritesStore";
 import { useLocaleStore } from "@/stores/useLocaleStore";
 import { watchNetwork } from "@/stores/useNetworkStore";
-import { useOnboardingStore } from "@/stores/useOnboardingStore";
 import { useRecentsStore } from "@/stores/useRecentsStore";
 import { useStationStore } from "@/stores/useStationStore";
 import { useTasteStore } from "@/stores/useTasteStore";
@@ -26,14 +25,12 @@ function InitialLayout() {
   const { resolved, colors } = useTheme();
   const themeVars = useThemeVars();
   const themeLoaded = useThemeStore((s) => s.isLoaded);
-  const onboardingLoaded = useOnboardingStore((s) => s.isLoaded);
 
   const [warmupDone, setWarmupDone] = useState(false);
 
   const fetchStations = useStationStore((s) => s.fetchStations);
   const hydrateFavourites = useFavouritesStore((s) => s.hydrate);
   const hydrateTheme = useThemeStore((s) => s.hydrate);
-  const hydrateOnboarding = useOnboardingStore((s) => s.hydrate);
   const hydrateRecents = useRecentsStore((s) => s.hydrate);
   const hydrateLocale = useLocaleStore((s) => s.hydrate);
   const hydrateTaste = useTasteStore((s) => s.hydrate);
@@ -43,14 +40,13 @@ function InitialLayout() {
       fetchStations(),
       hydrateFavourites(),
       hydrateTheme(),
-      hydrateOnboarding(),
       hydrateRecents(),
       hydrateLocale(),
       hydrateTaste(),
       useBackupInviteStore.getState().hydrate(),
       setupTrackPlayer(),
     ]);
-  }, [fetchStations, hydrateFavourites, hydrateTheme, hydrateOnboarding, hydrateRecents, hydrateLocale, hydrateTaste]);
+  }, [fetchStations, hydrateFavourites, hydrateTheme, hydrateRecents, hydrateLocale, hydrateTaste]);
 
   // Portrait on phones, free rotation on large screens. Re-applied when a
   // foldable opens or closes, since that changes which one it is.
@@ -69,9 +65,9 @@ function InitialLayout() {
   useEffect(() => watchCloudSync(), []);
   useEffect(() => watchAuth(), []);
 
-  // Fonts are embedded natively (expo-font config plugin), so the only things
-  // worth holding the splash for are the theme and the first route decision.
-  const ready = themeLoaded && onboardingLoaded;
+  // Fonts are embedded natively (expo-font config plugin), so the only thing
+  // worth holding the splash for is the theme.
+  const ready = themeLoaded;
 
   useEffect(() => {
     if (ready) SplashScreen.hideAsync();
