@@ -24,6 +24,8 @@ const COLOURS_FILE = join(OUTPUT_DIR, "logo-colors.json");
 // Channel avatars by YouTube channel id, collected once from a machine YouTube
 // serves normally; CI runners get a bot check instead of the channel page.
 const YOUTUBE_LOGOS = JSON.parse(readFileSync(join(__dirname, "youtube-logos.json"), "utf8"));
+// Logos for well-known stations whose source has none (station id to URL).
+const LOGO_OVERRIDES = JSON.parse(readFileSync(join(__dirname, "logo-overrides.json"), "utf8"));
 
 // ─── External API endpoints ──────────────────────────────────────────────────
 
@@ -1321,6 +1323,17 @@ async function main() {
 
   // Every source, so supplements and TV group names follow the same rules.
   for (const s of all) s.categories = cleanCategories(s.categories);
+
+  // A logo from the overrides when the source gave none.
+  let overridden = 0;
+  for (const s of all) {
+    const logo = LOGO_OVERRIDES[s.id];
+    if (!s.logo && typeof logo === "string") {
+      s.logo = logo;
+      overridden++;
+    }
+  }
+  console.log(`Logos from logo-overrides.json: ${overridden}`);
 
   console.log("\nPicking logo colours...");
   const colours = await addLogoColours(all, await fetchPreviousColours());
