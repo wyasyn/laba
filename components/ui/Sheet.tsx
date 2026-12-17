@@ -1,5 +1,9 @@
+import { PressableScale } from "@/components/ui/PressableScale";
 import { Text } from "@/components/ui/Text";
 import { duration, easing, spring } from "@/lib/motion";
+import { useTheme } from "@/lib/useTheme";
+import { Cancel01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react-native";
 import { useEffect, useState, type ReactNode } from "react";
 import { Modal, Pressable, StyleSheet, View, useWindowDimensions } from "react-native";
 import Animated, {
@@ -20,7 +24,7 @@ interface SheetProps {
   headerAction?: ReactNode;
   /** Pinned under the content, e.g. a primary button. */
   footer?: ReactNode;
-  /** Accessibility label for the backdrop that closes the sheet. */
+  /** Accessibility label for the close button and the backdrop. */
   closeLabel: string;
   children: ReactNode;
 }
@@ -32,6 +36,7 @@ interface SheetProps {
  */
 export function Sheet({ visible, onClose, title, subtitle, headerAction, footer, closeLabel, children }: SheetProps) {
   const insets = useSafeAreaInsets();
+  const { colors } = useTheme();
   const { height } = useWindowDimensions();
   const [mounted, setMounted] = useState(visible);
   const progress = useSharedValue(0);
@@ -83,7 +88,19 @@ export function Sheet({ visible, onClose, title, subtitle, headerAction, footer,
                   <Text className="mt-1.5 text-[14px] leading-5 text-text-secondary">{subtitle}</Text>
                 ) : null}
               </View>
-              {headerAction}
+              <View className="flex-row items-center gap-2">
+                {headerAction}
+                <PressableScale
+                  onPress={onClose}
+                  hitSlop={8}
+                  scaleTo={0.9}
+                  accessibilityRole="button"
+                  accessibilityLabel={closeLabel}
+                  className="h-9 w-9 items-center justify-center rounded-full bg-primary/10"
+                >
+                  <HugeiconsIcon icon={Cancel01Icon} size={18} color={colors.textSecondary} />
+                </PressableScale>
+              </View>
             </View>
           ) : null}
 

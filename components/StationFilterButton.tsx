@@ -157,7 +157,7 @@ export function FilterSheet({ visible, onClose, onConfirm, stations, value, onCh
             }}
             hitSlop={12}
             accessibilityRole="button"
-            className="mt-1 rounded-full bg-primary/10 px-3.5 py-1.5 active:opacity-60"
+            className="h-9 justify-center rounded-full bg-primary/10 px-3.5 active:opacity-60"
           >
             <Text className="text-[13px] font-semibold text-text-secondary">{t("filters.reset")}</Text>
           </Pressable>
