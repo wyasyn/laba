@@ -2,9 +2,14 @@ import { CompactHeader, COMPACT_BAR_HEIGHT, LargeTitle, useCollapsingHeader } fr
 import { FilterChips, FILTER_CHIPS_HEIGHT } from "@/components/ui/FilterChips";
 import { GlassView } from "@/components/ui/GlassView";
 import { ShimmerGroup } from "@/components/ui/Shimmer";
+import { HomeBackdrop, useHomeBackdropHeight } from "@/components/HomeBackdrop";
+import { useTheme } from "@/lib/useTheme";
 import type { Station, StationType } from "@/lib/schemas";
 import { hasCategory, matchesFilters, topCategories, type StationFilters } from "@/lib/search";
 import { useHideTabBarOnScroll } from "@/stores/useChromeStore";
+import { useIsFocused } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import type { ImageSource } from "expo-image";
 import { useStationStore } from "@/stores/useStationStore";
 import { FlashList, type FlashListRef, type ListRenderItemInfo } from "@shopify/flash-list";
 import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
@@ -12,9 +17,11 @@ import { RefreshControl, StyleSheet, View, useWindowDimensions, type LayoutChang
 import Animated, {
   Extrapolation,
   interpolate,
+  useAnimatedReaction,
   useAnimatedStyle,
   useSharedValue,
 } from "react-native-reanimated";
+import { scheduleOnRN } from "react-native-worklets";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { EmptyState } from "./EmptyState";
 import { HeaderActions } from "./HeaderActions";
@@ -29,6 +36,14 @@ interface StationListProps {
   type: StationType;
   title: string;
   subtitle: string;
+  /** Photo behind the title and the category rail. */
+  backdrop: ImageSource | number;
+}
+
+/** Light status bar while the list is open over its photo; only when focused. */
+function PhotoStatusBar({ overPhoto }: { overPhoto: boolean }) {
+  const isFocused = useIsFocused();
+  return isFocused && overPhoto ? <StatusBar style="light" /> : null;
 }
 
 /** Bottom padding so the last row clears the tab bar and the mini-player. */
@@ -80,8 +95,11 @@ export function useStationGrid() {
   return { columns, keyExtractor, renderItem };
 }
 
-export function StationList({ type, title, subtitle }: StationListProps) {
+export function StationList({ type, title, subtitle, backdrop }: StationListProps) {
   const insets = useSafeAreaInsets();
+  const { height: windowHeight } = useWindowDimensions();
+  const backdropHeight = useHomeBackdropHeight();
+  const light = useTheme().resolved === "light";
   const { columns, keyExtractor, renderItem } = useStationGrid();
   const listRef = useRef<FlashListRef<Station>>(null);
 
@@ -110,11 +128,28 @@ export function StationList({ type, title, subtitle }: StationListProps) {
   const showSkeleton = isLoading && sourceStations.length === 0;
   const hasTabs = sourceStations.length > 0;
 
+  // The title sits lower than usual so the top of the photo shows above it,
+  // and it hands off to the compact bar once it reaches the bar.
+  const introSpacer = Math.round(windowHeight * 0.14);
+  const handoff: [number, number] = [introSpacer + 24, introSpacer + 64];
+
   // Scrolling down slides the bar, the category rail and the tab bar away so
   // the grid gets the whole screen; scrolling up brings them back.
   const hideDistance = COMPACT_BAR_HEIGHT + (hasTabs ? TABS_SLOT : 0);
-  const { scrollY, hideY, onScroll } = useCollapsingHeader({ hideDistance });
+  const { scrollY, hideY, onScroll } = useCollapsingHeader({ hideDistance, hideAfter: handoff[1] });
   useHideTabBarOnScroll(hideY, hideDistance);
+
+  // While the photo is behind the status bar and the header buttons, they use
+  // light content. In light mode the photo fades to white, so that ends partway down.
+  const [overPhoto, setOverPhoto] = useState(true);
+  const threshold = light ? backdropHeight * 0.4 : handoff[1];
+  useAnimatedReaction(
+    () => scrollY.get() < threshold,
+    (next, prev) => {
+      if (next !== prev) scheduleOnRN(setOverPhoto, next);
+    },
+    [threshold],
+  );
 
   const scrollToResults = () => {
     // If the rail is pinned, bring the top of the new results to just under it
@@ -157,10 +192,14 @@ export function StationList({ type, title, subtitle }: StationListProps) {
 
   const header = (
     <View>
+      <HomeBackdrop scrollY={scrollY} source={backdrop} height={backdropHeight} contentPosition="center" />
+      <View style={{ height: introSpacer }} />
       <LargeTitle
         title={title}
         subtitle={subtitle}
         scrollY={scrollY}
+        handoff={handoff}
+        onPhoto
         accessory={<RefreshIndicator />}
       />
       {/* The real rail floats above the list (so it can pin); this reserves its room. */}
@@ -183,6 +222,7 @@ export function StationList({ type, title, subtitle }: StationListProps) {
 
   return (
     <View className="flex-1 bg-background">
+      <PhotoStatusBar overPhoto={overPhoto} />
       <AnimatedFlashList
         ref={listRef}
         data={showSkeleton ? [] : stations}
@@ -238,8 +278,9 @@ export function StationList({ type, title, subtitle }: StationListProps) {
         title={title}
         scrollY={scrollY}
         divider={!hasTabs}
+        handoff={handoff}
         hideY={hideY}
-        right={<HeaderActions />}
+        right={<HeaderActions variant={overPhoto ? "glass" : "surface"} />}
       />
     </View>
   );

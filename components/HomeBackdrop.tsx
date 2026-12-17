@@ -32,12 +32,15 @@ export function HomeBackdrop({
   scrollY,
   source = BACKDROP,
   height: heightOverride,
+  contentPosition = "top",
 }: {
   scrollY: SharedValue<number>;
   /** The photo. Search passes its own; Home uses the default. */
   source?: ImageSource | number;
   /** Overrides the default height, for a screen that lays out differently. */
   height?: number;
+  /** Which part of the photo to keep when it is cropped. */
+  contentPosition?: "top" | "center";
 }) {
   const defaultHeight = useHomeBackdropHeight();
   const height = heightOverride ?? defaultHeight;
@@ -68,7 +71,7 @@ export function HomeBackdrop({
           source={source}
           style={StyleSheet.absoluteFill}
           contentFit="cover"
-          contentPosition="top"
+          contentPosition={contentPosition}
           transition={250}
         />
       </Animated.View>

@@ -148,21 +148,27 @@ export function LargeTitle({
   subtitle,
   scrollY,
   accessory,
+  handoff = HANDOFF,
+  onPhoto = false,
 }: {
   title: string;
   subtitle?: ReactNode;
   scrollY: SharedValue<number>;
   accessory?: ReactNode;
+  /** Scroll range over which the title fades out. Defaults to the compact bar handoff. */
+  handoff?: [number, number];
+  /** White text with a soft shadow, for a title over a photo. */
+  onPhoto?: boolean;
 }) {
   const insets = useSafeAreaInsets();
 
   const style = useAnimatedStyle(() => {
     const y = scrollY.get();
     return {
-      opacity: interpolate(y, HANDOFF, [1, 0], Extrapolation.CLAMP),
+      opacity: interpolate(y, handoff, [1, 0], Extrapolation.CLAMP),
       transform: [
         { scale: interpolate(y, [-120, 0], [1.08, 1], Extrapolation.CLAMP) },
-        { translateY: interpolate(y, [0, HANDOFF[1]], [0, 8], Extrapolation.CLAMP) },
+        { translateY: interpolate(y, [handoff[0] - 24, handoff[1]], [0, 8], Extrapolation.CLAMP) },
       ],
     };
   });
@@ -171,10 +177,20 @@ export function LargeTitle({
     <View style={{ paddingTop: insets.top + COMPACT_BAR_HEIGHT - 4 }} className="px-6 pb-5">
       <View className="flex-row items-end justify-between">
         <Animated.View style={[{ transformOrigin: "left bottom" }, style]} className="flex-1 pr-3">
-          <Text className="text-[34px] font-bold tracking-tight">{title}</Text>
+          <Text
+            className={`text-[34px] font-bold tracking-tight${onPhoto ? " text-white" : ""}`}
+            style={onPhoto ? ON_PHOTO : undefined}
+          >
+            {title}
+          </Text>
           {subtitle ? (
             typeof subtitle === "string" ? (
-              <Text className="mt-1 text-[15px] text-text-secondary">{subtitle}</Text>
+              <Text
+                className={`mt-1 text-[15px] ${onPhoto ? "font-medium text-white/85" : "text-text-secondary"}`}
+                style={onPhoto ? ON_PHOTO : undefined}
+              >
+                {subtitle}
+              </Text>
             ) : (
               subtitle
             )
@@ -185,6 +201,13 @@ export function LargeTitle({
     </View>
   );
 }
+
+/** Text shadow that keeps white copy readable over any part of a photo. */
+const ON_PHOTO = {
+  textShadowColor: "rgba(0,0,0,0.45)",
+  textShadowOffset: { width: 0, height: 1 },
+  textShadowRadius: 8,
+} as const;
 
 const styles = StyleSheet.create({
   bar: {
