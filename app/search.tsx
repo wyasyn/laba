@@ -10,8 +10,10 @@ import { RADIUS } from "@/constants/theme";
 import { useT } from "@/lib/i18n";
 import { duration, haptic } from "@/lib/motion";
 import type { Station, StationType } from "@/lib/schemas";
+import type { SharedValue } from "react-native-reanimated";
 import { hasCategory, matchesFilters, matchesQuery, topCategories, type StationFilters } from "@/lib/search";
 import { useDebounce } from "@/lib/useDebounce";
+import { useTransitionDone } from "@/lib/useTransitionDone";
 import { useTheme } from "@/lib/useTheme";
 import { useStationStore } from "@/stores/useStationStore";
 import { ArrowLeft01Icon, Cancel01Icon, Search01Icon } from "@hugeicons/core-free-icons";
@@ -19,7 +21,7 @@ import { HugeiconsIcon } from "@hugeicons/react-native";
 import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import { useIsFocused, useLocalSearchParams, useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, type RefObject, useEffect, useMemo, useRef, useState } from "react";
 import { Keyboard, Pressable, StyleSheet, TextInput, View, useWindowDimensions } from "react-native";
 import Animated, {
   Extrapolation,
@@ -77,7 +79,9 @@ export default function SearchScreen() {
   const genreColumns = Math.max(2, useGridColumns());
   const stations = useStationStore((s) => s.stations);
   const { t } = useT();
-  const typeLabels: Record<string, string> = { tv: t("tabs.tv"), radio: t("tabs.radio") };
+  // The open animation gets the frames to itself: the keyboard and the genre
+  // grid wait until it has finished.
+  const settled = useTransitionDone();
 
   // Home's genre chips open this screen with the genre already typed in.
   const { q } = useLocalSearchParams<{ q?: string }>();
@@ -178,64 +182,44 @@ export default function SearchScreen() {
     };
   });
 
-  // The photo is gone by the time the field pins, so results sit on the page.
-  const photoStyle = useAnimatedStyle(() => ({
-    opacity: interpolate(scrollY.get(), [pinOffset - 140, pinOffset], [1, 0], Extrapolation.CLAMP),
-  }));
-
   const barStyle = useAnimatedStyle(() => ({
     opacity: interpolate(scrollY.get(), [pinOffset - 24, pinOffset], [0, 1], Extrapolation.CLAMP),
   }));
 
-  const selectGenre = (genre: string) => {
+  const selectGenre = useCallback((genre: string) => {
     Keyboard.dismiss();
     setQuery(genre);
-  };
+  }, []);
 
+  const onSelectType = useCallback((next: string | null) => setType(next as StationType | null), []);
+
+  // Focus once the screen is in place: the keyboard sliding up during the
+  // open animation is what made it stutter.
+  const inputRef = useRef<TextInput>(null);
+  useEffect(() => {
+    if (settled && !q) inputRef.current?.focus();
+  }, [settled, q]);
+
+  // A memoised header, so each keystroke re-renders only the field and not the
+  // photo or the genre grid.
   const header = (
-    <View>
-      <Animated.View pointerEvents="none" style={[styles.photo, { height: backdropHeight }, photoStyle]}>
-        <HomeBackdrop scrollY={scrollY} source={BACKDROP} height={backdropHeight} />
-      </Animated.View>
-      <View style={{ height: fieldY - TITLE_HEIGHT }} />
-      <View style={{ height: TITLE_HEIGHT }} className="px-6">
-        <Text
-          accessibilityRole="header"
-          className="text-[32px] font-bold leading-[40px] tracking-tight text-white"
-          style={ON_PHOTO}
-        >
-          {t("search.title")}
-        </Text>
-      </View>
-      <View style={{ height: FIELD_HEIGHT + BAR_GAP }} />
-
-      {isSearching ? (
-        <View className="pb-3">
-          <FilterChips
-            options={TYPES}
-            labels={typeLabels}
-            allLabel={t("filters.all")}
-            selected={type}
-            onSelect={(next) => setType(next as StationType | null)}
-            counts={counts}
-            trailing={<StationFilterButton stations={stations} value={filters} onChange={setFilters} />}
-          />
-        </View>
-      ) : (
-        <Animated.View entering={FadeIn.duration(duration.base)} className="px-6 pt-5">
-          <Text className="mb-4 text-[18px] font-bold tracking-tight text-white" style={ON_PHOTO}>
-            {t("search.browseByGenre")}
-          </Text>
-          <View className="flex-row flex-wrap" style={{ marginHorizontal: -6 }}>
-            {genres.map((g) => (
-              <View key={g.genre} style={{ width: `${100 / genreColumns}%`, padding: 6 }}>
-                <GenreCard genre={g.genre} color={g.color} station={g.station} onPress={selectGenre} />
-              </View>
-            ))}
-          </View>
-        </Animated.View>
-      )}
-    </View>
+    <SearchHeader
+      scrollY={scrollY}
+      backdropHeight={backdropHeight}
+      fieldY={fieldY}
+      pinOffset={pinOffset}
+      isSearching={isSearching}
+      showGenres={settled}
+      genres={genres}
+      genreColumns={genreColumns}
+      onSelectGenre={selectGenre}
+      stations={stations}
+      type={type}
+      onSelectType={onSelectType}
+      counts={counts}
+      filters={filters}
+      onChangeFilters={setFilters}
+    />
   );
 
   return (
@@ -274,9 +258,9 @@ export default function SearchScreen() {
 
       <Animated.View style={[styles.field, fieldStyle]}>
         <SearchField
+          inputRef={inputRef}
           value={query}
           onChangeText={setQuery}
-          autoFocus={!q}
           placeholder={t("search.placeholder")}
           clearLabel={t("search.clear")}
         />
@@ -296,17 +280,114 @@ export default function SearchScreen() {
 
 const BACKDROP = require("@/assets/images/search/backdrop.jpg");
 
+type Genre = { genre: string; color: string; station?: Station };
+
+/** Photo, title and genre grid (or the result filters) above the results. */
+const SearchHeader = memo(function SearchHeader({
+  scrollY,
+  backdropHeight,
+  fieldY,
+  pinOffset,
+  isSearching,
+  showGenres,
+  genres,
+  genreColumns,
+  onSelectGenre,
+  stations,
+  type,
+  onSelectType,
+  counts,
+  filters,
+  onChangeFilters,
+}: {
+  scrollY: SharedValue<number>;
+  backdropHeight: number;
+  fieldY: number;
+  pinOffset: number;
+  isSearching: boolean;
+  /** False while the screen animates in; the grid mounts after. */
+  showGenres: boolean;
+  genres: Genre[];
+  genreColumns: number;
+  onSelectGenre: (genre: string) => void;
+  stations: Station[];
+  type: StationType | null;
+  onSelectType: (next: string | null) => void;
+  counts: Record<string, number>;
+  filters: StationFilters;
+  onChangeFilters: (next: StationFilters) => void;
+}) {
+  const { t } = useT();
+
+  // The photo is gone by the time the field pins, so results sit on the page.
+  const photoStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(scrollY.get(), [pinOffset - 140, pinOffset], [1, 0], Extrapolation.CLAMP),
+  }));
+
+  const typeLabels = useMemo<Record<string, string>>(
+    () => ({ tv: t("tabs.tv"), radio: t("tabs.radio") }),
+    [t],
+  );
+
+  return (
+    <View>
+      <Animated.View pointerEvents="none" style={[styles.photo, { height: backdropHeight }, photoStyle]}>
+        {/* No fade on the photo: the screen itself fades in, and a second fade read as slow loading. */}
+        <HomeBackdrop scrollY={scrollY} source={BACKDROP} height={backdropHeight} transition={0} />
+      </Animated.View>
+      <View style={{ height: fieldY - TITLE_HEIGHT }} />
+      <View style={{ height: TITLE_HEIGHT }} className="px-6">
+        <Text
+          accessibilityRole="header"
+          className="text-[32px] font-bold leading-[40px] tracking-tight text-white"
+          style={ON_PHOTO}
+        >
+          {t("search.title")}
+        </Text>
+      </View>
+      <View style={{ height: FIELD_HEIGHT + BAR_GAP }} />
+
+      {isSearching ? (
+        <View className="pb-3">
+          <FilterChips
+            options={TYPES}
+            labels={typeLabels}
+            allLabel={t("filters.all")}
+            selected={type}
+            onSelect={onSelectType}
+            counts={counts}
+            trailing={<StationFilterButton stations={stations} value={filters} onChange={onChangeFilters} />}
+          />
+        </View>
+      ) : showGenres ? (
+        <Animated.View entering={FadeIn.duration(duration.base)} className="px-6 pt-5">
+          <Text className="mb-4 text-[18px] font-bold tracking-tight text-white" style={ON_PHOTO}>
+            {t("search.browseByGenre")}
+          </Text>
+          <View className="flex-row flex-wrap" style={{ marginHorizontal: -6 }}>
+            {genres.map((g) => (
+              <View key={g.genre} style={{ width: `${100 / genreColumns}%`, padding: 6 }}>
+                <GenreCard genre={g.genre} color={g.color} station={g.station} onPress={onSelectGenre} />
+              </View>
+            ))}
+          </View>
+        </Animated.View>
+      ) : null}
+    </View>
+  );
+});
+
 /** A plain white pill, in both themes: it reads on the photo and on the page. */
 function SearchField({
+  inputRef,
   value,
   onChangeText,
-  autoFocus,
   placeholder,
   clearLabel,
 }: {
+  inputRef: RefObject<TextInput | null>;
   value: string;
   onChangeText: (text: string) => void;
-  autoFocus: boolean;
   placeholder: string;
   clearLabel: string;
 }) {
@@ -314,6 +395,7 @@ function SearchField({
     <View style={styles.input}>
       <HugeiconsIcon icon={Search01Icon} size={22} color="#171717" />
       <TextInput
+        ref={inputRef}
         className="ml-3 h-full flex-1 font-sans text-[16px]"
         // Android adds vertical padding and font padding that clip the text.
         style={{ color: "#0A0A0A", paddingVertical: 0, includeFontPadding: false, textAlignVertical: "center" }}
@@ -326,7 +408,6 @@ function SearchField({
         autoCapitalize="none"
         autoCorrect={false}
         returnKeyType="search"
-        autoFocus={autoFocus}
         accessibilityRole="search"
       />
       {value.length > 0 ? (
