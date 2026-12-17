@@ -45,6 +45,9 @@ importers:
       expo:
         specifier: ^58.1.4
         version: 58.1.4(41190e0f5e5d9fb216aa418f7528edf9)
+      expo-application:
+        specifier: ~58.1.2
+        version: 58.1.2(expo@58.1.4)
       expo-asset:
         specifier: ~58.0.21
         version: 58.0.21(expo@58.1.4)(react-native@0.88.2(@babel/core@7.29.0(supports-color@8.1.1))(@react-native/metro-config@0.88.2(@babel/core@7.29.0(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1))(@types/react@19.3.4)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)(typescript@6.0.3)
@@ -3247,6 +3250,11 @@ packages:
   expect@30.5.2:
     resolution: {integrity: sha512-0LNuMvs8/5mRYhnCR4k+lGV7fqPMs6Bnksda4S3zsCUmdxBpAn4zU4NNzXdq1pMKe/H4W5t/zVIDSJ/H3e0vDA==}
     engines: {node: ^18.14.0 || ^20.0.0 || ^22.0.0 || >=24.0.0}
+
+  expo-application@58.1.2:
+    resolution: {integrity: sha512-WYFdNHGaxe/j69oYREhK0cKsKYszuIuz399WXYCP+M1grfO+FCWB/RbuMgaXJsLWlzqhNjA/zLgfJ+33FwrQvw==}
+    peerDependencies:
+      expo: '*'
 
   expo-asset@58.0.21:
     resolution: {integrity: sha512-qaJmuTtswggXdBQfiUdpxrVGM7l+tH8iEDHwVDMuxyCF/kAau8sUGVuWrDKYNW4yAx7Z8ncgsT8s27pXjRH5GA==}
@@ -9814,6 +9822,10 @@ snapshots:
       jest-message-util: 30.5.1
       jest-mock: 30.5.2
       jest-util: 30.5.1
+
+  expo-application@58.1.2(expo@58.1.4):
+    dependencies:
+      expo: 58.1.4(41190e0f5e5d9fb216aa418f7528edf9)
 
   expo-asset@58.0.21(expo@58.1.4)(react-native@0.88.2(@babel/core@7.29.0(supports-color@8.1.1))(@react-native/metro-config@0.88.2(@babel/core@7.29.0(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1))(@types/react@19.3.4)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)(typescript@6.0.3):
     dependencies:

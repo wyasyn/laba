@@ -5,6 +5,7 @@ import { COMPACT_BAR_HEIGHT, CompactHeader, LargeTitle, useCollapsingHeader } fr
 import { PressableScale } from "@/components/ui/PressableScale";
 import { Text } from "@/components/ui/Text";
 import { LanguageSheet } from "@/components/LanguageSheet";
+import { appVersionLabel } from "@/lib/appVersion";
 import { SUPPORT_EMAIL } from "@/lib/constants";
 import { accountsEnabled } from "@/lib/firebase";
 import { LANGUAGE_NAMES, t as translateNow, useT, type MessageKey } from "@/lib/i18n";
@@ -50,7 +51,7 @@ import Animated, {
 
 type IconSvg = Parameters<typeof HugeiconsIcon>[0]["icon"];
 
-const APP_VERSION = Constants.expoConfig?.version ?? "1.0.0";
+const APP_VERSION = appVersionLabel();
 const APP_NAME = Constants.expoConfig?.name ?? "Laba";
 
 const THEME_OPTIONS: { mode: ThemeMode; label: MessageKey; icon: IconSvg }[] = [

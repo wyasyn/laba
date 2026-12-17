@@ -1,7 +1,7 @@
+import { appVersionLabel } from "@/lib/appVersion";
 import { SUPPORT_EMAIL } from "@/lib/constants";
 import { t } from "@/lib/i18n";
 import type { Station } from "@/lib/schemas";
-import Constants from "expo-constants";
 import { Alert, Linking, Platform } from "react-native";
 
 /**
@@ -20,7 +20,7 @@ export async function reportStation(station: Station, error?: string | null) {
     `Type: ${station.type}`,
     `Stream: ${station.streamUrl ?? (station.youtubeChannelId ? `YouTube ${station.youtubeChannelId}` : "none")}`,
     error ? `Error: ${error}` : null,
-    `App version: ${Constants.expoConfig?.version ?? "unknown"}`,
+    `App version: ${appVersionLabel()}`,
     `Platform: ${Platform.OS} ${Platform.Version}`,
   ]
     .filter((line) => line !== null)
