@@ -235,5 +235,6 @@ export const lg: Partial<Record<MessageKey, string>> = {
   "account.errorNetwork": "Tewali yintaneeti. Kebera yintaneeti yo ogezeeko nate.",
   "account.errorRateLimited": "Ogezezzaako emirundi mingi. Linda eddakiika ntono ogezeeko nate.",
   "account.errorPlayServices": "Okuyingira ne Google kwetaaga Google Play services ku ssimu eno.",
+  "account.errorNotRegistered": "Okuyingira ne Google tekukola mu nkyusa eno eya app. Kozesa email ne password kati.",
   "account.errorGeneric": "Waliwo ekitagenze bulungi. Gezaako nate.",
 };

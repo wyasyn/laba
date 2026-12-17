@@ -250,6 +250,7 @@ export const en = {
   "account.errorNetwork": "No connection. Check your internet and try again.",
   "account.errorRateLimited": "Too many attempts. Wait a few minutes and try again.",
   "account.errorPlayServices": "Google sign-in needs Google Play services on this phone.",
+  "account.errorNotRegistered": "Google sign-in isn't working in this version of the app. Use email and password for now.",
   "account.errorGeneric": "Something went wrong. Please try again.",
 } as const;
 

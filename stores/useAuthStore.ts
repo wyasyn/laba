@@ -25,6 +25,7 @@ export type AuthFailure =
   | "weakPassword"
   | "rateLimited"
   | "playServices"
+  | "notRegistered"
   | "generic";
 
 export interface AccountUser {
@@ -56,6 +57,8 @@ interface AuthStore {
 }
 
 const WEB_CLIENT_ID = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID;
+/** Google Play services CommonStatusCodes.DEVELOPER_ERROR, which the library passes through as the code. */
+const DEVELOPER_ERROR = 10;
 let googleConfigured = false;
 
 function configureGoogle() {
@@ -105,9 +108,13 @@ async function googleCredential() {
     if (!token) return { failure: "generic" as const };
     return { credential: GoogleAuthProvider.credential(token) };
   } catch (e) {
+    // Kept in release builds: logcat (tag ReactNativeJS) is the only place the real cause shows.
+    console.warn("Google sign-in failed:", isErrorWithCode(e) ? `${e.code} ${e.message}` : e);
     if (isErrorWithCode(e)) {
       if (e.code === statusCodes.IN_PROGRESS) return { failure: "cancelled" as const };
       if (e.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) return { failure: "playServices" as const };
+      // DEVELOPER_ERROR: no Android OAuth client in Google Cloud matches this package and signing SHA-1.
+      if (e.code === String(DEVELOPER_ERROR)) return { failure: "notRegistered" as const };
     }
     return { failure: "generic" as const };
   }

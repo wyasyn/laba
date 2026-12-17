@@ -232,5 +232,6 @@ export const sw: Partial<Record<MessageKey, string>> = {
   "account.errorNetwork": "Hakuna mtandao. Angalia intaneti yako kisha ujaribu tena.",
   "account.errorRateLimited": "Majaribio mengi mno. Subiri dakika chache kisha ujaribu tena.",
   "account.errorPlayServices": "Kuingia na Google kunahitaji Google Play services kwenye simu hii.",
+  "account.errorNotRegistered": "Kuingia na Google hakufanyi kazi kwenye toleo hili la programu. Tumia barua pepe na nenosiri kwa sasa.",
   "account.errorGeneric": "Hitilafu imetokea. Tafadhali jaribu tena.",
 };

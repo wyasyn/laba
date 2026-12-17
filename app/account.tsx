@@ -29,6 +29,7 @@ const FAILURE_MESSAGES: Record<Exclude<AuthFailure, "cancelled">, MessageKey> = 
   weakPassword: "account.errorWeakPassword",
   rateLimited: "account.errorRateLimited",
   playServices: "account.errorPlayServices",
+  notRegistered: "account.errorNotRegistered",
   generic: "account.errorGeneric",
 };
 
