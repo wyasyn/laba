@@ -13,14 +13,8 @@ import type { ImageSource } from "expo-image";
 import { useStationStore } from "@/stores/useStationStore";
 import { FlashList, type FlashListRef, type ListRenderItemInfo } from "@shopify/flash-list";
 import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
-import { RefreshControl, StyleSheet, View, useWindowDimensions, type LayoutChangeEvent } from "react-native";
-import Animated, {
-  Extrapolation,
-  interpolate,
-  useAnimatedReaction,
-  useAnimatedStyle,
-  useSharedValue,
-} from "react-native-reanimated";
+import { RefreshControl, StyleSheet, View, useWindowDimensions } from "react-native";
+import Animated, { useAnimatedReaction, useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { EmptyState } from "./EmptyState";
@@ -49,8 +43,10 @@ function PhotoStatusBar({ overPhoto }: { overPhoto: boolean }) {
 /** Bottom padding so the last row clears the tab bar and the mini-player. */
 export const LIST_BOTTOM_PADDING = 180;
 
-/** Vertical room for the category rail, including its breathing space. */
-const TABS_SLOT = FILTER_CHIPS_HEIGHT + 24;
+/** Space under the category chips, in the page and when pinned under the bar. */
+const RAIL_GAP = 12;
+/** Height of the pinned rail: the chips plus their gap. */
+const RAIL_HEIGHT = FILTER_CHIPS_HEIGHT + RAIL_GAP;
 
 const GRID_OUTER = 24;
 const GRID_GAP = 16;
@@ -110,10 +106,12 @@ export function StationList({ type, title, subtitle, backdrop }: StationListProp
   const [category, setCategory] = useState<string | null>(null);
   const [filters, setFilters] = useState<StationFilters>(NO_FILTERS);
 
-  // Where the rail sits in the scroll content, and where it pins on screen.
-  const [tabsY, setTabsY] = useState(0);
+  // Where the rail sits in the scroll content. Once it scrolls up to the bar,
+  // a pinned copy takes over just under the bar; a new choice brings the top
+  // of its results into view under it.
+  const tabsY = useRef(0);
   const tabsYValue = useSharedValue(0);
-  const pinnedTop = insets.top + COMPACT_BAR_HEIGHT;
+  const barBottom = insets.top + COMPACT_BAR_HEIGHT;
 
   const categories = useMemo(() => topCategories(sourceStations), [sourceStations]);
 
@@ -126,18 +124,35 @@ export function StationList({ type, title, subtitle, backdrop }: StationListProp
   );
 
   const showSkeleton = isLoading && sourceStations.length === 0;
-  const hasTabs = sourceStations.length > 0;
 
   // The title sits lower than usual so the top of the photo shows above it,
   // and it hands off to the compact bar once it reaches the bar.
   const introSpacer = Math.round(windowHeight * 0.14);
   const handoff: [number, number] = [introSpacer + 24, introSpacer + 64];
 
-  // Scrolling down slides the bar, the category rail and the tab bar away so
+  // Scrolling down slides the bar, the pinned chips and the tab bar away so
   // the grid gets the whole screen; scrolling up brings them back.
-  const hideDistance = COMPACT_BAR_HEIGHT + (hasTabs ? TABS_SLOT : 0);
+  const hideDistance = COMPACT_BAR_HEIGHT + RAIL_HEIGHT;
   const { scrollY, hideY, onScroll } = useCollapsingHeader({ hideDistance, hideAfter: handoff[1] });
   useHideTabBarOnScroll(hideY, hideDistance);
+
+  // The pinned copy mounts only while the page's own rail is under the bar.
+  // Until the rail has been measured, the page's copy is the one on screen.
+  const [pinned, setPinned] = useState(false);
+  useAnimatedReaction(
+    () => {
+      const y = tabsYValue.get();
+      return y > 0 && y - scrollY.get() <= barBottom - hideY.get();
+    },
+    (next, prev) => {
+      if (next !== prev) scheduleOnRN(setPinned, next);
+    },
+    [barBottom],
+  );
+
+  const pinnedStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: Math.max(tabsYValue.get() - scrollY.get(), barBottom - hideY.get()) }],
+  }));
 
   // While the photo is behind the status bar and the header buttons, they use
   // light content. In light mode the photo fades to white, so that ends partway down.
@@ -152,12 +167,12 @@ export function StationList({ type, title, subtitle, backdrop }: StationListProp
   );
 
   const scrollToResults = () => {
-    // If the rail is pinned, bring the top of the new results to just under it
-    // instead of leaving the viewport wherever the old list happened to be.
-    const pinOffset = tabsY - pinnedTop;
+    // If the list was scrolled past the rail, bring the rail back to just
+    // under the bar so the new results start in view.
+    const offset = tabsY.current - barBottom;
     hideY.set(0);
-    if (scrollY.get() > pinOffset) {
-      listRef.current?.scrollToOffset({ offset: pinOffset, animated: false });
+    if (scrollY.get() > offset) {
+      listRef.current?.scrollToOffset({ offset, animated: false });
     }
   };
 
@@ -171,25 +186,6 @@ export function StationList({ type, title, subtitle, backdrop }: StationListProp
     scrollToResults();
   };
 
-  const onTabsSlotLayout = (e: LayoutChangeEvent) => {
-    const y = e.nativeEvent.layout.y;
-    setTabsY(y);
-    tabsYValue.set(y);
-  };
-
-  const tabsStyle = useAnimatedStyle(() => {
-    const y = tabsYValue.get();
-    return {
-      opacity: y > 0 ? 1 : 0,
-      transform: [{ translateY: Math.max(y - scrollY.get(), pinnedTop - hideY.get()) }],
-    };
-  });
-
-  const tabsBackdropStyle = useAnimatedStyle(() => {
-    const distance = tabsYValue.get() - scrollY.get() - (pinnedTop - hideY.get());
-    return { opacity: interpolate(distance, [12, 0], [0, 1], Extrapolation.CLAMP) };
-  });
-
   const header = (
     <View>
       <HomeBackdrop scrollY={scrollY} source={backdrop} height={backdropHeight} contentPosition="center" />
@@ -202,8 +198,16 @@ export function StationList({ type, title, subtitle, backdrop }: StationListProp
         onPhoto
         accessory={<RefreshIndicator />}
       />
-      {/* The real rail floats above the list (so it can pin); this reserves its room. */}
-      {hasTabs ? <View onLayout={onTabsSlotLayout} style={{ height: TABS_SLOT }} /> : <View className="h-4" />}
+      {/* Rendered in place with the header, so it shows as soon as the title does. */}
+      <View
+        onLayout={(e) => {
+          tabsY.current = e.nativeEvent.layout.y;
+          tabsYValue.set(e.nativeEvent.layout.y);
+        }}
+        style={{ paddingBottom: RAIL_GAP + 8 }}
+      >
+        <FilterChips options={categories} selected={category} onSelect={selectCategory} />
+      </View>
       {showSkeleton ? (
         <ShimmerGroup>
           <View className="flex-row flex-wrap">
@@ -255,47 +259,45 @@ export function StationList({ type, title, subtitle, backdrop }: StationListProp
         }
       />
 
-      {hasTabs ? (
-        <Animated.View pointerEvents="box-none" style={[styles.tabs, tabsStyle]}>
-          <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, tabsBackdropStyle]}>
+      {pinned ? (
+        // Shares the bar's frosted glass, so the bar and the chips read as one header.
+        <Animated.View pointerEvents="box-none" style={[styles.pinned, pinnedStyle]}>
+          <View pointerEvents="none" style={StyleSheet.absoluteFill}>
             <GlassView style={StyleSheet.absoluteFill} intensity={60} />
             <View className="absolute bottom-0 left-0 right-0 h-px bg-border" />
-          </Animated.View>
-          <View style={styles.tabsInner}>
-            <FilterChips
-              options={categories}
-              selected={category}
-              onSelect={selectCategory}
-              trailing={
-                <StationFilterButton stations={sourceStations} value={filters} onChange={changeFilters} />
-              }
-            />
           </View>
+          <FilterChips options={categories} selected={category} onSelect={selectCategory} />
         </Animated.View>
       ) : null}
 
       <CompactHeader
         title={title}
         scrollY={scrollY}
-        divider={!hasTabs}
         handoff={handoff}
         hideY={hideY}
-        right={<HeaderActions variant={overPhoto ? "glass" : "surface"} />}
+        divider={!pinned}
+        right={
+          <>
+            <StationFilterButton
+              variant={overPhoto ? "glass" : "surface"}
+              stations={sourceStations}
+              value={filters}
+              onChange={changeFilters}
+            />
+            <HeaderActions variant={overPhoto ? "glass" : "surface"} />
+          </>
+        }
       />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  tabs: {
+  pinned: {
     position: "absolute",
     top: 0,
     left: 0,
     right: 0,
-    height: TABS_SLOT,
-  },
-  tabsInner: {
-    flex: 1,
-    justifyContent: "center",
+    height: RAIL_HEIGHT,
   },
 });

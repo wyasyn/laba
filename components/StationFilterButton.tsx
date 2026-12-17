@@ -1,6 +1,7 @@
 import { PressableScale } from "@/components/ui/PressableScale";
 import { Sheet } from "@/components/ui/Sheet";
-import { CHIP_HEIGHT } from "@/components/ui/FilterChips";
+import { Chip } from "@/components/ui/Chip";
+import { GlassView } from "@/components/ui/GlassView";
 import { Text } from "@/components/ui/Text";
 import { useT } from "@/lib/i18n";
 import { haptic } from "@/lib/motion";
@@ -22,6 +23,8 @@ import { Pressable, ScrollView, View } from "react-native";
 export const NO_FILTERS: StationFilters = { country: null, language: null };
 
 interface StationFilterButtonProps {
+  /** Matches IconButton: surface on themed backgrounds, glass over a photo. */
+  variant?: "surface" | "glass";
   /** Stations the options are drawn from. */
   stations: Station[];
   value: StationFilters;
@@ -29,10 +32,10 @@ interface StationFilterButtonProps {
 }
 
 /**
- * Round button that sits at the end of a category rail and opens a sheet to
- * narrow the list by country and language. Filled while any filter is on.
+ * Round header button, sized like the search button beside it, that opens a
+ * sheet to narrow the list by country and language. Filled while any filter is on.
  */
-export function StationFilterButton({ stations, value, onChange }: StationFilterButtonProps) {
+export function StationFilterButton({ variant = "surface", stations, value, onChange }: StationFilterButtonProps) {
   const { colors } = useTheme();
   const [open, setOpen] = useState(false);
   const { t, plural } = useT();
@@ -43,10 +46,8 @@ export function StationFilterButton({ stations, value, onChange }: StationFilter
   const activeCount = (value.country ? 1 : 0) + (value.language ? 1 : 0);
   const active = activeCount > 0;
 
-  const set = (next: StationFilters) => {
-    haptic.select();
-    onChange(next);
-  };
+  // Chips give their own haptic; the reset button adds one where it's pressed.
+  const set = (next: StationFilters) => onChange(next);
 
   const summary = [value.country && countryName(value.country), value.language && languageName(value.language)]
     .filter(Boolean)
@@ -56,13 +57,24 @@ export function StationFilterButton({ stations, value, onChange }: StationFilter
     <>
       <PressableScale
         onPress={() => setOpen(true)}
+        hitSlop={8}
         accessibilityRole="button"
         accessibilityLabel={active ? t("filters.active", { summary }) : t("filters.open")}
         scaleTo={0.9}
-        className={active ? "items-center justify-center rounded-full bg-primary" : "items-center justify-center rounded-full border border-border bg-surface"}
-        style={{ width: CHIP_HEIGHT, height: CHIP_HEIGHT }}
       >
-        <HugeiconsIcon icon={FilterHorizontalIcon} size={18} color={active ? colors.onPrimary : colors.textPrimary} />
+        {active ? (
+          <View className="items-center justify-center rounded-full bg-primary" style={SIZE}>
+            <HugeiconsIcon icon={FilterHorizontalIcon} size={18} color={colors.onPrimary} />
+          </View>
+        ) : variant === "glass" ? (
+          <GlassView dark style={SIZE} className="items-center justify-center">
+            <HugeiconsIcon icon={FilterHorizontalIcon} size={18} color="#FFFFFF" />
+          </GlassView>
+        ) : (
+          <View className="items-center justify-center rounded-full border border-border bg-surface" style={SIZE}>
+            <HugeiconsIcon icon={FilterHorizontalIcon} size={18} color={colors.textPrimary} />
+          </View>
+        )}
         {active ? (
           <View
             className="absolute items-center justify-center rounded-full bg-background"
@@ -82,7 +94,10 @@ export function StationFilterButton({ stations, value, onChange }: StationFilter
         headerAction={
           active ? (
             <Pressable
-              onPress={() => set(NO_FILTERS)}
+              onPress={() => {
+                haptic.select();
+                set(NO_FILTERS);
+              }}
               hitSlop={12}
               accessibilityRole="button"
               className="mt-1 rounded-full bg-primary/10 px-3.5 py-1.5 active:opacity-60"
@@ -127,6 +142,9 @@ export function StationFilterButton({ stations, value, onChange }: StationFilter
   );
 }
 
+/** Same size as IconButton, so it pairs with the search button. */
+const SIZE = { width: 40, height: 40, borderRadius: 20 };
+
 /** Options shown before "Show all", so a long list doesn't crowd the sheet. */
 const COLLAPSED = 7;
 
@@ -166,26 +184,9 @@ function Group({
         <Text className="text-[14px] text-text-secondary">{selected === null ? anyLabel : labelOf(selected)}</Text>
       </View>
       <View className="flex-row flex-wrap" style={{ gap: 10 }}>
-        {items.map(({ value, label }) => {
-          const on = selected === value;
-          return (
-            <Pressable
-              key={value ?? ""}
-              onPress={() => onSelect(value)}
-              accessibilityRole="button"
-              accessibilityState={{ selected: on }}
-              className={
-                on
-                  ? "h-11 justify-center rounded-full border border-primary bg-primary px-5"
-                  : "h-11 justify-center rounded-full border border-border px-5 active:bg-primary/5"
-              }
-            >
-              <Text className={on ? "text-[15px] font-semibold text-primary-foreground" : "text-[15px] font-medium"}>
-                {label}
-              </Text>
-            </Pressable>
-          );
-        })}
+        {items.map(({ value, label }) => (
+          <Chip key={value ?? ""} label={label} selected={selected === value} onPress={() => onSelect(value)} />
+        ))}
       </View>
       {hidden > 0 ? (
         <Pressable

@@ -1,14 +1,7 @@
 import { useT } from "@/lib/i18n";
-import { duration, haptic } from "@/lib/motion";
-import { useTheme } from "@/lib/useTheme";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Pressable, ScrollView, View, type LayoutChangeEvent } from "react-native";
-import Animated, {
-  interpolateColor,
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming,
-} from "react-native-reanimated";
+import { ScrollView, View, type LayoutChangeEvent } from "react-native";
+import { Chip, CHIP_HEIGHT } from "./Chip";
 
 interface FilterChipsProps {
   options: string[];
@@ -25,16 +18,14 @@ interface FilterChipsProps {
 }
 
 export const FILTER_CHIPS_HEIGHT = 44;
-/** Height of one pill, and of the filter button that sits beside the row. */
-export const CHIP_HEIGHT = 36;
+export { CHIP_HEIGHT };
 const GUTTER = 24;
 
 type Frame = { x: number; width: number };
 
 /**
- * Category pills on one row that scrolls sideways (never wraps), styled like the desktop
- * app's: bordered pills, the selected one filled. The selected pill is scrolled towards
- * the middle so the next options show.
+ * A row of Chips that scrolls sideways (never wraps), with "All" first. The
+ * selected chip is scrolled towards the middle so the next options show.
  */
 export function FilterChips({
   options,
@@ -97,7 +88,8 @@ export function FilterChips({
           key={value ?? ""}
           label={label}
           count={counts?.[value ?? ""]}
-          active={selected === value}
+          selected={selected === value}
+          accessibilityRole="tab"
           onLayout={onChipLayout(value ?? "")}
           onPress={() => onSelect(value === null || selected === value ? null : value)}
         />
@@ -111,67 +103,5 @@ export function FilterChips({
       {rail}
       {trailing}
     </View>
-  );
-}
-
-function Chip({
-  label,
-  count,
-  active,
-  onPress,
-  onLayout,
-}: {
-  label: string;
-  count?: number;
-  active: boolean;
-  onPress: () => void;
-  onLayout: (e: LayoutChangeEvent) => void;
-}) {
-  const { colors } = useTheme();
-  const progress = useSharedValue(active ? 1 : 0);
-
-  useEffect(() => {
-    progress.set(withTiming(active ? 1 : 0, { duration: duration.base }));
-  }, [active, progress]);
-
-  const chipStyle = useAnimatedStyle(() => ({
-    backgroundColor: interpolateColor(progress.get(), [0, 1], [colors.surface, colors.primary]),
-    borderColor: interpolateColor(progress.get(), [0, 1], [colors.border, colors.primary]),
-  }));
-
-  const textStyle = useAnimatedStyle(() => ({
-    color: interpolateColor(progress.get(), [0, 1], [colors.textSecondary, colors.onPrimary]),
-  }));
-
-  const countStyle = useAnimatedStyle(() => ({
-    color: interpolateColor(progress.get(), [0, 1], [colors.textTertiary, colors.onPrimary]),
-    opacity: 0.75 + progress.get() * 0.1,
-  }));
-
-  return (
-    <Pressable
-      onLayout={onLayout}
-      onPress={() => {
-        haptic.select();
-        onPress();
-      }}
-      accessibilityRole="tab"
-      accessibilityState={{ selected: active }}
-      accessibilityLabel={count != null ? `${label}, ${count}` : label}
-    >
-      <Animated.View
-        style={[chipStyle, { height: CHIP_HEIGHT, borderWidth: 1 }]}
-        className="flex-row items-center gap-1.5 rounded-full px-4"
-      >
-        <Animated.Text style={textStyle} className="font-sans text-[13px] font-semibold capitalize">
-          {label}
-        </Animated.Text>
-        {count != null ? (
-          <Animated.Text style={countStyle} className="font-sans text-[11px] font-semibold">
-            {count}
-          </Animated.Text>
-        ) : null}
-      </Animated.View>
-    </Pressable>
   );
 }
