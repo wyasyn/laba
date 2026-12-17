@@ -44,7 +44,7 @@ function keyExtractor(item: Station) {
 function renderItem({ item }: { item: Station }) {
   return (
     <View style={{ width: CARD_WIDTH }}>
-      <StationCard station={item} />
+      <StationCard station={item} width={CARD_WIDTH} />
     </View>
   );
 }

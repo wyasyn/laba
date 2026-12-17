@@ -65,14 +65,17 @@ export function GridCell({ index, columns, children }: { index: number; columns:
  */
 export function useStationGrid() {
   const columns = useGridColumns();
+  const { width } = useWindowDimensions();
+  // Matches GridCell's padding, so cards know their size before layout.
+  const cardWidth = (width - 2 * GRID_OUTER - (columns - 1) * GRID_GAP) / columns;
   const keyExtractor = useCallback((item: Station, index: number) => `${item.id}:${index % columns}`, [columns]);
   const renderItem = useCallback(
     ({ item, index }: ListRenderItemInfo<Station>) => (
       <GridCell index={index} columns={columns}>
-        <StationCard station={item} />
+        <StationCard station={item} width={cardWidth} />
       </GridCell>
     ),
-    [columns],
+    [columns, cardWidth],
   );
   return { columns, keyExtractor, renderItem };
 }

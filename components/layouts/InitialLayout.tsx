@@ -4,6 +4,7 @@ import { watchCarLibrary } from "@/lib/carSync";
 import { watchCloudSync } from "@/lib/cloudSync";
 import { watchListening } from "@/lib/listenTracker";
 import { applyDefaultOrientation } from "@/lib/orientation";
+import { prefetchFirstArtwork } from "@/lib/prefetchArtwork";
 import { setupTrackPlayer } from "@/lib/trackPlayerSetup";
 import { useTheme, useThemeVars } from "@/lib/useTheme";
 import { VideoWarmup } from "@/lib/utils";
@@ -64,6 +65,7 @@ function InitialLayout() {
   // Sync first, so it sees the session that watchAuth reports.
   useEffect(() => watchCloudSync(), []);
   useEffect(() => watchAuth(), []);
+  useEffect(() => prefetchFirstArtwork(), []);
 
   // Fonts are embedded natively (expo-font config plugin), so the only thing
   // worth holding the splash for is the theme.

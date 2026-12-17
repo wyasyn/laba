@@ -57,6 +57,13 @@ function deriveSlices(stations: Station[]) {
 }
 
 /**
+ * The catalogue currently in state, serialised. A refresh that brings back the
+ * same catalogue (most of them: the file only changes every few hours) is then
+ * dropped instead of handing every mounted list a new array to re-render.
+ */
+let currentJson: string | null = null;
+
+/**
  * Lazily load the bundled fallback stations.
  * Only used when the remote URL is unreachable and there is no local cache.
  */
@@ -91,6 +98,7 @@ export const useStationStore = create<StationStore>((set, get) => ({
     const cached = await getCachedData<Station[]>(CACHE_KEYS.STATIONS);
 
     if (cached && cached.length > 0) {
+      currentJson = JSON.stringify(cached);
       set({
         stations: cached,
         ...deriveSlices(cached),
@@ -137,6 +145,14 @@ export const useStationStore = create<StationStore>((set, get) => ({
         set({ isRefreshing: false });
         return;
       }
+
+      const json = JSON.stringify(stations);
+      if (json === currentJson) {
+        set({ isRefreshing: false, error: null, lastFetched: Date.now() });
+        await setCacheTimestamp(CACHE_KEYS.STATIONS_TIMESTAMP);
+        return;
+      }
+      currentJson = json;
 
       set({
         stations,

@@ -14,6 +14,8 @@ import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
 
 interface StationCardProps {
   station: Station;
+  /** Card width, when the list knows it, so the artwork draws on the first frame. */
+  width?: number;
 }
 
 export const CARD_RADIUS = 20;
@@ -30,7 +32,7 @@ function metaLabel(station: Station, kind: string) {
   return category ? `${kind} · ${category.charAt(0).toUpperCase()}${category.slice(1)}` : kind;
 }
 
-export const StationCard = memo(function StationCard({ station }: StationCardProps) {
+export const StationCard = memo(function StationCard({ station, width }: StationCardProps) {
   const router = useRouter();
   const { colors } = useTheme();
   // Card is memoised; subscribing here re-renders it when the language changes.
@@ -47,7 +49,7 @@ export const StationCard = memo(function StationCard({ station }: StationCardPro
       scaleTo={0.965}
     >
       <View style={styles.art}>
-        <StationArtwork station={station} variant="tile" />
+        <StationArtwork station={station} variant="tile" size={width} />
 
         <View style={StyleSheet.absoluteFill} className="flex-row items-start p-2">
           {isOnAir ? (

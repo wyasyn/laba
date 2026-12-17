@@ -21,6 +21,12 @@ interface StationArtworkProps {
   /** Blur the image (used for ambient backgrounds). */
   blurRadius?: number;
   transition?: ImageProps["transition"];
+  /**
+   * Side of the square the artwork fills, when the caller knows it. Without it the
+   * artwork measures itself first, which costs a blank frame and a second render
+   * per card (the pop-in on lists).
+   */
+  size?: number;
 }
 
 /** Words that say nothing about which station this is. */
@@ -73,22 +79,27 @@ export const StationArtwork = memo(function StationArtwork({
   style,
   blurRadius,
   transition = 220,
+  size: knownSize,
 }: StationArtworkProps) {
   const { colors, resolved } = useTheme();
   // Remember which logo URL failed rather than a boolean, so a recycled list
   // cell showing a different station never inherits the failure.
   const [failedLogo, setFailedLogo] = useState<string | null>(null);
-  const [size, setSize] = useState(0);
+  const [measured, setMeasured] = useState(0);
+  const size = knownSize != null ? Math.round(knownSize) : measured;
 
   const showLogo = Boolean(station.logo) && failedLogo !== station.logo;
   const onError = showLogo ? () => setFailedLogo(station.logo ?? null) : undefined;
   const background = { backgroundColor: tileColor(station, colors.surfaceLight, resolved) };
 
-  const onLayout = (e: LayoutChangeEvent) => {
-    const { width, height } = e.nativeEvent.layout;
-    const next = Math.round(Math.min(width, height));
-    if (next !== size) setSize(next);
-  };
+  const onLayout =
+    knownSize != null
+      ? undefined
+      : (e: LayoutChangeEvent) => {
+          const { width, height } = e.nativeEvent.layout;
+          const next = Math.round(Math.min(width, height));
+          if (next !== measured) setMeasured(next);
+        };
 
   // Ambient backdrops only need the colour: the logo stretched and blurred.
   if (blurRadius != null) {

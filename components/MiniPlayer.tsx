@@ -73,7 +73,7 @@ function MiniPlayerRow({ compact = false }: { compact?: boolean }) {
           style={{ width: compact ? 30 : 46, height: compact ? 30 : 46, borderRadius: compact ? 8 : 12 }}
           className="overflow-hidden"
         >
-          <StationArtwork station={station} variant="tile" />
+          <StationArtwork station={station} variant="tile" size={compact ? 30 : 46} />
         </View>
         <View className="flex-1">
           <Text numberOfLines={1} className={compact ? "text-[13px] font-semibold" : "text-[15px] font-semibold"}>

@@ -27,11 +27,16 @@ export const easing = {
   out: Easing.out(Easing.cubic),
 } as const;
 
-/** Staggered entrance for list sections and hero content. */
+/**
+ * Staggered entrance for list sections and hero content. Kept short and close
+ * together: a long, far-travelling fade made screens feel slow to arrive. With
+ * five rows the last one has settled about 0.45 s after mount.
+ */
 export function enterFromBelow(index = 0) {
-  return FadeInDown.duration(duration.slow)
-    .delay(80 + index * 60)
-    .easing(easing.standard);
+  return FadeInDown.duration(duration.base)
+    .delay(40 + index * 35)
+    .easing(easing.standard)
+    .withInitialValues({ transform: [{ translateY: 12 }] });
 }
 
 const canHaptic = Platform.OS === "ios" || Platform.OS === "android";

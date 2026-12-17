@@ -17,6 +17,7 @@ import { shareStation } from "@/lib/share";
 import { SKIP_MS } from "@/lib/taste";
 import { logStreamFailure } from "@/lib/telemetry";
 import { useTheme } from "@/lib/useTheme";
+import { useTransitionDone } from "@/lib/useTransitionDone";
 import { usePlayerStore } from "@/stores/usePlayerStore";
 import { useRecentsStore } from "@/stores/useRecentsStore";
 import { useStationStore } from "@/stores/useStationStore";
@@ -129,6 +130,7 @@ function RadioStation({ station, related, onBack }: StationViewProps) {
   const { colors } = useTheme();
   const { t } = useT();
   const insets = useSafeAreaInsets();
+  const settled = useTransitionDone();
 
   return (
     <View className="flex-1 bg-background">
@@ -176,7 +178,7 @@ function RadioStation({ station, related, onBack }: StationViewProps) {
           <AudioPlayer station={station} />
         </Animated.View>
 
-        {related.length > 0 ? (
+        {settled && related.length > 0 ? (
           <View className="mt-12">
             <CategoryRow index={1} title={t("station.moreLikeThis")} stations={related} />
           </View>
@@ -210,11 +212,17 @@ function TvStation({ station, related, onBack }: StationViewProps) {
   const { colors } = useTheme();
   const { t } = useT();
   const insets = useSafeAreaInsets();
+  // The player is the heaviest thing in the app (a native video view or a WebView).
+  // Mounting it mid-animation made the screen stutter in, so a black frame of the
+  // same size holds its place until the screen has settled.
+  const settled = useTransitionDone();
 
   return (
     <View className="flex-1 bg-background">
       <View style={{ paddingTop: insets.top }} className="bg-black">
-        {station.youtubeChannelId ? (
+        {!settled ? (
+          <View className="aspect-video w-full bg-black" />
+        ) : station.youtubeChannelId ? (
           <YouTubePlayer channelId={station.youtubeChannelId} borderless onBack={onBack} />
         ) : (
           <VideoPlayer
@@ -240,7 +248,7 @@ function TvStation({ station, related, onBack }: StationViewProps) {
         >
           <View className="flex-row items-start gap-4">
             <View className="h-16 w-16 overflow-hidden rounded-2xl border border-border">
-              <StationArtwork station={station} variant="tile" />
+              <StationArtwork station={station} variant="tile" size={64} />
             </View>
             <View className="flex-1">
               <Text numberOfLines={2} className="text-[22px] font-bold leading-7 tracking-tight">
@@ -284,7 +292,7 @@ function TvStation({ station, related, onBack }: StationViewProps) {
           ) : null}
         </Animated.View>
 
-        {related.length > 0 ? (
+        {settled && related.length > 0 ? (
           <View className="mt-12">
             <CategoryRow index={1} title={t("station.moreLikeThis")} stations={related} />
           </View>

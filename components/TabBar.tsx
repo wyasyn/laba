@@ -8,8 +8,8 @@ import { useTheme } from "@/lib/useTheme";
 import { useChromeStore } from "@/stores/useChromeStore";
 import type { Tabs } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
-import { useEffect, type ComponentProps } from "react";
-import { Image, StyleSheet, View, type ImageSourcePropType } from "react-native";
+import { useEffect, useState, type ComponentProps } from "react";
+import { Image, InteractionManager, StyleSheet, View, type ImageSourcePropType } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -24,6 +24,10 @@ const PILL_GAP = 8;
 export const TAB_BAR_HEIGHT = PILL_HEIGHT + PILL_GAP;
 /** How far the fade behind the pill reaches above it. */
 const FADE_EXTRA = 40;
+
+/** Wait after launch, then between tabs, so preloading never competes with the first screen. */
+const PRELOAD_DELAY_MS = 1500;
+const PRELOAD_GAP_MS = 400;
 
 /** Outline icon by default, filled when selected. Sources live in assets/images/tabs/svg. */
 const TABS: Record<string, { label: MessageKey; icon: ImageSourcePropType; selected: ImageSourcePropType }> = {
@@ -60,6 +64,30 @@ export function TabBar({ state, navigation }: TabBarProps) {
   const hidden = useChromeStore((s) => s.tabBarHidden);
   // Extra distance so the shadow is off screen too once hidden.
   const height = TAB_BAR_HEIGHT + insets.bottom + 24;
+
+  // Tabs mount on first visit by default, so the first tap on TV or Radio built a
+  // whole grid during the switch animation. Build the other tabs in the background
+  // once the app is idle, one at a time, so that tap only has to animate.
+  const [preloadNames] = useState(() =>
+    state.routes.map((r) => r.name).filter((_, i) => i !== state.index),
+  );
+  useEffect(() => {
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    let task: { cancel: () => void } | undefined;
+    timers.push(
+      setTimeout(() => {
+        task = InteractionManager.runAfterInteractions(() => {
+          preloadNames.forEach((name, i) => {
+            timers.push(setTimeout(() => navigation.preload(name), i * PRELOAD_GAP_MS));
+          });
+        });
+      }, PRELOAD_DELAY_MS),
+    );
+    return () => {
+      timers.forEach(clearTimeout);
+      task?.cancel();
+    };
+  }, [navigation, preloadNames]);
 
   const progress = useSharedValue(hidden ? 1 : 0);
   useEffect(() => {
