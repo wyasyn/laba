@@ -17,7 +17,7 @@ import { HugeiconsIcon } from "@hugeicons/react-native";
 import { useRouter } from "expo-router";
 import { useState, type ComponentProps, type ReactNode } from "react";
 import Svg, { Path } from "react-native-svg";
-import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, TextInput, View } from "react-native";
+import { ActivityIndicator, KeyboardAvoidingView, ScrollView, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 type IconSvg = ComponentProps<typeof HugeiconsIcon>["icon"];
@@ -52,7 +52,7 @@ export default function AccountScreen() {
   const status = useAuthStore((s) => s.status);
 
   return (
-    <KeyboardAvoidingView className="flex-1 bg-background" behavior={Platform.OS === "ios" ? "padding" : undefined}>
+    <KeyboardAvoidingView className="flex-1 bg-background" behavior="padding">
       <View style={{ paddingTop: insets.top + 8 }} className="flex-row items-center gap-3 px-5 pb-4">
         <IconButton icon={ArrowLeft01Icon} onPress={() => router.back()} accessibilityLabel={t("common.goBack")} />
         <Text className="flex-1 text-[17px] font-semibold">{t("account.title")}</Text>
