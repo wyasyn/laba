@@ -46,6 +46,7 @@ export const lg: Partial<Record<MessageKey, string>> = {
   "empty.title": "Tewali kizuuliddwa",
   "empty.message": "Gezaako ekigambo ekirala",
 
+  "search.title": "Noonya",
   "search.open": "Noonya TV ne leediyo",
   "search.placeholder": "Emikutu, leediyo, ebika",
   "search.defaultPlaceholder": "Noonya leediyo ne TV",

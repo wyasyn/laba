@@ -50,6 +50,7 @@ export const en = {
   "empty.message": "Try a different search term",
 
   // Search and filters
+  "search.title": "Search",
   "search.open": "Search TV and radio",
   "search.placeholder": "Channels, stations, genres",
   "search.defaultPlaceholder": "Search stations",

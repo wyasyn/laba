@@ -1,6 +1,6 @@
 import { withAlpha } from "@/constants/theme";
 import { useTheme } from "@/lib/useTheme";
-import { Image } from "expo-image";
+import { Image, type ImageSource } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { StyleSheet, useWindowDimensions } from "react-native";
 import Animated, {
@@ -28,8 +28,19 @@ export function useHomeBackdropHeight() {
  * so the rows below sit on a plain surface. Place it first in the scroll
  * content; it is absolutely positioned and does not take up space.
  */
-export function HomeBackdrop({ scrollY }: { scrollY: SharedValue<number> }) {
-  const height = useHomeBackdropHeight();
+export function HomeBackdrop({
+  scrollY,
+  source = BACKDROP,
+  height: heightOverride,
+}: {
+  scrollY: SharedValue<number>;
+  /** The photo. Search passes its own; Home uses the default. */
+  source?: ImageSource | number;
+  /** Overrides the default height, for a screen that lays out differently. */
+  height?: number;
+}) {
+  const defaultHeight = useHomeBackdropHeight();
+  const height = heightOverride ?? defaultHeight;
   const reduceMotion = useReducedMotion();
   const { colors } = useTheme();
   const bg = colors.background;
@@ -54,7 +65,7 @@ export function HomeBackdrop({ scrollY }: { scrollY: SharedValue<number> }) {
     <Animated.View pointerEvents="none" style={[styles.root, { height }, rootStyle]}>
       <Animated.View style={[StyleSheet.absoluteFill, imageStyle]}>
         <Image
-          source={BACKDROP}
+          source={source}
           style={StyleSheet.absoluteFill}
           contentFit="cover"
           contentPosition="top"

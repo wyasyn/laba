@@ -43,6 +43,7 @@ export const sw: Partial<Record<MessageKey, string>> = {
   "empty.title": "Hakuna vituo vilivyopatikana",
   "empty.message": "Jaribu neno lingine la kutafuta",
 
+  "search.title": "Tafuta",
   "search.open": "Tafuta TV na redio",
   "search.placeholder": "Chaneli, vituo, aina",
   "search.defaultPlaceholder": "Tafuta vituo",
