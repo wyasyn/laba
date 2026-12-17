@@ -42,6 +42,19 @@ function usePersonalRows(now: number) {
   );
 }
 
+function sameHour(a: number, b: number) {
+  return Math.abs(a - b) < 3_600_000 && new Date(a).getHours() === new Date(b).getHours();
+}
+
+/**
+ * Light status bar while Home is open over the photo. Kept in its own component
+ * so focus changes re-render only this, not the whole screen.
+ */
+function HomeStatusBar({ overPhoto }: { overPhoto: boolean }) {
+  const isFocused = useIsFocused();
+  return isFocused && overPhoto ? <StatusBar style="light" /> : null;
+}
+
 function greetingKey(now: number): MessageKey {
   const hour = new Date(now).getHours();
   if (hour < 12) return "home.greetingMorning";
@@ -62,7 +75,6 @@ export default function HomeScreen() {
   const backdropHeight = useHomeBackdropHeight();
   const { height: windowHeight } = useWindowDimensions();
   const light = useTheme().resolved === "light";
-  const isFocused = useIsFocused();
 
   const {
     stations,
@@ -85,9 +97,10 @@ export default function HomeScreen() {
   const genres = useMemo(() => topCategories(stations, 8), [stations]);
 
   // The tab stays mounted, so the clock is re-read on every visit to keep the
-  // greeting and the time-of-day order fresh.
+  // greeting and the time-of-day order fresh. Within the same hour the old value
+  // is kept, so a plain tab switch doesn't rebuild every row.
   const [now, setNow] = useState(Date.now);
-  useFocusEffect(useCallback(() => setNow(Date.now()), []));
+  useFocusEffect(useCallback(() => setNow((prev) => (sameHour(prev, Date.now()) ? prev : Date.now())), []));
   const personal = usePersonalRows(now);
 
   const showSkeleton = isLoading && stations.length === 0;
@@ -135,7 +148,7 @@ export default function HomeScreen() {
 
   return (
     <View className="flex-1 bg-background">
-      {isFocused && overPhoto ? <StatusBar style="light" /> : null}
+      <HomeStatusBar overPhoto={overPhoto} />
       <Animated.ScrollView
         onScroll={onScroll}
         scrollEventThrottle={16}

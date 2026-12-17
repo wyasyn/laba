@@ -1,5 +1,5 @@
-import { useIsFocused } from "expo-router";
-import { useEffect } from "react";
+import { useFocusEffect } from "expo-router";
+import { useCallback } from "react";
 import { useAnimatedReaction, type SharedValue } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { create } from "zustand";
@@ -20,7 +20,6 @@ export const useChromeStore = create<ChromeStore>((set) => ({
  * useCollapsingHeader's `hideY`). Leaving the screen shows everything again.
  */
 export function useHideTabBarOnScroll(hideY: SharedValue<number>, hideDistance: number) {
-  const isFocused = useIsFocused();
   const setTabBarHidden = useChromeStore((s) => s.setTabBarHidden);
 
   useAnimatedReaction(
@@ -31,9 +30,15 @@ export function useHideTabBarOnScroll(hideY: SharedValue<number>, hideDistance: 
     [hideDistance],
   );
 
-  useEffect(() => {
-    if (isFocused) return;
-    hideY.set(0);
-    setTabBarHidden(false);
-  }, [isFocused, hideY, setTabBarHidden]);
+  // The reset runs as the focus effect's cleanup, on blur. useIsFocused would
+  // re-render the whole screen on every tab switch, in and out.
+  useFocusEffect(
+    useCallback(
+      () => () => {
+        hideY.set(0);
+        setTabBarHidden(false);
+      },
+      [hideY, setTabBarHidden],
+    ),
+  );
 }

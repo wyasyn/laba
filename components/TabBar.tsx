@@ -3,7 +3,7 @@ import { PressableScale } from "@/components/ui/PressableScale";
 import { Text } from "@/components/ui/Text";
 import { useT } from "@/lib/i18n";
 import type { MessageKey } from "@/lib/i18n";
-import { duration, easing } from "@/lib/motion";
+import { duration, easing, haptic } from "@/lib/motion";
 import { useTheme } from "@/lib/useTheme";
 import { useChromeStore } from "@/stores/useChromeStore";
 import type { Tabs } from "expo-router";
@@ -134,11 +134,20 @@ export function TabBar({ state, navigation }: TabBarProps) {
             const focused = state.index === index;
             const color = focused ? colors.textPrimary : colors.textSecondary;
 
+            // Switch on touch-down, as native tab bars do, so the time the finger
+            // rests on the screen isn't added to the switch. The haptic goes with
+            // it. A tap on the tab already open still reports on release.
+            const emitPress = () =>
+              navigation.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
+
+            const onPressIn = () => {
+              haptic.tap();
+              if (focused) return;
+              if (!emitPress().defaultPrevented) navigation.navigate(route.name, route.params);
+            };
+
             const onPress = () => {
-              const event = navigation.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
-              if (!focused && !event.defaultPrevented) {
-                navigation.navigate(route.name, route.params);
-              }
+              if (focused) emitPress();
             };
 
             const onLongPress = () => navigation.emit({ type: "tabLongPress", target: route.key });
@@ -146,7 +155,9 @@ export function TabBar({ state, navigation }: TabBarProps) {
             return (
               <PressableScale
                 key={route.key}
+                onPressIn={onPressIn}
                 onPress={onPress}
+                haptics={false}
                 onLongPress={onLongPress}
                 scaleTo={0.92}
                 accessibilityRole="tab"

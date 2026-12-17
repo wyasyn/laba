@@ -38,9 +38,9 @@ function JsTabLayout() {
         tabBar={(props) => <TabBar {...props} />}
         screenOptions={{
           headerShown: false,
-          // Tabs cross-fade with a small slide instead of cutting, and each scene
-          // paints the theme background so nothing flashes underneath.
-          animation: "shift",
+          // Tabs cross-fade instead of cutting, and each scene paints the theme
+          // background so nothing flashes underneath.
+          animation: "fade",
           sceneStyle: { backgroundColor: colors.background },
         }}
       >
