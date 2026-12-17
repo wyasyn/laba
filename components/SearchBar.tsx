@@ -50,7 +50,7 @@ export const SearchBar = memo(
       <View className={cn("mx-6 flex-row items-center gap-2", className)}>
         <Animated.View
           style={shellStyle}
-          className={cn("flex-1 flex-row items-center border px-4", compact ? "h-10 rounded-xl" : "h-12 rounded-2xl")}
+          className={cn("flex-1 flex-row items-center rounded-full border px-4", compact ? "h-11" : "h-12")}
         >
           <HugeiconsIcon icon={Search01Icon} size={19} color={colors.textSecondary} />
           <TextInput

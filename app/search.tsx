@@ -3,18 +3,18 @@ import { SearchBar } from "@/components/SearchBar";
 import { NO_FILTERS, StationFilterButton } from "@/components/StationFilterButton";
 import { useStationGrid } from "@/components/StationList";
 import { FilterChips } from "@/components/ui/FilterChips";
+import { GenreChip } from "@/components/ui/GenreChip";
 import { IconButton } from "@/components/ui/IconButton";
-import { PressableScale } from "@/components/ui/PressableScale";
 import { Text } from "@/components/ui/Text";
 import { useT } from "@/lib/i18n";
-import { duration, haptic } from "@/lib/motion";
+import { duration } from "@/lib/motion";
 import type { StationType } from "@/lib/schemas";
 import { matchesFilters, matchesQuery, topCategories, type StationFilters } from "@/lib/search";
 import { useDebounce } from "@/lib/useDebounce";
 import { useStationStore } from "@/stores/useStationStore";
 import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
 import { FlashList } from "@shopify/flash-list";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useMemo, useState } from "react";
 import { View } from "react-native";
 import Animated, { FadeIn } from "react-native-reanimated";
@@ -31,7 +31,9 @@ export default function SearchScreen() {
   const { t } = useT();
   const typeLabels: Record<string, string> = { tv: t("tabs.tv"), radio: t("tabs.radio") };
 
-  const [query, setQuery] = useState("");
+  // Home's genre chips open this screen with the genre already typed in.
+  const { q } = useLocalSearchParams<{ q?: string }>();
+  const [query, setQuery] = useState(q ?? "");
   const [type, setType] = useState<StationType | null>(null);
   const [filters, setFilters] = useState<StationFilters>(NO_FILTERS);
   const debouncedQuery = useDebounce(query, 200);
@@ -64,7 +66,7 @@ export default function SearchScreen() {
         <IconButton icon={ArrowLeft01Icon} onPress={() => router.back()} accessibilityLabel={t("common.goBack")} />
         <SearchBar
           compact
-          autoFocus
+          autoFocus={!q}
           value={query}
           onChangeText={setQuery}
           placeholder={t("search.placeholder")}
@@ -108,18 +110,7 @@ export default function SearchScreen() {
           </Text>
           <View className="flex-row flex-wrap gap-2">
             {suggestions.map((c) => (
-              <PressableScale
-                key={c}
-                onPress={() => {
-                  haptic.select();
-                  setQuery(c);
-                }}
-                accessibilityRole="button"
-                accessibilityLabel={t("search.searchFor", { term: c })}
-                className="rounded-full border border-border bg-surface px-4 py-2"
-              >
-                <Text className="text-[14px] font-medium capitalize">{c}</Text>
-              </PressableScale>
+              <GenreChip key={c} genre={c} onPress={() => setQuery(c)} />
             ))}
           </View>
         </Animated.View>

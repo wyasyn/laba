@@ -331,7 +331,7 @@ function ThemeSegmentedControl() {
   const onLayout = (e: LayoutChangeEvent) => width.set(e.nativeEvent.layout.width - 8);
 
   return (
-    <View onLayout={onLayout} className="flex-row rounded-xl bg-surface-light p-1">
+    <View onLayout={onLayout} className="flex-row rounded-full bg-surface-light p-1">
       <Animated.View
         style={[
           indicatorStyle,
@@ -340,7 +340,7 @@ function ThemeSegmentedControl() {
             top: 4,
             bottom: 4,
             left: 4,
-            borderRadius: 9,
+            borderRadius: 999,
             // A surface colour sat too close to the track in both themes, so the
             // selected option uses the primary fill instead.
             backgroundColor: colors.primary,
