@@ -300,22 +300,6 @@
     "color": "#c5271c"
   },
   {
-    "id": "meru-tv",
-    "name": "MERU TV",
-    "type": "tv",
-    "logo": "https://i.imgur.com/EPmWNfz.jpg",
-    "streamUrl": "https://goliveafrica.media:9998/live/628e5c1991061/index.m3u8",
-    "description": "general",
-    "language": "English",
-    "country": "KE",
-    "categories": [
-      "general"
-    ],
-    "website": "http://merudigital.co.ke/",
-    "isFeatured": false,
-    "color": "#f8387c"
-  },
-  {
     "id": "ibn-tv",
     "name": "IBN TV",
     "type": "tv",
@@ -330,22 +314,6 @@
     "website": "https://www.ibn-tv.co.tz/",
     "isFeatured": false,
     "color": "#2c79be"
-  },
-  {
-    "id": "ibn-tv-africa",
-    "name": "IBN TV Africa",
-    "type": "tv",
-    "logo": "https://i.imgur.com/eKy2ocd.png",
-    "streamUrl": "http://68.183.41.209:8080/live/5d9a537c64b9c/index.m3u8",
-    "description": "religious",
-    "language": "English",
-    "country": "TZ",
-    "categories": [
-      "religious"
-    ],
-    "website": "http://www.ibn-tv.co.tz/",
-    "isFeatured": false,
-    "color": "#1971b7"
   },
   {
     "id": "mahaasin-tv",
@@ -460,22 +428,6 @@
     "color": "#187cc4"
   },
   {
-    "id": "isango-tv",
-    "name": "Isango TV",
-    "type": "tv",
-    "logo": "https://i.imgur.com/EfsHaMQ.png",
-    "streamUrl": "http://80.241.215.175:1935/isangostar/isangostar/playlist.m3u8",
-    "description": "music",
-    "language": "Kinyarwanda",
-    "country": "RW",
-    "categories": [
-      "music"
-    ],
-    "website": "http://www.isangostar.rw/",
-    "isFeatured": false,
-    "color": "#02bbe4"
-  },
-  {
     "id": "ssbc-tv",
     "name": "SSBC TV",
     "type": "tv",
@@ -503,6 +455,21 @@
     ],
     "isFeatured": false,
     "color": "#216fb4"
+  },
+  {
+    "id": "rl-pro-tv",
+    "name": "RL PRO TV",
+    "type": "tv",
+    "logo": "https://i.imgur.com/PIBtCEN.jpeg",
+    "streamUrl": "https://stream.berosat.live:19360/rlpro-tv/rlpro-tv.m3u8",
+    "description": "documentary",
+    "language": "French",
+    "country": "CD",
+    "categories": [
+      "documentary"
+    ],
+    "isFeatured": false,
+    "color": "#2d27c9"
   },
   {
     "id": "espoir-tv",
@@ -2042,24 +2009,6 @@
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Deutsche_Welle_symbol_2012.svg/500px-Deutsche_Welle_symbol_2012.svg.png"
   },
   {
-    "id": "radio-galaxy-fm-100-2-fm-zzinna-ug",
-    "name": "Galaxy FM 100.2 FM ZZinna!",
-    "type": "radio",
-    "streamUrl": "https://stream.zeno.fm/ahtmyttw5mftv",
-    "logo": "https://www.galaxyfm.co.ug/wp-content/uploads/2018/01/Galaxy-FM-Logo.png",
-    "description": "african, african hip hop, dancehall",
-    "language": "Africa",
-    "country": "UG",
-    "categories": [
-      "african",
-      "african hip hop",
-      "dancehall"
-    ],
-    "website": "https://www.galaxyfm.co.ug/",
-    "isFeatured": true,
-    "color": "#e66c8e"
-  },
-  {
     "id": "radio-uganda-djs-ug",
     "name": "Uganda DJs",
     "type": "radio",
@@ -2091,6 +2040,24 @@
     "color": "#319b01"
   },
   {
+    "id": "radio-galaxy-fm-100-2-fm-zzinna-ug",
+    "name": "Galaxy FM 100.2 FM ZZinna!",
+    "type": "radio",
+    "streamUrl": "https://stream.zeno.fm/ahtmyttw5mftv",
+    "logo": "https://www.galaxyfm.co.ug/wp-content/uploads/2018/01/Galaxy-FM-Logo.png",
+    "description": "african, african hip hop, dancehall",
+    "language": "Africa",
+    "country": "UG",
+    "categories": [
+      "african",
+      "african hip hop",
+      "dancehall"
+    ],
+    "website": "https://www.galaxyfm.co.ug/",
+    "isFeatured": true,
+    "color": "#e66c8e"
+  },
+  {
     "id": "radio-bukedde-fm-ug",
     "name": "Bukedde FM",
     "type": "radio",
@@ -2103,6 +2070,49 @@
     "website": "https://www.bukedde.co.ug/",
     "isFeatured": true,
     "color": "#2c2a7d"
+  },
+  {
+    "id": "radio-capital-fm-kampala-91-3-fm-mp3-ug",
+    "name": "91.2 Capital FM",
+    "type": "radio",
+    "streamUrl": "https://capitalfm.cloudrad.io/stream",
+    "logo": "https://capitalradio.co.ug/favicon.png",
+    "description": "Radio station",
+    "language": "English",
+    "country": "UG",
+    "categories": [],
+    "website": "https://capitalradio.co.ug/",
+    "isFeatured": true
+  },
+  {
+    "id": "radio-91-2-crooze-fm-ug",
+    "name": "91.2 Crooze FM",
+    "type": "radio",
+    "streamUrl": "https://stream-159.zeno.fm/vyxwdk08apxtv",
+    "logo": "https://croozefm.com/wp-content/uploads/2024/09/cropped-site-icon-180x180.png",
+    "description": "Radio station",
+    "language": "English",
+    "country": "UG",
+    "categories": [],
+    "website": "https://croozefm.com/",
+    "isFeatured": true,
+    "color": "#fe0101"
+  },
+  {
+    "id": "radio-kiis-100-9-kampala-100-9-fm-mp3-ug",
+    "name": "KIIS 100.9 - Kampala - 100.9 FM",
+    "type": "radio",
+    "streamUrl": "http://14867.cloudrad.io:9224/live",
+    "logo": "https://i.ibb.co/xq6pTwv/302142045-131711916253380-781783264782417610-n.jpg",
+    "description": "hot hits",
+    "language": "English",
+    "country": "UG",
+    "categories": [
+      "hot hits"
+    ],
+    "website": "http://www.kiis1009.co.ug/",
+    "isFeatured": true,
+    "color": "#b6215e"
   },
   {
     "id": "radio-kfm-kampala-93-3-fm-mp3-ug",
@@ -2123,79 +2133,6 @@
     "website": "https://www.kfm.co.ug/",
     "isFeatured": true,
     "color": "#f5e70e"
-  },
-  {
-    "id": "radio-91-2-crooze-fm-ug",
-    "name": "91.2 Crooze FM",
-    "type": "radio",
-    "streamUrl": "https://stream-159.zeno.fm/vyxwdk08apxtv",
-    "logo": "https://croozefm.com/wp-content/uploads/2024/09/cropped-site-icon-180x180.png",
-    "description": "Radio station",
-    "language": "English",
-    "country": "UG",
-    "categories": [],
-    "website": "https://croozefm.com/",
-    "isFeatured": true,
-    "color": "#fe0101"
-  },
-  {
-    "id": "radio-capital-fm-kampala-91-3-fm-mp3-ug",
-    "name": "91.2 Capital FM",
-    "type": "radio",
-    "streamUrl": "https://capitalfm.cloudrad.io/stream",
-    "logo": "https://capitalradio.co.ug/favicon.png",
-    "description": "Radio station",
-    "language": "English",
-    "country": "UG",
-    "categories": [],
-    "website": "https://capitalradio.co.ug/",
-    "isFeatured": true
-  },
-  {
-    "id": "radio-beat-fm-kampala-96-3-fm-mp3-ug",
-    "name": "Beat FM 96.3",
-    "type": "radio",
-    "streamUrl": "http://5230.cloudrad.io:8354/",
-    "logo": "https://www.facebook.com/favicon.ico",
-    "description": "news",
-    "language": "English",
-    "country": "UG",
-    "categories": [
-      "news"
-    ],
-    "website": "https://tunein.com/radio/BEAT-FM-963-FM-UGANDA-s255517/",
-    "isFeatured": true
-  },
-  {
-    "id": "radio-buddu-fm-ug",
-    "name": "BUDDU FM",
-    "type": "radio",
-    "streamUrl": "https://dc4.serverse.com/proxy/ccmxrgub/stream",
-    "logo": "https://static.flashscore.com/res/_fs/image/4_favicons/_mobi/touch-icon-180x180.png?v=8",
-    "description": "🪷🪷🪷",
-    "language": "Luganda",
-    "country": "UG",
-    "categories": [
-      "🪷🪷🪷"
-    ],
-    "website": "https://www.livescore.cz/",
-    "isFeatured": true
-  },
-  {
-    "id": "radio-kiis-100-9-kampala-100-9-fm-mp3-ug",
-    "name": "KIIS 100.9 - Kampala - 100.9 FM",
-    "type": "radio",
-    "streamUrl": "http://14867.cloudrad.io:9224/live",
-    "logo": "https://i.ibb.co/xq6pTwv/302142045-131711916253380-781783264782417610-n.jpg",
-    "description": "hot hits",
-    "language": "English",
-    "country": "UG",
-    "categories": [
-      "hot hits"
-    ],
-    "website": "http://www.kiis1009.co.ug/",
-    "isFeatured": true,
-    "color": "#b6215e"
   },
   {
     "id": "radio-baba-fm-87-7-ug",
@@ -2229,6 +2166,51 @@
     "color": "#e4c706"
   },
   {
+    "id": "radio-buddu-fm-ug",
+    "name": "BUDDU FM",
+    "type": "radio",
+    "streamUrl": "https://dc4.serverse.com/proxy/ccmxrgub/stream",
+    "logo": "https://static.flashscore.com/res/_fs/image/4_favicons/_mobi/touch-icon-180x180.png?v=8",
+    "description": "🪷🪷🪷",
+    "language": "Luganda",
+    "country": "UG",
+    "categories": [
+      "🪷🪷🪷"
+    ],
+    "website": "https://www.livescore.cz/",
+    "isFeatured": true
+  },
+  {
+    "id": "radio-beat-fm-kampala-96-3-fm-mp3-ug",
+    "name": "Beat FM - Kampala - 96.3 FM",
+    "type": "radio",
+    "streamUrl": "http://5230.cloudrad.io:8354/live",
+    "description": "music",
+    "language": "English",
+    "country": "UG",
+    "categories": [
+      "music"
+    ],
+    "website": "https://beatradio.co.ug/",
+    "isFeatured": true
+  },
+  {
+    "id": "radio-94-8-xfm-kampala-ug",
+    "name": "94.8 XFM Kampala",
+    "type": "radio",
+    "streamUrl": "http://stream.hydeinnovations.com:2020/stream/xfm/stream",
+    "logo": "https://i.ibb.co/VBfTj1z/xfm.jpg",
+    "description": "hits, pop",
+    "language": "English",
+    "country": "UG",
+    "categories": [
+      "hits",
+      "pop"
+    ],
+    "website": "http://xfm.co.ug/",
+    "isFeatured": false
+  },
+  {
     "id": "radio-107-9-pearl-fm-ug",
     "name": "107.9 Pearl Fm",
     "type": "radio",
@@ -2254,22 +2236,6 @@
       "news"
     ],
     "website": "https://www.bbc.co.uk/",
-    "isFeatured": false
-  },
-  {
-    "id": "radio-94-8-xfm-kampala-ug",
-    "name": "94.8 XFM Kampala",
-    "type": "radio",
-    "streamUrl": "http://stream.hydeinnovations.com:2020/stream/xfm/stream",
-    "logo": "https://i.ibb.co/VBfTj1z/xfm.jpg",
-    "description": "hits, pop",
-    "language": "English",
-    "country": "UG",
-    "categories": [
-      "hits",
-      "pop"
-    ],
-    "website": "http://xfm.co.ug/",
     "isFeatured": false
   },
   {
@@ -2301,6 +2267,18 @@
     "isFeatured": false
   },
   {
+    "id": "radio-christmas-choir-ug",
+    "name": "Christmas choir",
+    "type": "radio",
+    "streamUrl": "https://christmas-chor-high.rautemusik.fm/?ref=radiobrowser%20Find%20more%20stations%20in%20app%20:%20https://play.google.com/store/apps/details?id=com.atf.radiogalaxy",
+    "description": "Radio station",
+    "language": "English",
+    "country": "UG",
+    "categories": [],
+    "website": "https://christmas-chor-high.rautemusik.fm/?ref=radiobrowser%20Find%20more%20stations%20in%20app%20:%20https://play.google.com/store/apps/details?id=com.atf.radiogalaxy",
+    "isFeatured": false
+  },
+  {
     "id": "radio-sanyu-fm-ug",
     "name": "88.2 Sanyu Fm",
     "type": "radio",
@@ -2327,18 +2305,6 @@
       "music"
     ],
     "website": "https://100-greatest-network.torontocast.stream/",
-    "isFeatured": false
-  },
-  {
-    "id": "radio-christmas-choir-ug",
-    "name": "Christmas choir",
-    "type": "radio",
-    "streamUrl": "https://christmas-chor-high.rautemusik.fm/?ref=radiobrowser%20Find%20more%20stations%20in%20app%20:%20https://play.google.com/store/apps/details?id=com.atf.radiogalaxy",
-    "description": "Radio station",
-    "language": "English",
-    "country": "UG",
-    "categories": [],
-    "website": "https://christmas-chor-high.rautemusik.fm/?ref=radiobrowser%20Find%20more%20stations%20in%20app%20:%20https://play.google.com/store/apps/details?id=com.atf.radiogalaxy",
     "isFeatured": false
   },
   {
@@ -2375,6 +2341,20 @@
     "isFeatured": false
   },
   {
+    "id": "radio-101-8-radio-maria-ug",
+    "name": "Radio Maria",
+    "type": "radio",
+    "streamUrl": "https://dreamsiteradiocp2.com/proxy/rmuganda2?mp=%2Fstream%3Fver%3D896679",
+    "logo": "https://ui-avatars.com/api/?name=Radio+Maria&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "description": "Radio station",
+    "language": "English",
+    "country": "UG",
+    "categories": [],
+    "website": "https://dreamsiteradiocp2.com/",
+    "isFeatured": false,
+    "color": "#1d4f91"
+  },
+  {
     "id": "radio-radio-one-ug",
     "name": "Radio One",
     "type": "radio",
@@ -2390,19 +2370,45 @@
     "isFeatured": false
   },
   {
-    "id": "radio-christ-fm-91-6-kampala-91-6-fm-aac-ug",
-    "name": "Christ FM 91.6 - Kampala - 91.6 FM",
+    "id": "radio-radio-pacis-90-9-ug",
+    "name": "Radio Pacis 90.9",
     "type": "radio",
-    "streamUrl": "http://s39.myradiostream.com/:15664/;",
-    "description": "christian, gospel, religious",
+    "streamUrl": "https://radiopacisuganda.radioca.st/stream",
+    "logo": "https://www.radiopacis.org/wp-content/uploads/2025/11/favicon.png",
+    "description": "christian",
     "language": "English",
     "country": "UG",
     "categories": [
-      "christian",
-      "gospel",
-      "religious"
+      "christian"
     ],
-    "website": "http://www.christfm.co.ug/",
+    "website": "https://www.radiopacis.org/",
+    "isFeatured": false,
+    "color": "#e43023"
+  },
+  {
+    "id": "radio-97-0-radio-city-ug",
+    "name": "97.0 Radio City",
+    "type": "radio",
+    "streamUrl": "https://cast1.asurahosting.com/proxy/richar16/stream",
+    "description": "Radio station",
+    "language": "English",
+    "country": "UG",
+    "categories": [],
+    "website": "https://www.radiocity.ug/",
+    "isFeatured": false
+  },
+  {
+    "id": "radio-busoga-royal-radio-ug",
+    "name": "BUSOGA ROYAL RADIO",
+    "type": "radio",
+    "streamUrl": "https://cast5.my-control-panel.com/proxy/busogaroyalradio/stream",
+    "description": "music",
+    "language": "Luganda",
+    "country": "UG",
+    "categories": [
+      "music"
+    ],
+    "website": "https://cast5.my-control-panel.com/proxy/busogaroyalradio/stream",
     "isFeatured": false
   },
   {
@@ -2434,32 +2440,35 @@
     "isFeatured": false
   },
   {
-    "id": "radio-busoga-royal-radio-ug",
-    "name": "BUSOGA ROYAL RADIO",
+    "id": "radio-christ-fm-91-6-kampala-91-6-fm-aac-ug",
+    "name": "Christ FM 91.6 - Kampala - 91.6 FM",
     "type": "radio",
-    "streamUrl": "https://cast5.my-control-panel.com/proxy/busogaroyalradio/stream",
-    "description": "music",
-    "language": "Luganda",
+    "streamUrl": "http://s39.myradiostream.com/:15664/;",
+    "description": "christian, gospel, religious",
+    "language": "English",
     "country": "UG",
     "categories": [
-      "music"
+      "christian",
+      "gospel",
+      "religious"
     ],
-    "website": "https://cast5.my-control-panel.com/proxy/busogaroyalradio/stream",
+    "website": "http://www.christfm.co.ug/",
     "isFeatured": false
   },
   {
-    "id": "radio-radio-pacis-90-9-ug",
-    "name": "Radio Pacis 94.5",
+    "id": "radio-bible-24-7-ug",
+    "name": "BIBLE 24/7",
     "type": "radio",
-    "streamUrl": "http://136.243.44.41:8182/stream",
-    "logo": "https://www.radiopacis.org/wp-content/uploads/2025/11/logo_ris.jpg",
-    "description": "Radio station",
+    "streamUrl": "http://c28.radioboss.fm:8335/stream",
+    "logo": "https://firebasestorage.googleapis.com/v0/b/radiogalaxy-580f4.appspot.com/o/images%2FIMG_20240205_182906758.jpg?alt=media&token=16f8e335-131d-439b-9827-caf40a592f3b",
+    "description": "religious",
     "language": "English",
     "country": "UG",
-    "categories": [],
-    "website": "https://www.radiopacis.org/",
-    "isFeatured": false,
-    "color": "#e1483a"
+    "categories": [
+      "religious"
+    ],
+    "website": "http://c28.radioboss.fm:8335/stream",
+    "isFeatured": false
   },
   {
     "id": "radio-ejazz-radio-ug",
@@ -2472,6 +2481,45 @@
     "categories": [],
     "website": "https://radio.ejazzug.com/",
     "isFeatured": false
+  },
+  {
+    "id": "radio-mega-100-fm-ug",
+    "name": "Mega 100 FM",
+    "type": "radio",
+    "streamUrl": "https://s2.myradiostream.com/8560/listen.mp3",
+    "logo": "https://ui-avatars.com/api/?name=Mega+100+FM&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "description": "Radio station",
+    "language": "English",
+    "country": "UG",
+    "categories": [],
+    "isFeatured": false,
+    "color": "#1d4f92"
+  },
+  {
+    "id": "radio-nbs-89-4-fm-ug",
+    "name": "NBS 89.4 FM",
+    "type": "radio",
+    "streamUrl": "https://khodeyo.radioca.st/stream",
+    "logo": "https://ui-avatars.com/api/?name=NBS+89.4+FM&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "description": "Radio station",
+    "language": "English",
+    "country": "UG",
+    "categories": [],
+    "isFeatured": false,
+    "color": "#1d4f92"
+  },
+  {
+    "id": "radio-pine-radio-uganda-ug",
+    "name": "Pine Radio - Uganda",
+    "type": "radio",
+    "streamUrl": "https://stream.zeno.fm/bbecse7al2ruv",
+    "logo": "https://ui-avatars.com/api/?name=Pine+Radio+-+Uganda&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "description": "Radio station",
+    "language": "English",
+    "country": "UG",
+    "categories": [],
+    "isFeatured": false,
+    "color": "#1d4f91"
   },
   {
     "id": "radio-akaboozi-fm-87-9-ug",
@@ -2488,83 +2536,19 @@
     "isFeatured": false
   },
   {
-    "id": "radio-97-0-radio-city-ug",
-    "name": "97.0 Radio City",
+    "id": "radio-90-6-busoga-one-fm-ug",
+    "name": "90.6 Busoga One Fm",
     "type": "radio",
-    "streamUrl": "https://cast1.asurahosting.com/proxy/richar16/stream",
-    "description": "Radio station",
-    "language": "English",
-    "country": "UG",
-    "categories": [],
-    "website": "https://www.radiocity.ug/",
-    "isFeatured": false
-  },
-  {
-    "id": "radio-101-8-radio-maria-ug",
-    "name": "Radio Maria",
-    "type": "radio",
-    "streamUrl": "https://dreamsiteradiocp2.com/proxy/rmuganda2?mp=%2Fstream%3Fver%3D896679",
-    "logo": "https://ui-avatars.com/api/?name=Radio+Maria&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
-    "description": "Radio station",
-    "language": "English",
-    "country": "UG",
-    "categories": [],
-    "website": "https://dreamsiteradiocp2.com/",
-    "isFeatured": false,
-    "color": "#1d4f91"
-  },
-  {
-    "id": "radio-mega-100-fm-ug",
-    "name": "Mega 100 FM",
-    "type": "radio",
-    "streamUrl": "https://s2.myradiostream.com/8560/listen.mp3",
-    "logo": "https://ui-avatars.com/api/?name=Mega+100+FM&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
-    "description": "Radio station",
-    "language": "English",
-    "country": "UG",
-    "categories": [],
-    "isFeatured": false,
-    "color": "#1d4f92"
-  },
-  {
-    "id": "radio-gospel-radio-east-africa-ug",
-    "name": "Gospel Radio East Africa",
-    "type": "radio",
-    "streamUrl": "https://c32.radioboss.fm:18451/stream?1641237600584",
-    "description": "christian-gospel",
-    "language": "English",
+    "streamUrl": "https://stream.zeno.fm/xna2aad7gc9uv",
+    "logo": "https://static.flashscore.com/res/_fs/image/4_favicons/_mobi/touch-icon-180x180.png?v=8",
+    "description": "current affairs",
+    "language": "Lusoga",
     "country": "UG",
     "categories": [
-      "christian-gospel"
+      "current affairs"
     ],
-    "website": "http://www.gospelradioeastafrica.org/index.html",
+    "website": "https://stream.zeno.fm/xna2aad7gc9uv",
     "isFeatured": false
-  },
-  {
-    "id": "radio-88-1-centenary-fm-ug",
-    "name": "Kitintale Christian Fellowship",
-    "type": "radio",
-    "streamUrl": "https://c24.radioboss.fm:18185/stream",
-    "description": "christian",
-    "language": "Luganda",
-    "country": "UG",
-    "categories": [
-      "christian"
-    ],
-    "isFeatured": false
-  },
-  {
-    "id": "radio-pine-radio-uganda-ug",
-    "name": "Pine Radio - Uganda",
-    "type": "radio",
-    "streamUrl": "https://stream.zeno.fm/bbecse7al2ruv",
-    "logo": "https://ui-avatars.com/api/?name=Pine+Radio+-+Uganda&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
-    "description": "Radio station",
-    "language": "English",
-    "country": "UG",
-    "categories": [],
-    "isFeatured": false,
-    "color": "#1d4f91"
   },
   {
     "id": "radio-ugonlinemedia-kampala-mp3-ug",
@@ -2600,17 +2584,31 @@
     "color": "#1c4e91"
   },
   {
-    "id": "radio-nbs-89-4-fm-ug",
-    "name": "NBS 89.4 FM",
+    "id": "radio-gospel-radio-east-africa-ug",
+    "name": "Gospel Radio East Africa",
     "type": "radio",
-    "streamUrl": "https://khodeyo.radioca.st/stream",
-    "logo": "https://ui-avatars.com/api/?name=NBS+89.4+FM&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
-    "description": "Radio station",
+    "streamUrl": "https://c32.radioboss.fm:18451/stream?1641237600584",
+    "description": "christian-gospel",
     "language": "English",
     "country": "UG",
-    "categories": [],
-    "isFeatured": false,
-    "color": "#1d4f92"
+    "categories": [
+      "christian-gospel"
+    ],
+    "website": "http://www.gospelradioeastafrica.org/index.html",
+    "isFeatured": false
+  },
+  {
+    "id": "radio-88-1-centenary-fm-ug",
+    "name": "Kitintale Christian Fellowship",
+    "type": "radio",
+    "streamUrl": "https://c24.radioboss.fm:18185/stream",
+    "description": "christian",
+    "language": "Luganda",
+    "country": "UG",
+    "categories": [
+      "christian"
+    ],
+    "isFeatured": false
   },
   {
     "id": "radio-bidibidi-fm-95-3-ug",
@@ -2627,33 +2625,17 @@
     "color": "#1d4f91"
   },
   {
-    "id": "radio-sound-city-ug",
-    "name": "Sound City",
+    "id": "radio-throwback-radio-ug",
+    "name": "THROWBACK RADIO",
     "type": "radio",
-    "streamUrl": "http://pureplay.cdnstream1.com/6038_128.mp3?DIST=TuneIn&TGT=TuneIn&maxServers=2&gdpr=0&us_privacy=1YNY&partnertok=eyJhbGciOiJIUzI1NiIsImtpZCI6InR1bmVpbiIsInR5cCI6IkpXVCJ9.eyJ0cnVzdGVkX3BhcnRu",
-    "logo": "https://firebasestorage.googleapis.com/v0/b/radiogalaxy-580f4.appspot.com/o/images%2FIMG_20240317_042200676.jpg?alt=media&token=4c28f790-ffe6-4120-9e78-610412ef61be",
-    "description": "music",
+    "streamUrl": "https://ilikeitoldskool.radioca.st/stream",
+    "description": "🎆🎎",
     "language": "English",
     "country": "UG",
     "categories": [
-      "music"
+      "🎆🎎"
     ],
-    "website": "https://24503.live.streamtheworld.com/977_HITSAAC_SC",
-    "isFeatured": false
-  },
-  {
-    "id": "radio-90-6-busoga-one-fm-ug",
-    "name": "90.6 Busoga One Fm",
-    "type": "radio",
-    "streamUrl": "https://stream.zeno.fm/xna2aad7gc9uv",
-    "logo": "https://static.flashscore.com/res/_fs/image/4_favicons/_mobi/touch-icon-180x180.png?v=8",
-    "description": "current affairs",
-    "language": "Lusoga",
-    "country": "UG",
-    "categories": [
-      "current affairs"
-    ],
-    "website": "https://stream.zeno.fm/xna2aad7gc9uv",
+    "website": "https://www.livescore.cz/",
     "isFeatured": false
   },
   {
@@ -2698,36 +2680,6 @@
     "color": "#1d4f91"
   },
   {
-    "id": "radio-bible-indepth-radio-ug",
-    "name": "Bible Indepth Radio",
-    "type": "radio",
-    "streamUrl": "https://stream.radiojar.com/n6c576nrga0uv",
-    "description": "bible, christian",
-    "language": "Afrikaans",
-    "country": "UG",
-    "categories": [
-      "bible",
-      "christian"
-    ],
-    "website": "https://bibleindepth.com/radio",
-    "isFeatured": false
-  },
-  {
-    "id": "radio-bible-24-7-ug",
-    "name": "BIBLE 24/7",
-    "type": "radio",
-    "streamUrl": "http://c28.radioboss.fm:8335/stream",
-    "logo": "https://firebasestorage.googleapis.com/v0/b/radiogalaxy-580f4.appspot.com/o/images%2FIMG_20240205_182906758.jpg?alt=media&token=16f8e335-131d-439b-9827-caf40a592f3b",
-    "description": "religious",
-    "language": "English",
-    "country": "UG",
-    "categories": [
-      "religious"
-    ],
-    "website": "http://c28.radioboss.fm:8335/stream",
-    "isFeatured": false
-  },
-  {
     "id": "radio-afribeats-mixnet-radio-ug",
     "name": "Afribeats Mixnet Radio",
     "type": "radio",
@@ -2741,37 +2693,18 @@
     "color": "#1d4f91"
   },
   {
-    "id": "radio-christian-music-channel-ug",
-    "name": "Christian music channel",
+    "id": "radio-oldtymerz-radio-ug",
+    "name": "Oldtymerz Radio",
     "type": "radio",
-    "streamUrl": "http://streaming.live365.com/a08828",
-    "description": "christian",
+    "streamUrl": "https://stream.radio.co/scf650032a/listen",
+    "logo": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=http%3A%2F%2Fradio.co&size=128",
+    "description": "Radio station",
     "language": "English",
     "country": "UG",
-    "categories": [
-      "christian"
-    ],
-    "website": "https://docradio.org/",
-    "isFeatured": false
-  },
-  {
-    "id": "radio-myradio-ug",
-    "name": "MyRadio",
-    "type": "radio",
-    "streamUrl": "http://myradioug.duckdns.org:8000/radio.mp3",
-    "logo": "https://econews.digital/wp-content/uploads/2025/11/cropped-WhatsApp-Image-2025-11-14-at-15.21.28_a76b6284.jpg",
-    "description": "easy listening, gospel, inspiration radio, inspirational",
-    "language": "English",
-    "country": "UG",
-    "categories": [
-      "easy listening",
-      "gospel",
-      "inspiration radio",
-      "inspirational"
-    ],
-    "website": "https://econews.digital/home/myradio/",
+    "categories": [],
+    "website": "https://radio.co/",
     "isFeatured": false,
-    "color": "#c9a603"
+    "color": "#f62009"
   },
   {
     "id": "radio-christ-love-radio-mp3-ug",
@@ -2790,17 +2723,18 @@
     "isFeatured": false
   },
   {
-    "id": "radio-throwback-radio-ug",
-    "name": "THROWBACK RADIO",
+    "id": "radio-sound-city-ug",
+    "name": "Sound City",
     "type": "radio",
-    "streamUrl": "https://ilikeitoldskool.radioca.st/stream",
-    "description": "🎆🎎",
+    "streamUrl": "http://pureplay.cdnstream1.com/6038_128.mp3?DIST=TuneIn&TGT=TuneIn&maxServers=2&gdpr=0&us_privacy=1YNY&partnertok=eyJhbGciOiJIUzI1NiIsImtpZCI6InR1bmVpbiIsInR5cCI6IkpXVCJ9.eyJ0cnVzdGVkX3BhcnRu",
+    "logo": "https://firebasestorage.googleapis.com/v0/b/radiogalaxy-580f4.appspot.com/o/images%2FIMG_20240317_042200676.jpg?alt=media&token=4c28f790-ffe6-4120-9e78-610412ef61be",
+    "description": "music",
     "language": "English",
     "country": "UG",
     "categories": [
-      "🎆🎎"
+      "music"
     ],
-    "website": "https://www.livescore.cz/",
+    "website": "https://24503.live.streamtheworld.com/977_HITSAAC_SC",
     "isFeatured": false
   },
   {
@@ -2809,6 +2743,19 @@
     "type": "radio",
     "streamUrl": "https://stream.zeno.fm/ugm9puqlsdeuv",
     "logo": "https://ui-avatars.com/api/?name=Radio+Voice+Of+Life+Fm+100.9+Arua&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "description": "Radio station",
+    "language": "English",
+    "country": "UG",
+    "categories": [],
+    "isFeatured": false,
+    "color": "#1c4f91"
+  },
+  {
+    "id": "radio-radiocity-ug",
+    "name": "Radiocity",
+    "type": "radio",
+    "streamUrl": "https://cast1.my-control-panel.com/proxy/richar16/stream",
+    "logo": "https://ui-avatars.com/api/?name=Radiocity&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
     "description": "Radio station",
     "language": "English",
     "country": "UG",
@@ -2831,19 +2778,17 @@
     "color": "#1c4f91"
   },
   {
-    "id": "radio-106-1-next-radio-ug",
-    "name": "106.1 NxtRadio",
+    "id": "radio-hg-radio-ug",
+    "name": "HG Radio",
     "type": "radio",
-    "streamUrl": "https://stream-154.zeno.fm/lbca7zintcnuv?zs=P9UBEqoSSr69riqZniMYMw",
-    "logo": "https://stream-154.zeno.fm/favicon.ico",
-    "description": "current affairs",
-    "language": "British English",
+    "streamUrl": "https://stream.zeno.fm/3zwhdz1uawzvv",
+    "logo": "https://ui-avatars.com/api/?name=HG+Radio&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "description": "Radio station",
+    "language": "English",
     "country": "UG",
-    "categories": [
-      "current affairs"
-    ],
-    "website": "https://stream-154.zeno.fm/lbca7zintcnuv?zs=P9UBEqoSSr69riqZniMYMw",
-    "isFeatured": false
+    "categories": [],
+    "isFeatured": false,
+    "color": "#1c4e91"
   },
   {
     "id": "radio-skynet-radio-ug",
@@ -2860,23 +2805,6 @@
     "isFeatured": false
   },
   {
-    "id": "radio-rx-radio-ug",
-    "name": "RX Radio",
-    "type": "radio",
-    "streamUrl": "https://c14.radioboss.fm:18223/stream?1615807421100=",
-    "logo": "https://static.wixstatic.com/media/d258bf_9ee2ce20728d4cf48214cf55c12914de~mv2.png/v1/crop/x_0,y_168,w_600,h_278/fill/w_140,h_67,al_c,q_85,usm_0.66_1.00_0.01/reckless%20logo%20black%20clear.webp",
-    "description": "afro-pop, entertainment, pop",
-    "language": "English",
-    "country": "UG",
-    "categories": [
-      "afro-pop",
-      "entertainment",
-      "pop"
-    ],
-    "website": "https://www.rxradio.ug/",
-    "isFeatured": false
-  },
-  {
     "id": "radio-hut-radio-ug",
     "name": "Hut Radio",
     "type": "radio",
@@ -2888,22 +2816,6 @@
     "categories": [],
     "isFeatured": false,
     "color": "#1c4e91"
-  },
-  {
-    "id": "radio-street-deejays-radio-mbarara-mp3-ug",
-    "name": "Street Deejays Radio - Mbarara",
-    "type": "radio",
-    "streamUrl": "http://stream.zeno.fm/nbwdnxz7na0uv",
-    "logo": "https://images.zeno.fm/psoaqXYCmiMezzEGvnQMZ79oLFbyP29TsIyimZh13E8/rs:fit:240:240/g:ce:0:0/aHR0cHM6Ly9zdHJlYW0tdG9vbHMuemVub21lZGlhLmNvbS9jb250ZW50L3N0YXRpb25zL2FneHpmbnBsYm04dGMzUmhkSE55TWdzU0NrRjFkR2hEYkdsbGJuUVlnSURnck92Y2tRa01DeElPVTNSaGRHbHZibEJ5YjJacGJHVVlnSURReUplSnh3b01vZ0VFZW1WdWJ3L2ltYWdlLz91cGRhdGVkPTE2NjE2NzcxNjUwMDA.webp",
-    "description": "music",
-    "language": "English",
-    "country": "UG",
-    "categories": [
-      "music"
-    ],
-    "website": "http://www.streetdeejaysradio.co.ug/",
-    "isFeatured": false,
-    "color": "#f00304"
   },
   {
     "id": "radio-kazo-fm-ug",
@@ -2960,6 +2872,35 @@
     "color": "#1c4f91"
   },
   {
+    "id": "radio-bible-indepth-radio-ug",
+    "name": "Bible Indepth Radio",
+    "type": "radio",
+    "streamUrl": "https://stream.radiojar.com/n6c576nrga0uv",
+    "description": "bible, christian",
+    "language": "Afrikaans",
+    "country": "UG",
+    "categories": [
+      "bible",
+      "christian"
+    ],
+    "website": "https://bibleindepth.com/radio",
+    "isFeatured": false
+  },
+  {
+    "id": "radio-christian-music-channel-ug",
+    "name": "Christian music channel",
+    "type": "radio",
+    "streamUrl": "http://streaming.live365.com/a08828",
+    "description": "christian",
+    "language": "English",
+    "country": "UG",
+    "categories": [
+      "christian"
+    ],
+    "website": "https://docradio.org/",
+    "isFeatured": false
+  },
+  {
     "id": "radio-104-1-favour-fm-gulu-104-1-fm-ug",
     "name": "104.1 Favour FM - Gulu - 104.1 FM",
     "type": "radio",
@@ -2976,18 +2917,37 @@
     "isFeatured": false
   },
   {
-    "id": "radio-oldtymerz-radio-ug",
-    "name": "Oldtymerz Radio",
+    "id": "radio-myradio-ug",
+    "name": "MyRadio",
     "type": "radio",
-    "streamUrl": "https://stream.radio.co/scf650032a/listen",
-    "logo": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE%2CSIZE%2CURL&url=http%3A%2F%2Fradio.co&size=128",
-    "description": "Radio station",
+    "streamUrl": "http://myradioug.duckdns.org:8000/radio.mp3",
+    "logo": "https://econews.digital/wp-content/uploads/2025/11/cropped-WhatsApp-Image-2025-11-14-at-15.21.28_a76b6284.jpg",
+    "description": "easy listening, gospel, inspiration radio, inspirational",
     "language": "English",
     "country": "UG",
-    "categories": [],
-    "website": "https://radio.co/",
+    "categories": [
+      "easy listening",
+      "gospel",
+      "inspiration radio",
+      "inspirational"
+    ],
+    "website": "https://econews.digital/home/myradio/",
     "isFeatured": false,
-    "color": "#f62009"
+    "color": "#c9a603"
+  },
+  {
+    "id": "radio-jubilee-radio-fort-portal-105-6-fm-mp3-ug",
+    "name": "Jubilee Radio - Fort Portal - 105.6 FM",
+    "type": "radio",
+    "streamUrl": "http://stream.zeno.fm/f3y3up2k07zuv",
+    "description": "music",
+    "language": "English",
+    "country": "UG",
+    "categories": [
+      "music"
+    ],
+    "website": "http://jubileeradiouganda.com/",
+    "isFeatured": false
   },
   {
     "id": "radio-nup-radio-91-4-ug",
@@ -3045,26 +3005,6 @@
     "color": "#1d4f92"
   },
   {
-    "id": "radio-radio-yoo-mp3-ug",
-    "name": "Radio Yoo",
-    "type": "radio",
-    "streamUrl": "http://stream.zeno.fm/v73tc5gwaphvv",
-    "logo": "https://images.zeno.fm/bm9Qljp5KBGgX-jj3APC401Q1f3LUvLWUJpACYAXseY/rs:fit:240:240/g:ce:0:0/aHR0cHM6Ly9zdHJlYW0tdG9vbHMuemVub21lZGlhLmNvbS9jb250ZW50L3N0YXRpb25zL2FneHpmbnBsYm04dGMzUmhkSE55TWdzU0NrRjFkR2hEYkdsbGJuUVlnSUNJby1MT3hBZ01DeElPVTNSaGRHbHZibEJ5YjJacGJHVVlnSUNJNDh6eGlnb01vZ0VFZW1WdWJ3L2ltYWdlLz91cGRhdGVkPTE2ODk3NjkxNzYwMDA.webp",
-    "description": "christian, entertainment, gospel, hits, news",
-    "language": "English",
-    "country": "UG",
-    "categories": [
-      "christian",
-      "entertainment",
-      "gospel",
-      "hits",
-      "news"
-    ],
-    "website": "http://www.radioyoo.co.ug/",
-    "isFeatured": false,
-    "color": "#993bb5"
-  },
-  {
     "id": "radio-cool-fm-ug",
     "name": "Cool Fm",
     "type": "radio",
@@ -3109,19 +3049,6 @@
     "color": "#8b0c24"
   },
   {
-    "id": "radio-radiocity-ug",
-    "name": "Radiocity",
-    "type": "radio",
-    "streamUrl": "https://cast1.my-control-panel.com/proxy/richar16/stream",
-    "logo": "https://ui-avatars.com/api/?name=Radiocity&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
-    "description": "Radio station",
-    "language": "English",
-    "country": "UG",
-    "categories": [],
-    "isFeatured": false,
-    "color": "#1c4f91"
-  },
-  {
     "id": "radio-bugwere-fm-ug",
     "name": "Bugwere Fm",
     "type": "radio",
@@ -3151,17 +3078,21 @@
     "color": "#0765ad"
   },
   {
-    "id": "radio-hg-radio-ug",
-    "name": "HG Radio",
+    "id": "radio-rx-radio-ug",
+    "name": "RX Radio",
     "type": "radio",
-    "streamUrl": "https://stream.zeno.fm/3zwhdz1uawzvv",
-    "logo": "https://ui-avatars.com/api/?name=HG+Radio&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
-    "description": "Radio station",
+    "streamUrl": "https://c14.radioboss.fm:18223/stream?1615807421100=",
+    "logo": "https://static.wixstatic.com/media/d258bf_9ee2ce20728d4cf48214cf55c12914de~mv2.png/v1/crop/x_0,y_168,w_600,h_278/fill/w_140,h_67,al_c,q_85,usm_0.66_1.00_0.01/reckless%20logo%20black%20clear.webp",
+    "description": "afro-pop, entertainment, pop",
     "language": "English",
     "country": "UG",
-    "categories": [],
-    "isFeatured": false,
-    "color": "#1c4e91"
+    "categories": [
+      "afro-pop",
+      "entertainment",
+      "pop"
+    ],
+    "website": "https://www.rxradio.ug/",
+    "isFeatured": false
   },
   {
     "id": "radio-spicefm-hoima-ug",
@@ -3176,6 +3107,22 @@
     "website": "https://dc4.serverse.com/",
     "isFeatured": false,
     "color": "#1c4f91"
+  },
+  {
+    "id": "radio-street-deejays-radio-mbarara-mp3-ug",
+    "name": "Street Deejays Radio - Mbarara",
+    "type": "radio",
+    "streamUrl": "http://stream.zeno.fm/nbwdnxz7na0uv",
+    "logo": "https://images.zeno.fm/psoaqXYCmiMezzEGvnQMZ79oLFbyP29TsIyimZh13E8/rs:fit:240:240/g:ce:0:0/aHR0cHM6Ly9zdHJlYW0tdG9vbHMuemVub21lZGlhLmNvbS9jb250ZW50L3N0YXRpb25zL2FneHpmbnBsYm04dGMzUmhkSE55TWdzU0NrRjFkR2hEYkdsbGJuUVlnSURnck92Y2tRa01DeElPVTNSaGRHbHZibEJ5YjJacGJHVVlnSURReUplSnh3b01vZ0VFZW1WdWJ3L2ltYWdlLz91cGRhdGVkPTE2NjE2NzcxNjUwMDA.webp",
+    "description": "music",
+    "language": "English",
+    "country": "UG",
+    "categories": [
+      "music"
+    ],
+    "website": "http://www.streetdeejaysradio.co.ug/",
+    "isFeatured": false,
+    "color": "#f00304"
   },
   {
     "id": "radio-rafa-radio-music-ug",
@@ -3257,20 +3204,6 @@
     "color": "#1d4f91"
   },
   {
-    "id": "radio-jubilee-radio-fort-portal-105-6-fm-mp3-ug",
-    "name": "Jubilee Radio - Fort Portal - 105.6 FM",
-    "type": "radio",
-    "streamUrl": "http://stream.zeno.fm/f3y3up2k07zuv",
-    "description": "music",
-    "language": "English",
-    "country": "UG",
-    "categories": [
-      "music"
-    ],
-    "website": "http://jubileeradiouganda.com/",
-    "isFeatured": false
-  },
-  {
     "id": "radio-teshuvah-radio-ug",
     "name": "Teshuvah radio",
     "type": "radio",
@@ -3334,6 +3267,26 @@
     "isFeatured": false
   },
   {
+    "id": "radio-radio-yoo-mp3-ug",
+    "name": "Radio Yoo",
+    "type": "radio",
+    "streamUrl": "http://stream.zeno.fm/v73tc5gwaphvv",
+    "logo": "https://images.zeno.fm/bm9Qljp5KBGgX-jj3APC401Q1f3LUvLWUJpACYAXseY/rs:fit:240:240/g:ce:0:0/aHR0cHM6Ly9zdHJlYW0tdG9vbHMuemVub21lZGlhLmNvbS9jb250ZW50L3N0YXRpb25zL2FneHpmbnBsYm04dGMzUmhkSE55TWdzU0NrRjFkR2hEYkdsbGJuUVlnSUNJby1MT3hBZ01DeElPVTNSaGRHbHZibEJ5YjJacGJHVVlnSUNJNDh6eGlnb01vZ0VFZW1WdWJ3L2ltYWdlLz91cGRhdGVkPTE2ODk3NjkxNzYwMDA.webp",
+    "description": "christian, entertainment, gospel, hits, news",
+    "language": "English",
+    "country": "UG",
+    "categories": [
+      "christian",
+      "entertainment",
+      "gospel",
+      "hits",
+      "news"
+    ],
+    "website": "http://www.radioyoo.co.ug/",
+    "isFeatured": false,
+    "color": "#993bb5"
+  },
+  {
     "id": "radio-isaiah-fm-ug",
     "name": "Isaiah Fm",
     "type": "radio",
@@ -3360,24 +3313,6 @@
     "isFeatured": false
   },
   {
-    "id": "radio-voice-of-heaven-kampala-mp3-ug",
-    "name": "Voice Of Heaven - Kampala",
-    "type": "radio",
-    "streamUrl": "http://stream.zeno.fm/s961sfesdmntv",
-    "logo": "https://i.ibb.co/Kz9VR9n/119909.jpg",
-    "description": "christian, gospel, religious",
-    "language": "English",
-    "country": "UG",
-    "categories": [
-      "christian",
-      "gospel",
-      "religious"
-    ],
-    "website": "https://www.voiceofheaven.co.ug/",
-    "isFeatured": false,
-    "color": "#3857a7"
-  },
-  {
     "id": "radio-radio-kontakt-ug",
     "name": "Radio Kontakt",
     "type": "radio",
@@ -3402,6 +3337,21 @@
       "music"
     ],
     "website": "http://air.radioart.com/fMusic_for_kids",
+    "isFeatured": false
+  },
+  {
+    "id": "radio-country-music-ug",
+    "name": "Country Music",
+    "type": "radio",
+    "streamUrl": "http://ais-sa2.cdnstream1.com/2365_128.mp3",
+    "logo": "https://firebasestorage.googleapis.com/v0/b/radiogalaxy-580f4.appspot.com/o/images%2FIMG_20240317_035102736.jpg?alt=media&token=1413f958-9b3e-4d6d-b611-2a190957ed0d",
+    "description": "country music",
+    "language": "English",
+    "country": "UG",
+    "categories": [
+      "country music"
+    ],
+    "website": "http://ais-sa2.cdnstream1.com/2365_128.mp3",
     "isFeatured": false
   },
   {
@@ -3906,6 +3856,24 @@
     "color": "#af2633"
   },
   {
+    "id": "radio-voice-of-heaven-kampala-mp3-ug",
+    "name": "Voice Of Heaven - Kampala",
+    "type": "radio",
+    "streamUrl": "http://stream.zeno.fm/s961sfesdmntv",
+    "logo": "https://i.ibb.co/Kz9VR9n/119909.jpg",
+    "description": "christian, gospel, religious",
+    "language": "English",
+    "country": "UG",
+    "categories": [
+      "christian",
+      "gospel",
+      "religious"
+    ],
+    "website": "https://www.voiceofheaven.co.ug/",
+    "isFeatured": false,
+    "color": "#3857a7"
+  },
+  {
     "id": "radio-vu-radio-ug",
     "name": "VU Radio",
     "type": "radio",
@@ -3936,21 +3904,6 @@
     "website": "http://www.waytogodradio.co.ug/",
     "isFeatured": false,
     "color": "#949a0b"
-  },
-  {
-    "id": "radio-country-music-ug",
-    "name": "Country Music",
-    "type": "radio",
-    "streamUrl": "http://ais-sa2.cdnstream1.com/2365_128.mp3",
-    "logo": "https://firebasestorage.googleapis.com/v0/b/radiogalaxy-580f4.appspot.com/o/images%2FIMG_20240317_035102736.jpg?alt=media&token=1413f958-9b3e-4d6d-b611-2a190957ed0d",
-    "description": "country music",
-    "language": "English",
-    "country": "UG",
-    "categories": [
-      "country music"
-    ],
-    "website": "http://ais-sa2.cdnstream1.com/2365_128.mp3",
-    "isFeatured": false
   },
   {
     "id": "radio-free-sports-radio-ug",
@@ -4016,6 +3969,21 @@
     "website": "https://gospelkingz.com/",
     "isFeatured": false,
     "color": "#516aec"
+  },
+  {
+    "id": "radio-106-1-next-radio-ug",
+    "name": "106.1 NxtRadio",
+    "type": "radio",
+    "streamUrl": "https://stream-154.zeno.fm/lbca7zintcnuv?zs=P9UBEqoSSr69riqZniMYMw",
+    "logo": "https://stream-154.zeno.fm/favicon.ico",
+    "description": "current affairs",
+    "language": "British English",
+    "country": "UG",
+    "categories": [
+      "current affairs"
+    ],
+    "website": "https://stream-154.zeno.fm/lbca7zintcnuv?zs=P9UBEqoSSr69riqZniMYMw",
+    "isFeatured": false
   },
   {
     "id": "radio-christ-radio-lira-mp3-ug",
@@ -4298,17 +4266,17 @@
     "isFeatured": false
   },
   {
-    "id": "radio-radio-47-ke",
-    "name": "Radio 47",
+    "id": "radio-homeboyz-radio-ke",
+    "name": "Homeboyz Radio",
     "type": "radio",
-    "streamUrl": "https://streaming.shoutcast.com/radio-47",
-    "logo": "https://ui-avatars.com/api/?name=Radio+47&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "streamUrl": "https://homeboyzradio-atunwadigital.streamguys1.com/homeboyzradio",
+    "logo": "https://ui-avatars.com/api/?name=Homeboyz+Radio&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
     "description": "Radio station",
     "language": "English",
     "country": "KE",
     "categories": [],
     "isFeatured": false,
-    "color": "#1d4f91"
+    "color": "#1c4e91"
   },
   {
     "id": "radio-nation-fm-ke",
@@ -4325,19 +4293,6 @@
     "isFeatured": false
   },
   {
-    "id": "radio-homeboyz-radio-ke",
-    "name": "Homeboyz Radio",
-    "type": "radio",
-    "streamUrl": "https://homeboyzradio-atunwadigital.streamguys1.com/homeboyzradio",
-    "logo": "https://ui-avatars.com/api/?name=Homeboyz+Radio&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
-    "description": "Radio station",
-    "language": "English",
-    "country": "KE",
-    "categories": [],
-    "isFeatured": false,
-    "color": "#1c4e91"
-  },
-  {
     "id": "radio-kiss-100-kenya-ke",
     "name": "Kiss 100 Kenya",
     "type": "radio",
@@ -4349,6 +4304,32 @@
     "categories": [],
     "isFeatured": false,
     "color": "#1d4f91"
+  },
+  {
+    "id": "radio-radio-47-ke",
+    "name": "Radio 47",
+    "type": "radio",
+    "streamUrl": "https://streaming.shoutcast.com/radio-47",
+    "logo": "https://ui-avatars.com/api/?name=Radio+47&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "description": "Radio station",
+    "language": "English",
+    "country": "KE",
+    "categories": [],
+    "isFeatured": false,
+    "color": "#1d4f91"
+  },
+  {
+    "id": "radio-nrg-radio-ke",
+    "name": "NRG Radio",
+    "type": "radio",
+    "streamUrl": "https://uksouth.streaming.broadcast.radio/nrg",
+    "logo": "https://ui-avatars.com/api/?name=NRG+Radio&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "description": "Radio station",
+    "language": "English",
+    "country": "KE",
+    "categories": [],
+    "isFeatured": false,
+    "color": "#1d4f92"
   },
   {
     "id": "radio-reggae-roots-ke",
@@ -4365,11 +4346,24 @@
     "isFeatured": false
   },
   {
-    "id": "radio-nrg-radio-ke",
-    "name": "NRG Radio",
+    "id": "radio-egesa-fm-ke",
+    "name": "Egesa FM",
     "type": "radio",
-    "streamUrl": "https://uksouth.streaming.broadcast.radio/nrg",
-    "logo": "https://ui-avatars.com/api/?name=NRG+Radio&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "streamUrl": "https://egesafm-atunwadigital.streamguys1.com/egesafm",
+    "logo": "https://ui-avatars.com/api/?name=Egesa+FM&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "description": "Radio station",
+    "language": "English",
+    "country": "KE",
+    "categories": [],
+    "isFeatured": false,
+    "color": "#1c4f91"
+  },
+  {
+    "id": "radio-capital-fm-kenya-ke",
+    "name": "Capital Fm Kenya",
+    "type": "radio",
+    "streamUrl": "https://capitalfm-atunwadigital.streamguys1.com/capitalfm",
+    "logo": "https://ui-avatars.com/api/?name=Capital+Fm+Kenya&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
     "description": "Radio station",
     "language": "English",
     "country": "KE",
@@ -4392,30 +4386,19 @@
     "isFeatured": false
   },
   {
-    "id": "radio-capital-fm-kenya-ke",
-    "name": "Capital Fm Kenya",
+    "id": "radio-hot-96-fm-ke",
+    "name": "Hot 96 FM",
     "type": "radio",
-    "streamUrl": "https://capitalfm-atunwadigital.streamguys1.com/capitalfm",
-    "logo": "https://ui-avatars.com/api/?name=Capital+Fm+Kenya&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
-    "description": "Radio station",
+    "streamUrl": "https://hot96-atunwadigital.streamguys1.com/hot96/playlist.m3u8",
+    "description": "hits, music",
     "language": "English",
     "country": "KE",
-    "categories": [],
-    "isFeatured": false,
-    "color": "#1d4f92"
-  },
-  {
-    "id": "radio-egesa-fm-ke",
-    "name": "Egesa FM",
-    "type": "radio",
-    "streamUrl": "https://egesafm-atunwadigital.streamguys1.com/egesafm",
-    "logo": "https://ui-avatars.com/api/?name=Egesa+FM&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
-    "description": "Radio station",
-    "language": "English",
-    "country": "KE",
-    "categories": [],
-    "isFeatured": false,
-    "color": "#1c4f91"
+    "categories": [
+      "hits",
+      "music"
+    ],
+    "website": "https://citizen.digital/radio/hot-96-fm-2",
+    "isFeatured": false
   },
   {
     "id": "radio-easy-fm-101-5-ke",
@@ -4429,21 +4412,6 @@
       "soul"
     ],
     "website": "https://zeno.fm/",
-    "isFeatured": false
-  },
-  {
-    "id": "radio-hot-96-fm-ke",
-    "name": "Hot 96 FM",
-    "type": "radio",
-    "streamUrl": "https://hot96-atunwadigital.streamguys1.com/hot96/playlist.m3u8",
-    "description": "hits, music",
-    "language": "English",
-    "country": "KE",
-    "categories": [
-      "hits",
-      "music"
-    ],
-    "website": "https://citizen.digital/radio/hot-96-fm-2",
     "isFeatured": false
   },
   {
@@ -4464,6 +4432,19 @@
     ],
     "website": "https://www.capitalfm.co.ke/fresh/",
     "isFeatured": false
+  },
+  {
+    "id": "radio-ghetto-radio-ke",
+    "name": "Ghetto Radio",
+    "type": "radio",
+    "streamUrl": "https://stream.zeno.fm/t2wky7h647zuv",
+    "logo": "https://ui-avatars.com/api/?name=Ghetto+Radio&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "description": "Radio station",
+    "language": "English",
+    "country": "KE",
+    "categories": [],
+    "isFeatured": false,
+    "color": "#1d4f92"
   },
   {
     "id": "radio-milele-fm-ke",
@@ -4497,32 +4478,6 @@
     "isFeatured": false
   },
   {
-    "id": "radio-hot96-fm-ke",
-    "name": "Hot96 FM",
-    "type": "radio",
-    "streamUrl": "https://hot96-atunwadigital.streamguys1.com/hot96",
-    "logo": "https://ui-avatars.com/api/?name=Hot96+FM&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
-    "description": "Radio station",
-    "language": "English",
-    "country": "KE",
-    "categories": [],
-    "isFeatured": false,
-    "color": "#1c4e91"
-  },
-  {
-    "id": "radio-ghetto-radio-ke",
-    "name": "Ghetto Radio",
-    "type": "radio",
-    "streamUrl": "https://stream.zeno.fm/t2wky7h647zuv",
-    "logo": "https://ui-avatars.com/api/?name=Ghetto+Radio&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
-    "description": "Radio station",
-    "language": "English",
-    "country": "KE",
-    "categories": [],
-    "isFeatured": false,
-    "color": "#1d4f92"
-  },
-  {
     "id": "radio-gukena-fm-ke",
     "name": "Gukena FM",
     "type": "radio",
@@ -4536,17 +4491,17 @@
     "color": "#1d4f91"
   },
   {
-    "id": "radio-kbc-ke",
-    "name": "KBC",
+    "id": "radio-hot96-fm-ke",
+    "name": "Hot96 FM",
     "type": "radio",
-    "streamUrl": "http://stream.zeno.fm/ud2u96xst5quv",
-    "description": "classical",
+    "streamUrl": "https://hot96-atunwadigital.streamguys1.com/hot96",
+    "logo": "https://ui-avatars.com/api/?name=Hot96+FM&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "description": "Radio station",
     "language": "English",
     "country": "KE",
-    "categories": [
-      "classical"
-    ],
-    "isFeatured": false
+    "categories": [],
+    "isFeatured": false,
+    "color": "#1c4e91"
   },
   {
     "id": "radio-hiphop-gin-ke",
@@ -4575,6 +4530,19 @@
     "color": "#ea302d"
   },
   {
+    "id": "radio-campus-radio-kenya-ke",
+    "name": "Campus Radio Kenya",
+    "type": "radio",
+    "streamUrl": "https://stream.zenolive.com/mayn36v1v8quv.aac",
+    "logo": "https://i0.wp.com/www.campusradio.co.ke/wp-content/uploads/2019/09/2-CRK-Official-Logo-1.png?fit=307%2C138&ssl=1",
+    "description": "Radio station",
+    "language": "English",
+    "country": "KE",
+    "categories": [],
+    "website": "https://www.campusradio.co.ke/",
+    "isFeatured": false
+  },
+  {
     "id": "radio-ghetto-kenya-ke",
     "name": "ghetto kenya",
     "type": "radio",
@@ -4584,6 +4552,72 @@
     "country": "KE",
     "categories": [],
     "website": "https://stream.zeno.fm/kvudezx1h2zuv",
+    "isFeatured": false
+  },
+  {
+    "id": "radio-biblia-husema-ke",
+    "name": "Biblia Husema",
+    "type": "radio",
+    "streamUrl": "https://bhbradio-atunwadigital.streamguys1.com/bhbradio",
+    "logo": "https://ui-avatars.com/api/?name=Biblia+Husema&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "description": "Radio station",
+    "language": "English",
+    "country": "KE",
+    "categories": [],
+    "isFeatured": false,
+    "color": "#1d4f91"
+  },
+  {
+    "id": "radio-kbc-ke",
+    "name": "KBC",
+    "type": "radio",
+    "streamUrl": "http://stream.zeno.fm/ud2u96xst5quv",
+    "description": "classical",
+    "language": "English",
+    "country": "KE",
+    "categories": [
+      "classical"
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": "radio-vuuka-fm-ke",
+    "name": "Vuuka Fm",
+    "type": "radio",
+    "streamUrl": "https://vuukafm-atunwadigital.streamguys1.com/vuukafm",
+    "logo": "https://ui-avatars.com/api/?name=Vuuka+Fm&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "description": "Radio station",
+    "language": "English",
+    "country": "KE",
+    "categories": [],
+    "isFeatured": false,
+    "color": "#1d4f91"
+  },
+  {
+    "id": "radio-at254-radio-ke",
+    "name": "At254 Radio",
+    "type": "radio",
+    "streamUrl": "https://s127.radiolize.com/radio/8100/radio.mp3",
+    "logo": "https://lh3.googleusercontent.com/a/ACg8ocKb4td-nYHKIwBkkjVms791bm7bpD6ciJWCA9Ko0JrPJqSMNymE=s288-c-no",
+    "description": "Radio station",
+    "language": "English",
+    "country": "KE",
+    "categories": [],
+    "website": "https://s127.radiolize.com/public/appsumo__cj6khn_riclf3",
+    "isFeatured": false,
+    "color": "#714b1f"
+  },
+  {
+    "id": "radio-radio-maria-kenya-nyeri-ke",
+    "name": "Radio Maria Kenya - Nyeri",
+    "type": "radio",
+    "streamUrl": "http://57.129.49.167:8092/stream",
+    "logo": "https://www.radiomaria.co.ke/favicon.ico",
+    "description": "Radio station",
+    "language": "English",
+    "country": "KE",
+    "categories": [],
+    "website": "https://www.radiomaria.co.ke/",
     "isFeatured": false
   },
   {
@@ -4601,62 +4635,6 @@
     "isFeatured": false
   },
   {
-    "id": "radio-vuuka-fm-ke",
-    "name": "Vuuka Fm",
-    "type": "radio",
-    "streamUrl": "https://vuukafm-atunwadigital.streamguys1.com/vuukafm",
-    "logo": "https://ui-avatars.com/api/?name=Vuuka+Fm&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
-    "description": "Radio station",
-    "language": "English",
-    "country": "KE",
-    "categories": [],
-    "isFeatured": false,
-    "color": "#1d4f91"
-  },
-  {
-    "id": "radio-campus-radio-kenya-ke",
-    "name": "Campus Radio Kenya",
-    "type": "radio",
-    "streamUrl": "https://stream.zenolive.com/mayn36v1v8quv.aac",
-    "logo": "https://i0.wp.com/www.campusradio.co.ke/wp-content/uploads/2019/09/2-CRK-Official-Logo-1.png?fit=307%2C138&ssl=1",
-    "description": "Radio station",
-    "language": "English",
-    "country": "KE",
-    "categories": [],
-    "website": "https://www.campusradio.co.ke/",
-    "isFeatured": false
-  },
-  {
-    "id": "radio-kenya1-fm-ke",
-    "name": "KENYA1 FM",
-    "type": "radio",
-    "streamUrl": "https://stream.zeno.fm/cmgkmed5u18uv",
-    "description": "comedy, music, news, talkshow",
-    "language": "Kikuyu Swahili",
-    "country": "KE",
-    "categories": [
-      "comedy",
-      "music",
-      "news",
-      "talkshow"
-    ],
-    "website": "https://stream.zeno.fm/cmgkmed5u18uv",
-    "isFeatured": false
-  },
-  {
-    "id": "radio-biblia-husema-ke",
-    "name": "Biblia Husema",
-    "type": "radio",
-    "streamUrl": "https://bhbradio-atunwadigital.streamguys1.com/bhbradio",
-    "logo": "https://ui-avatars.com/api/?name=Biblia+Husema&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
-    "description": "Radio station",
-    "language": "English",
-    "country": "KE",
-    "categories": [],
-    "isFeatured": false,
-    "color": "#1d4f91"
-  },
-  {
     "id": "radio-ghettoke-kenya-ke",
     "name": "GHETTOKE KENYA",
     "type": "radio",
@@ -4667,19 +4645,6 @@
     "categories": [
       "classical"
     ],
-    "isFeatured": false
-  },
-  {
-    "id": "radio-radio-maria-kenya-nyeri-ke",
-    "name": "Radio Maria Kenya - Nyeri",
-    "type": "radio",
-    "streamUrl": "http://57.129.49.167:8092/stream",
-    "logo": "https://www.radiomaria.co.ke/favicon.ico",
-    "description": "Radio station",
-    "language": "English",
-    "country": "KE",
-    "categories": [],
-    "website": "https://www.radiomaria.co.ke/",
     "isFeatured": false
   },
   {
@@ -4696,18 +4661,17 @@
     "color": "#1c4f91"
   },
   {
-    "id": "radio-at254-radio-ke",
-    "name": "At254 Radio",
+    "id": "radio-sulwe-fm-ke",
+    "name": "Sulwe FM",
     "type": "radio",
-    "streamUrl": "https://s127.radiolize.com/radio/8100/radio.mp3",
-    "logo": "https://lh3.googleusercontent.com/a/ACg8ocKb4td-nYHKIwBkkjVms791bm7bpD6ciJWCA9Ko0JrPJqSMNymE=s288-c-no",
+    "streamUrl": "https://sulwefm-atunwadigital.streamguys1.com/sulwefm",
+    "logo": "https://ui-avatars.com/api/?name=Sulwe+FM&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
     "description": "Radio station",
     "language": "English",
     "country": "KE",
     "categories": [],
-    "website": "https://s127.radiolize.com/public/appsumo__cj6khn_riclf3",
     "isFeatured": false,
-    "color": "#714b1f"
+    "color": "#1d4f91"
   },
   {
     "id": "radio-clouds-fm-tz",
@@ -4769,20 +4733,6 @@
     "isFeatured": false
   },
   {
-    "id": "radio-kiss-fm-tanzania-tz",
-    "name": "Kiss FM Tanzania",
-    "type": "radio",
-    "streamUrl": "https://s3.radio.co/sbe50ddddb/listen",
-    "logo": "https://ui-avatars.com/api/?name=Kiss+FM+Tanzania&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
-    "description": "Radio station",
-    "language": "English",
-    "country": "TZ",
-    "categories": [],
-    "website": "https://s3.radio.co/",
-    "isFeatured": false,
-    "color": "#1d4f91"
-  },
-  {
     "id": "radio-radio-kwizera-tz",
     "name": "Radio Kwizera",
     "type": "radio",
@@ -4795,6 +4745,20 @@
     "website": "https://radiokwizera.co.tz/",
     "isFeatured": false,
     "color": "#f0545c"
+  },
+  {
+    "id": "radio-kiss-fm-tanzania-tz",
+    "name": "Kiss FM Tanzania",
+    "type": "radio",
+    "streamUrl": "https://s3.radio.co/sbe50ddddb/listen",
+    "logo": "https://ui-avatars.com/api/?name=Kiss+FM+Tanzania&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "description": "Radio station",
+    "language": "English",
+    "country": "TZ",
+    "categories": [],
+    "website": "https://s3.radio.co/",
+    "isFeatured": false,
+    "color": "#1d4f91"
   },
   {
     "id": "radio-radio-maria-tanzania-tz",
@@ -4815,6 +4779,20 @@
     "color": "#438cc8"
   },
   {
+    "id": "radio-city-fm-tz",
+    "name": "City FM",
+    "type": "radio",
+    "streamUrl": "https://ins3.radiolize.com/radio/8160/radio.mp3",
+    "logo": "https://ui-avatars.com/api/?name=City+FM&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "description": "Radio station",
+    "language": "English",
+    "country": "TZ",
+    "categories": [],
+    "website": "https://ins3.radiolize.com/",
+    "isFeatured": false,
+    "color": "#1d4f92"
+  },
+  {
     "id": "radio-kizazi-radio-tz",
     "name": "KiZaZi Radio",
     "type": "radio",
@@ -4833,44 +4811,31 @@
     "isFeatured": false
   },
   {
-    "id": "radio-city-fm-tz",
-    "name": "City FM",
+    "id": "radio-e-fm-radio-tz",
+    "name": "E-FM Radio",
     "type": "radio",
-    "streamUrl": "https://ins3.radiolize.com/radio/8160/radio.mp3",
-    "logo": "https://ui-avatars.com/api/?name=City+FM&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "streamUrl": "https://efmradio-atunwadigital.streamguys1.com/efmradio",
+    "logo": "https://ui-avatars.com/api/?name=E-FM+Radio&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
     "description": "Radio station",
     "language": "English",
     "country": "TZ",
     "categories": [],
-    "website": "https://ins3.radiolize.com/",
     "isFeatured": false,
-    "color": "#1d4f92"
+    "color": "#1c4f91"
   },
   {
-    "id": "radio-tbc-taifa-tz",
-    "name": "TBC Taifa",
+    "id": "radio-nehestrat-fm-tz",
+    "name": "Nehestrat FM",
     "type": "radio",
-    "streamUrl": "https://a4.asurahosting.com:8210/radio.mp3",
-    "logo": "https://ui-avatars.com/api/?name=TBC+Taifa&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "streamUrl": "https://eu8.fastcast4u.com/proxy/nehestratfm?mp=/1",
+    "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPhLsuhT-haWZX7AcmFstsEjrSDfHZO6Xtaumqr1dWUPP72YsMnBPm8S1XPS3g5y_F1y5eEGcvU-T5DaugcQ8erYUiY1J-oyl6QeQLiF7CT-X1Z6nst7qeQ66Kgs0ZGzv0QqX1hc35V4XFQv3Xza5s2S3phz4rNzMMKX4xek1y5SaTbRLopqsyGTIf1lE/s1254/63262.png",
     "description": "Radio station",
     "language": "English",
     "country": "TZ",
     "categories": [],
-    "website": "https://a4.asurahosting.com/",
+    "website": "https://www.nehestrat.com/",
     "isFeatured": false,
-    "color": "#1d4f91"
-  },
-  {
-    "id": "radio-mungu-kwanza-tz",
-    "name": "Mungu Kwanza",
-    "type": "radio",
-    "streamUrl": "https://mungukwanza.radioca.st/;",
-    "description": "Radio station",
-    "language": "English",
-    "country": "TZ",
-    "categories": [],
-    "website": "https://mungukwanza.com/",
-    "isFeatured": false
+    "color": "#fc9123"
   },
   {
     "id": "radio-bcc-fm-radio-tz",
@@ -4888,31 +4853,36 @@
     "isFeatured": false
   },
   {
-    "id": "radio-nehestrat-fm-tz",
-    "name": "Nehestrat FM",
+    "id": "radio-fumba-town-radio-tz",
+    "name": "Fumba Town Radio",
     "type": "radio",
-    "streamUrl": "https://eu8.fastcast4u.com/proxy/nehestratfm?mp=/1",
-    "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPhLsuhT-haWZX7AcmFstsEjrSDfHZO6Xtaumqr1dWUPP72YsMnBPm8S1XPS3g5y_F1y5eEGcvU-T5DaugcQ8erYUiY1J-oyl6QeQLiF7CT-X1Z6nst7qeQ66Kgs0ZGzv0QqX1hc35V4XFQv3Xza5s2S3phz4rNzMMKX4xek1y5SaTbRLopqsyGTIf1lE/s1254/63262.png",
-    "description": "Radio station",
+    "streamUrl": "https://stream.perspektiveausland.app/listen/fumba_town_radio/radio.mp3",
+    "logo": "https://radio.fumbatown.agency/icons/icon-512.png",
+    "description": "community, feel good, island, news, pop",
     "language": "English",
     "country": "TZ",
-    "categories": [],
-    "website": "https://www.nehestrat.com/",
+    "categories": [
+      "community",
+      "feel good",
+      "island",
+      "news",
+      "pop"
+    ],
+    "website": "https://radio.fumbatown.agency/",
     "isFeatured": false,
-    "color": "#fc9123"
+    "color": "#2b9c53"
   },
   {
-    "id": "radio-e-fm-radio-tz",
-    "name": "E-FM Radio",
+    "id": "radio-mungu-kwanza-tz",
+    "name": "Mungu Kwanza",
     "type": "radio",
-    "streamUrl": "https://efmradio-atunwadigital.streamguys1.com/efmradio",
-    "logo": "https://ui-avatars.com/api/?name=E-FM+Radio&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "streamUrl": "https://mungukwanza.radioca.st/;",
     "description": "Radio station",
     "language": "English",
     "country": "TZ",
     "categories": [],
-    "isFeatured": false,
-    "color": "#1c4f91"
+    "website": "https://mungukwanza.com/",
+    "isFeatured": false
   },
   {
     "id": "radio-nuru-fm-tz",
@@ -4925,6 +4895,36 @@
     "categories": [],
     "website": "https://radiotadio.co.tz/nurufm/",
     "isFeatured": false
+  },
+  {
+    "id": "radio-radio-uhai-tz",
+    "name": "Radio Uhai",
+    "type": "radio",
+    "streamUrl": "https://s2.citrus3.com:8050/stream",
+    "logo": "https://www.radiouhai.co.tz/favicon/apple-touch-icon.png",
+    "description": "christian",
+    "language": "Swahili",
+    "country": "TZ",
+    "categories": [
+      "christian"
+    ],
+    "website": "https://www.radiouhai.co.tz/",
+    "isFeatured": false,
+    "color": "#f2946a"
+  },
+  {
+    "id": "radio-tbc-taifa-tz",
+    "name": "TBC Taifa",
+    "type": "radio",
+    "streamUrl": "https://a4.asurahosting.com:8210/radio.mp3",
+    "logo": "https://ui-avatars.com/api/?name=TBC+Taifa&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "description": "Radio station",
+    "language": "English",
+    "country": "TZ",
+    "categories": [],
+    "website": "https://a4.asurahosting.com/",
+    "isFeatured": false,
+    "color": "#1d4f91"
   },
   {
     "id": "radio-80svibe-tz",
@@ -4953,40 +4953,17 @@
     "color": "#1d4f91"
   },
   {
-    "id": "radio-fumba-town-radio-tz",
-    "name": "Fumba Town Radio",
+    "id": "radio-free-nature-radio-tz",
+    "name": "Free Nature Radio",
     "type": "radio",
-    "streamUrl": "https://stream.perspektiveausland.app/listen/fumba_town_radio/radio.mp3",
-    "logo": "https://radio.fumbatown.agency/icons/icon-512.png",
-    "description": "community, feel good, island, news, pop",
+    "streamUrl": "https://stream.zeno.fm/9ougf5vnqyhvv",
+    "logo": "https://ui-avatars.com/api/?name=Free+Nature+Radio&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "description": "Radio station",
     "language": "English",
     "country": "TZ",
-    "categories": [
-      "community",
-      "feel good",
-      "island",
-      "news",
-      "pop"
-    ],
-    "website": "https://radio.fumbatown.agency/",
+    "categories": [],
     "isFeatured": false,
-    "color": "#2b9c53"
-  },
-  {
-    "id": "radio-radio-uhai-tz",
-    "name": "Radio Uhai",
-    "type": "radio",
-    "streamUrl": "https://s2.citrus3.com:8050/stream",
-    "logo": "https://www.radiouhai.co.tz/favicon/apple-touch-icon.png",
-    "description": "christian",
-    "language": "Swahili",
-    "country": "TZ",
-    "categories": [
-      "christian"
-    ],
-    "website": "https://www.radiouhai.co.tz/",
-    "isFeatured": false,
-    "color": "#f2946a"
+    "color": "#1d4f91"
   },
   {
     "id": "radio-glorious-online-radio-tz",
@@ -5013,19 +4990,6 @@
     "categories": [],
     "website": "https://brandfmradio.carrd.co/",
     "isFeatured": false
-  },
-  {
-    "id": "radio-free-nature-radio-tz",
-    "name": "Free Nature Radio",
-    "type": "radio",
-    "streamUrl": "https://stream.zeno.fm/9ougf5vnqyhvv",
-    "logo": "https://ui-avatars.com/api/?name=Free+Nature+Radio&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
-    "description": "Radio station",
-    "language": "English",
-    "country": "TZ",
-    "categories": [],
-    "isFeatured": false,
-    "color": "#1d4f91"
   },
   {
     "id": "radio-banana-fm-tz",
@@ -5070,6 +5034,19 @@
     "isFeatured": false
   },
   {
+    "id": "radio-charisma-fm-tz",
+    "name": "Charisma Fm",
+    "type": "radio",
+    "streamUrl": "https://stream.zeno.fm/izjrq7cssrtuv",
+    "logo": "https://ui-avatars.com/api/?name=Charisma+Fm&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "description": "Radio station",
+    "language": "English",
+    "country": "TZ",
+    "categories": [],
+    "isFeatured": false,
+    "color": "#1d4f92"
+  },
+  {
     "id": "radio-imbanasi-tz",
     "name": "ImbaNasi",
     "type": "radio",
@@ -5080,19 +5057,6 @@
     "categories": [],
     "website": "http://imbanasi.com/",
     "isFeatured": false
-  },
-  {
-    "id": "radio-tff-radio-tz",
-    "name": "TFF Radio",
-    "type": "radio",
-    "streamUrl": "https://edge.mixlr.com/channel/ofrkn",
-    "logo": "https://ui-avatars.com/api/?name=TFF+Radio&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
-    "description": "Radio station",
-    "language": "English",
-    "country": "TZ",
-    "categories": [],
-    "isFeatured": false,
-    "color": "#1d4f92"
   },
   {
     "id": "radio-ishizwe-fm-tz",
@@ -5108,38 +5072,64 @@
     "isFeatured": false
   },
   {
-    "id": "radio-nuru-naiangaze-radio-tz",
-    "name": "Nuru Naiangaze Radio",
+    "id": "radio-deal-plus-tz",
+    "name": "Deal Plus",
     "type": "radio",
-    "streamUrl": "https://a2.asurahosting.com:6110/radio.mp3",
-    "logo": "https://ui-avatars.com/api/?name=Nuru+Naiangaze+Radio&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
-    "description": "Radio station",
-    "language": "English",
-    "country": "TZ",
-    "categories": [],
-    "website": "https://a2.asurahosting.com/",
-    "isFeatured": false,
-    "color": "#1d4f92"
-  },
-  {
-    "id": "radio-on-air-church-media-tz",
-    "name": "On Air Church Media",
-    "type": "radio",
-    "streamUrl": "https://stream.zeno.fm/4a73xnfmgxuuv",
-    "logo": "https://ui-avatars.com/api/?name=On+Air+Church+Media&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "streamUrl": "https://stream.zeno.fm/x7fe33amc78uv",
+    "logo": "https://ui-avatars.com/api/?name=Deal+Plus&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
     "description": "Radio station",
     "language": "English",
     "country": "TZ",
     "categories": [],
     "isFeatured": false,
-    "color": "#1d4f92"
+    "color": "#1d4f91"
   },
   {
-    "id": "radio-charisma-fm-tz",
-    "name": "Charisma Fm",
+    "id": "radio-ebony-fm-tz",
+    "name": "ebony Fm",
     "type": "radio",
-    "streamUrl": "https://stream.zeno.fm/izjrq7cssrtuv",
-    "logo": "https://ui-avatars.com/api/?name=Charisma+Fm&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "streamUrl": "https://stream.zeno.fm/zedt9fv1w0hvv",
+    "logo": "https://ui-avatars.com/api/?name=ebony+Fm&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "description": "Radio station",
+    "language": "English",
+    "country": "TZ",
+    "categories": [],
+    "isFeatured": false,
+    "color": "#1c4f91"
+  },
+  {
+    "id": "radio-habari-njema-radio-tz",
+    "name": "Habari Njema Radio",
+    "type": "radio",
+    "streamUrl": "https://uk4-vn.mixstream.net/8084/listen.mp3",
+    "logo": "https://ui-avatars.com/api/?name=Habari+Njema+Radio&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "description": "Radio station",
+    "language": "English",
+    "country": "TZ",
+    "categories": [],
+    "website": "https://uk4-vn.mixstream.net/",
+    "isFeatured": false,
+    "color": "#1c4e91"
+  },
+  {
+    "id": "radio-street-one-radio-tz",
+    "name": "Street One Radio",
+    "type": "radio",
+    "streamUrl": "https://listen.openstream.co/5234/audio",
+    "logo": "https://ui-avatars.com/api/?name=Street+One+Radio&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "description": "Radio station",
+    "language": "English",
+    "country": "TZ",
+    "categories": [],
+    "isFeatured": false,
+    "color": "#1d4f91"
+  },
+  {
+    "id": "radio-tff-radio-tz",
+    "name": "TFF Radio",
+    "type": "radio",
+    "streamUrl": "https://edge.mixlr.com/channel/ofrkn",
+    "logo": "https://ui-avatars.com/api/?name=TFF+Radio&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
     "description": "Radio station",
     "language": "English",
     "country": "TZ",
@@ -5200,48 +5190,17 @@
     "color": "#1d4f91"
   },
   {
-    "id": "radio-voria-fm-tz",
-    "name": "VORIA FM",
+    "id": "radio-mbingu-duniani-fm-tz",
+    "name": "Mbingu Duniani Fm",
     "type": "radio",
-    "streamUrl": "https://radio.bravecode.net/listen/voriafm/radio.mp3",
-    "description": "community radio, gospel, music, news, storytelling",
-    "language": "English",
-    "country": "TZ",
-    "categories": [
-      "community radio",
-      "gospel",
-      "music",
-      "news",
-      "storytelling"
-    ],
-    "website": "https://voriamedia.com/",
-    "isFeatured": false
-  },
-  {
-    "id": "radio-moro-online-radio-tz",
-    "name": "Moro Online Radio",
-    "type": "radio",
-    "streamUrl": "https://stream.zeno.fm/15vv25cpg5zuv",
-    "logo": "https://ui-avatars.com/api/?name=Moro+Online+Radio&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "streamUrl": "https://stream.zeno.fm/sx1rtiepnwitv",
+    "logo": "https://ui-avatars.com/api/?name=Mbingu+Duniani+Fm&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
     "description": "Radio station",
     "language": "English",
     "country": "TZ",
     "categories": [],
     "isFeatured": false,
-    "color": "#1d4f91"
-  },
-  {
-    "id": "radio-deal-plus-tz",
-    "name": "Deal Plus",
-    "type": "radio",
-    "streamUrl": "https://stream.zeno.fm/x7fe33amc78uv",
-    "logo": "https://ui-avatars.com/api/?name=Deal+Plus&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
-    "description": "Radio station",
-    "language": "English",
-    "country": "TZ",
-    "categories": [],
-    "isFeatured": false,
-    "color": "#1d4f91"
+    "color": "#1d4f92"
   },
   {
     "id": "radio-radio-rwanda-rw",
@@ -5345,6 +5304,19 @@
     "isFeatured": false
   },
   {
+    "id": "radio-cnm-station-rw",
+    "name": "CNM Station",
+    "type": "radio",
+    "streamUrl": "https://stream.zeno.fm/ewcnhntrbq8uv",
+    "logo": "https://ui-avatars.com/api/?name=CNM+Station&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "description": "Radio station",
+    "language": "English",
+    "country": "RW",
+    "categories": [],
+    "isFeatured": false,
+    "color": "#1d4f91"
+  },
+  {
     "id": "radio-menya-fm-rw",
     "name": "MENYA FM",
     "type": "radio",
@@ -5357,19 +5329,6 @@
     "website": "https://www.facebook.com/share/1EYify6fPH/",
     "isFeatured": false,
     "color": "#128899"
-  },
-  {
-    "id": "radio-cnm-station-rw",
-    "name": "CNM Station",
-    "type": "radio",
-    "streamUrl": "https://stream.zeno.fm/ewcnhntrbq8uv",
-    "logo": "https://ui-avatars.com/api/?name=CNM+Station&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
-    "description": "Radio station",
-    "language": "English",
-    "country": "RW",
-    "categories": [],
-    "isFeatured": false,
-    "color": "#1d4f91"
   },
   {
     "id": "radio-bois-d-ebene-rw",
@@ -5534,6 +5493,17 @@
     "isFeatured": false
   },
   {
+    "id": "radio-congo-rdc-radio-time-kinshasa-cd",
+    "name": "Congo RDC - Radio Okapi Kinshasa",
+    "type": "radio",
+    "streamUrl": "https://servidor30-5.brlogic.com:7090/live",
+    "description": "Radio station",
+    "language": "English",
+    "country": "CD",
+    "categories": [],
+    "isFeatured": false
+  },
+  {
     "id": "radio-geant-radio-cd",
     "name": "GEANT RADIO",
     "type": "radio",
@@ -5546,17 +5516,6 @@
     "website": "https://servidor31.brlogic.com/",
     "isFeatured": false,
     "color": "#1d4f92"
-  },
-  {
-    "id": "radio-congo-rdc-radio-time-kinshasa-cd",
-    "name": "Congo RDC - Radio Okapi Kinshasa",
-    "type": "radio",
-    "streamUrl": "https://servidor30-5.brlogic.com:7090/live",
-    "description": "Radio station",
-    "language": "English",
-    "country": "CD",
-    "categories": [],
-    "isFeatured": false
   },
   {
     "id": "radio-tamil-panpalai-africa-cd",
@@ -5631,20 +5590,6 @@
     "color": "#1c4f91"
   },
   {
-    "id": "radio-rmbb-cd",
-    "name": "rmbb",
-    "type": "radio",
-    "streamUrl": "https://radio4.pro-fhi.net/live/RadioMotoButemboBeni?1712401009868",
-    "description": "radio communautaire",
-    "language": "French",
-    "country": "CD",
-    "categories": [
-      "radio communautaire"
-    ],
-    "website": "https://www.radiomoto.net/",
-    "isFeatured": false
-  },
-  {
     "id": "radio-radio-maria-cd",
     "name": "Radio Maria",
     "type": "radio",
@@ -5675,15 +5620,17 @@
     "isFeatured": false
   },
   {
-    "id": "radio-watoto-radio-cd",
-    "name": "Watoto Radio",
+    "id": "radio-rmbb-cd",
+    "name": "rmbb",
     "type": "radio",
-    "streamUrl": "https://stream-47.zeno.fm/xwx18us91k8uv?zs=D6hP5IeET_CVAjQuCUtmkg",
-    "description": "Radio station",
-    "language": "Kiswahili",
+    "streamUrl": "https://radio4.pro-fhi.net/live/RadioMotoButemboBeni?1712401009868",
+    "description": "radio communautaire",
+    "language": "French",
     "country": "CD",
-    "categories": [],
-    "website": "https://watotoradio.info/",
+    "categories": [
+      "radio communautaire"
+    ],
+    "website": "https://www.radiomoto.net/",
     "isFeatured": false
   },
   {
@@ -5709,6 +5656,18 @@
       "rumba"
     ],
     "website": "http://www.lavdc.net/",
+    "isFeatured": false
+  },
+  {
+    "id": "radio-watoto-radio-cd",
+    "name": "Watoto Radio",
+    "type": "radio",
+    "streamUrl": "https://stream-47.zeno.fm/xwx18us91k8uv?zs=D6hP5IeET_CVAjQuCUtmkg",
+    "description": "Radio station",
+    "language": "Kiswahili",
+    "country": "CD",
+    "categories": [],
+    "website": "https://watotoradio.info/",
     "isFeatured": false
   },
   {
@@ -5765,15 +5724,16 @@
     "color": "#1c4f91"
   },
   {
-    "id": "radio-iteka-fm-bi",
-    "name": "Iteka FM",
+    "id": "radio-radio-maria-bi",
+    "name": "Radio Maria",
     "type": "radio",
-    "streamUrl": "https://stream.zeno.fm/nsmhaykzqf9uv",
-    "logo": "https://ui-avatars.com/api/?name=Iteka+FM&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "streamUrl": "https://dreamsiteradiocp2.com/proxy/rmburundi2?mp=%2Fstream",
+    "logo": "https://ui-avatars.com/api/?name=Radio+Maria&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
     "description": "Radio station",
     "language": "French",
     "country": "BI",
     "categories": [],
+    "website": "https://dreamsiteradiocp2.com/",
     "isFeatured": false,
     "color": "#1d4f91"
   },
@@ -5792,16 +5752,15 @@
     "isFeatured": false
   },
   {
-    "id": "radio-radio-maria-bi",
-    "name": "Radio Maria",
+    "id": "radio-iteka-fm-bi",
+    "name": "Iteka FM",
     "type": "radio",
-    "streamUrl": "https://dreamsiteradiocp2.com/proxy/rmburundi2?mp=%2Fstream",
-    "logo": "https://ui-avatars.com/api/?name=Radio+Maria&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "streamUrl": "https://stream.zeno.fm/nsmhaykzqf9uv",
+    "logo": "https://ui-avatars.com/api/?name=Iteka+FM&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
     "description": "Radio station",
     "language": "French",
     "country": "BI",
     "categories": [],
-    "website": "https://dreamsiteradiocp2.com/",
     "isFeatured": false,
     "color": "#1d4f91"
   },
@@ -5939,12 +5898,12 @@
     "type": "radio",
     "streamUrl": "https://onair.armisa.it/listen/armisa/radio.mp3",
     "logo": "https://armisa.it/assets/favicon/android-chrome-512x512.png",
-    "description": "anni 80, anni 90, balera, dance, folk",
+    "description": "80s, 90s, balera, dance, folk",
     "language": "English",
     "country": "IT",
     "categories": [
-      "anni 80",
-      "anni 90",
+      "80s",
+      "90s",
       "balera",
       "dance",
       "folk"
@@ -6082,23 +6041,6 @@
     "color": "#208eff"
   },
   {
-    "id": "radio-mangoradio-de",
-    "name": "MANGORADIO",
-    "type": "radio",
-    "streamUrl": "https://mangoradio.stream.laut.fm/mangoradio",
-    "logo": "https://mangoradio.de/wp-content/uploads/cropped-Logo-192x192.webp",
-    "description": "music, variety",
-    "language": "English",
-    "country": "DE",
-    "categories": [
-      "music",
-      "variety"
-    ],
-    "website": "https://mangoradio.de/",
-    "isFeatured": false,
-    "color": "#db492c"
-  },
-  {
     "id": "radio-bbc-world-service-gb",
     "name": "BBC World Service",
     "type": "radio",
@@ -6167,20 +6109,6 @@
     "color": "#e5032e"
   },
   {
-    "id": "radio-bollywood-gaane-purane-in",
-    "name": "Bollywood Gaane Purane",
-    "type": "radio",
-    "streamUrl": "https://stream.zeno.fm/6n6ewddtad0uv",
-    "logo": "https://mytuner.global.ssl.fastly.net/media/tvos_radios/ppqbgfej6skx.jpeg",
-    "description": "Radio station",
-    "language": "English",
-    "country": "IN",
-    "categories": [],
-    "website": "https://gaanepurane.my-free.website/",
-    "isFeatured": false,
-    "color": "#ce7a27"
-  },
-  {
     "id": "radio-france-inter-fr",
     "name": "France Inter",
     "type": "radio",
@@ -6198,6 +6126,37 @@
     "isFeatured": false
   },
   {
+    "id": "radio-bollywood-gaane-purane-in",
+    "name": "Bollywood Gaane Purane",
+    "type": "radio",
+    "streamUrl": "https://stream.zeno.fm/6n6ewddtad0uv",
+    "logo": "https://mytuner.global.ssl.fastly.net/media/tvos_radios/ppqbgfej6skx.jpeg",
+    "description": "Radio station",
+    "language": "English",
+    "country": "IN",
+    "categories": [],
+    "website": "https://gaanepurane.my-free.website/",
+    "isFeatured": false,
+    "color": "#ce7a27"
+  },
+  {
+    "id": "radio-mangoradio-de",
+    "name": "MANGORADIO",
+    "type": "radio",
+    "streamUrl": "https://mangoradio.stream.laut.fm/mangoradio",
+    "logo": "https://mangoradio.de/wp-content/uploads/cropped-Logo-192x192.webp",
+    "description": "music, variety",
+    "language": "English",
+    "country": "DE",
+    "categories": [
+      "music",
+      "variety"
+    ],
+    "website": "https://mangoradio.de/",
+    "isFeatured": false,
+    "color": "#db492c"
+  },
+  {
     "id": "radio-damarturk-fm-tr",
     "name": "DamarTurk FM",
     "type": "radio",
@@ -6209,6 +6168,26 @@
     "categories": [],
     "website": "https://www.damarturkfm.com/",
     "isFeatured": false
+  },
+  {
+    "id": "radio-dj-dugem-my",
+    "name": "DJ DUGEM",
+    "type": "radio",
+    "streamUrl": "https://stream.zeno.fm/ooaqxeogpfdvv",
+    "logo": "https://zeno.fm/_next/image/?url=https%3A%2F%2Fimages.zeno.fm%2Fv0G0z5HIjhNybkdJzkLl4uSR_Fr72eWbKEvZ7eqiM6c%2Frs%3Afit%3A240%3A240%2Fg%3Ace%3A0%3A0%2FaHR0cHM6Ly9zdHJlYW0tdG9vbHMuemVub21lZGlhLmNvbS9jb250ZW50L3N0YXRpb25zLzQ3YTM4MWQ0LWM2NjgtNGFiNC04NGFmLWU1MTgzZmM0ZTA2NC9pbWFnZS8_dXBkYXRlZD0xNzA0OTgzODcxMDAw.webp&w=750&q=100",
+    "description": "dance, easy listening, general, local music, pop",
+    "language": "Malay",
+    "country": "MY",
+    "categories": [
+      "dance",
+      "easy listening",
+      "general",
+      "local music",
+      "pop"
+    ],
+    "website": "https://zeno.fm/",
+    "isFeatured": false,
+    "color": "#4b8bda"
   },
   {
     "id": "radio-nrj-hits-fr",
@@ -6240,19 +6219,6 @@
     "color": "#1568b0"
   },
   {
-    "id": "radio-my-radio-dj-in",
-    "name": "MY RADIO DJ",
-    "type": "radio",
-    "streamUrl": "http://stream.zeno.fm/84h97t3ewg0uv",
-    "logo": "http://zeno.fm/favicon.ico",
-    "description": "Radio station",
-    "language": "Hindi",
-    "country": "IN",
-    "categories": [],
-    "website": "http://zeno.fm/myradiodj",
-    "isFeatured": false
-  },
-  {
     "id": "radio-fun-radio-fr",
     "name": "FUN Radio",
     "type": "radio",
@@ -6271,6 +6237,19 @@
     "color": "#ff0079"
   },
   {
+    "id": "radio-my-radio-dj-in",
+    "name": "MY RADIO DJ",
+    "type": "radio",
+    "streamUrl": "http://stream.zeno.fm/84h97t3ewg0uv",
+    "logo": "http://zeno.fm/favicon.ico",
+    "description": "Radio station",
+    "language": "Hindi",
+    "country": "IN",
+    "categories": [],
+    "website": "http://zeno.fm/myradiodj",
+    "isFeatured": false
+  },
+  {
     "id": "radio-diverse-fm-in",
     "name": "Diverse FM",
     "type": "radio",
@@ -6282,19 +6261,6 @@
     "categories": [],
     "isFeatured": false,
     "color": "#c63f43"
-  },
-  {
-    "id": "radio-s-per-fm-tr",
-    "name": "Süper FM",
-    "type": "radio",
-    "streamUrl": "http://28993.live.streamtheworld.com/SUPER_FMAAC_SC",
-    "description": "pop",
-    "language": "English",
-    "country": "TR",
-    "categories": [
-      "pop"
-    ],
-    "isFeatured": false
   },
   {
     "id": "radio--eg",
@@ -6333,41 +6299,6 @@
     "color": "#ed632d"
   },
   {
-    "id": "radio-dj-dugem-my",
-    "name": "DJ DUGEM",
-    "type": "radio",
-    "streamUrl": "https://stream.zeno.fm/ooaqxeogpfdvv",
-    "logo": "https://zeno.fm/_next/image/?url=https%3A%2F%2Fimages.zeno.fm%2Fv0G0z5HIjhNybkdJzkLl4uSR_Fr72eWbKEvZ7eqiM6c%2Frs%3Afit%3A240%3A240%2Fg%3Ace%3A0%3A0%2FaHR0cHM6Ly9zdHJlYW0tdG9vbHMuemVub21lZGlhLmNvbS9jb250ZW50L3N0YXRpb25zLzQ3YTM4MWQ0LWM2NjgtNGFiNC04NGFmLWU1MTgzZmM0ZTA2NC9pbWFnZS8_dXBkYXRlZD0xNzA0OTgzODcxMDAw.webp&w=750&q=100",
-    "description": "dance, easy listening, general, local music, pop",
-    "language": "Malay",
-    "country": "MY",
-    "categories": [
-      "dance",
-      "easy listening",
-      "general",
-      "local music",
-      "pop"
-    ],
-    "website": "https://zeno.fm/",
-    "isFeatured": false,
-    "color": "#4b8bda"
-  },
-  {
-    "id": "radio-virgin-radio-t-rkiye-tr",
-    "name": "Virgin Radio Türkiye",
-    "type": "radio",
-    "streamUrl": "http://29103.live.streamtheworld.com/VIRGIN_RADIO_SC",
-    "logo": "https://i.karnavalcdn.com/media/site_media/icons/android-icon-192x192.png",
-    "description": "pop rock",
-    "language": "Turkish",
-    "country": "TR",
-    "categories": [
-      "pop rock"
-    ],
-    "website": "http://www.virginradioturkiye.com/",
-    "isFeatured": false
-  },
-  {
     "id": "radio-bayern-3-de",
     "name": "Bayern 3",
     "type": "radio",
@@ -6382,19 +6313,6 @@
     "website": "https://www.bayern3.de/",
     "isFeatured": false,
     "color": "#96c120"
-  },
-  {
-    "id": "radio-kishorekumarradio-in",
-    "name": "kishorekumarradio",
-    "type": "radio",
-    "streamUrl": "https://stream.zeno.fm/0ghtfp8ztm0uv",
-    "logo": "https://radiosindia.com/images/kishorekumarradio.jpg",
-    "description": "Radio station",
-    "language": "Hindi",
-    "country": "IN",
-    "categories": [],
-    "isFeatured": false,
-    "color": "#e8a47a"
   },
   {
     "id": "radio-capital-the-uk-s-no-1-hit-music-station-gb",
@@ -6417,24 +6335,32 @@
     "color": "#4d94f3"
   },
   {
-    "id": "radio-somafm-groove-salad-128k-mp3-us",
-    "name": "SomaFM Groove Salad (128k MP3)",
+    "id": "radio-kishorekumarradio-in",
+    "name": "kishorekumarradio",
     "type": "radio",
-    "streamUrl": "https://ice4.somafm.com/groovesalad-128-mp3",
-    "logo": "https://somafm.com/img3/groovesalad-400.jpg",
-    "description": "ambient, chillout, downtempo, groove, lounge",
-    "language": "English",
-    "country": "US",
-    "categories": [
-      "ambient",
-      "chillout",
-      "downtempo",
-      "groove",
-      "lounge"
-    ],
-    "website": "https://somafm.com/groovesalad/",
+    "streamUrl": "https://stream.zeno.fm/0ghtfp8ztm0uv",
+    "logo": "https://radiosindia.com/images/kishorekumarradio.jpg",
+    "description": "Radio station",
+    "language": "Hindi",
+    "country": "IN",
+    "categories": [],
     "isFeatured": false,
-    "color": "#409330"
+    "color": "#e8a47a"
+  },
+  {
+    "id": "radio-virgin-radio-t-rkiye-tr",
+    "name": "Virgin Radio Türkiye",
+    "type": "radio",
+    "streamUrl": "http://25503.live.streamtheworld.com/VIRGIN_RADIO_SC",
+    "logo": "https://i.karnavalcdn.com/media/site_media/icons/android-icon-192x192.png",
+    "description": "pop rock",
+    "language": "Turkish",
+    "country": "TR",
+    "categories": [
+      "pop rock"
+    ],
+    "website": "http://www.virginradioturkiye.com/",
+    "isFeatured": false
   },
   {
     "id": "radio-iran-international-https-stream-ir",
@@ -6450,16 +6376,24 @@
     "isFeatured": false
   },
   {
-    "id": "radio-joy-t-rk-turkey-tr",
-    "name": "JOY TÜRK TURKEY",
+    "id": "radio-rdmix-classic-rock-70s-80s-90s-ca",
+    "name": "# RdMix Classic Rock 70s 80s 90s",
     "type": "radio",
-    "streamUrl": "https://playerservices.streamtheworld.com/api/livestream-redirect/JOY_TURK_SC?/",
-    "description": "Radio station",
+    "streamUrl": "https://cast1.torontocast.com:4610/stream",
+    "logo": "https://static.wixstatic.com/media/f361b3_1bad7e5fb9a54196b2ac2c2fe71d6e4f~mv2.jpg",
+    "description": "60s, 70s, 80s, 90s, 60s and 70s.",
     "language": "English",
-    "country": "TR",
-    "categories": [],
-    "website": "https://playerservices.streamtheworld.com/api/livestream-redirect/JOY_TURK_SC?/",
-    "isFeatured": false
+    "country": "CA",
+    "categories": [
+      "60s",
+      "70s",
+      "80s",
+      "90s",
+      "60s and 70s."
+    ],
+    "website": "https://radiodimensionemix.torontocast.stream/",
+    "isFeatured": false,
+    "color": "#3f3992"
   },
   {
     "id": "radio-1live-de",
@@ -6482,6 +6416,18 @@
     "color": "#ff109e"
   },
   {
+    "id": "radio-joy-t-rk-turkey-tr",
+    "name": "JOY TÜRK TURKEY",
+    "type": "radio",
+    "streamUrl": "https://playerservices.streamtheworld.com/api/livestream-redirect/JOY_TURK_SC?/",
+    "description": "Radio station",
+    "language": "English",
+    "country": "TR",
+    "categories": [],
+    "website": "https://playerservices.streamtheworld.com/api/livestream-redirect/JOY_TURK_SC?/",
+    "isFeatured": false
+  },
+  {
     "id": "radio-90lar-turkey-tr",
     "name": "90lar turkey",
     "type": "radio",
@@ -6497,6 +6443,40 @@
     "website": "https://radyohome.com/radyolar/90lar",
     "isFeatured": false,
     "color": "#fc9a37"
+  },
+  {
+    "id": "radio-somafm-groove-salad-128k-mp3-us",
+    "name": "SomaFM Groove Salad (128k MP3)",
+    "type": "radio",
+    "streamUrl": "https://ice4.somafm.com/groovesalad-128-mp3",
+    "logo": "https://somafm.com/img3/groovesalad-400.jpg",
+    "description": "ambient, chillout, downtempo, groove, lounge",
+    "language": "English",
+    "country": "US",
+    "categories": [
+      "ambient",
+      "chillout",
+      "downtempo",
+      "groove",
+      "lounge"
+    ],
+    "website": "https://somafm.com/groovesalad/",
+    "isFeatured": false,
+    "color": "#409330"
+  },
+  {
+    "id": "radio-cope-madrid-fm-es",
+    "name": "Cope Madrid FM",
+    "type": "radio",
+    "streamUrl": "https://net1-cope-rrcast.flumotion.com/cope/net1-low.mp3",
+    "logo": "https://static.mytuner.mobi/media/tvos_radios/871/cope-madrid.51d780e3.png",
+    "description": "Radio station",
+    "language": "Spanish",
+    "country": "ES",
+    "categories": [],
+    "website": "https://cope.es/",
+    "isFeatured": false,
+    "color": "#193061"
   },
   {
     "id": "radio-radio-24-il-sole-24-ore-it",
@@ -6515,38 +6495,18 @@
     "color": "#89cd46"
   },
   {
-    "id": "radio-cope-madrid-fm-es",
-    "name": "Cope Madrid FM",
+    "id": "radio-cnr-1-cn",
+    "name": "CNR-1 中国之声",
     "type": "radio",
-    "streamUrl": "https://net1-cope-rrcast.flumotion.com/cope/net1-low.mp3",
-    "logo": "https://static.mytuner.mobi/media/tvos_radios/871/cope-madrid.51d780e3.png",
-    "description": "Radio station",
-    "language": "Spanish",
-    "country": "ES",
-    "categories": [],
-    "website": "https://cope.es/",
-    "isFeatured": false,
-    "color": "#193061"
-  },
-  {
-    "id": "radio-rdmix-classic-rock-70s-80s-90s-ca",
-    "name": "# RdMix Classic Rock 70s 80s 90s",
-    "type": "radio",
-    "streamUrl": "https://cast1.torontocast.com:4610/stream",
-    "logo": "https://static.wixstatic.com/media/f361b3_1bad7e5fb9a54196b2ac2c2fe71d6e4f~mv2.jpg",
-    "description": "60s, 60s and 70s., 70s, 80s, 90s",
-    "language": "English",
-    "country": "CA",
+    "streamUrl": "https://lhttp.qtfm.cn/live/15318317/64k.mp3",
+    "description": "news",
+    "language": "Chinese",
+    "country": "CN",
     "categories": [
-      "60s",
-      "60s and 70s.",
-      "70s",
-      "80s",
-      "90s"
+      "news"
     ],
-    "website": "https://radiodimensionemix.torontocast.stream/",
-    "isFeatured": false,
-    "color": "#3f3992"
+    "website": "http://www.cnr.cn/",
+    "isFeatured": false
   },
   {
     "id": "radio-orf-hitradio-3-hq-at",
@@ -6626,6 +6586,25 @@
     "color": "#ff8500"
   },
   {
+    "id": "radio-slow-rock-90-my",
+    "name": "Slow Rock 90'",
+    "type": "radio",
+    "streamUrl": "https://stream.zeno.fm/hiut6cwfoneuv",
+    "logo": "https://zeno.fm/_next/image/?url=https%3A%2F%2Fimages.zeno.fm%2FrKtC0NpB5ZmSBUWmZtAUn1sM1w_Owj9kNo-Xuc310Ak%2Frs%3Afit%3A240%3A240%2Fg%3Ace%3A0%3A0%2FaHR0cHM6Ly9zdHJlYW0tdG9vbHMuemVub21lZGlhLmNvbS9jb250ZW50L3N0YXRpb25zLzg3MzhjNDA0LTMzODItNDgxMC04YWE3LTEwZjE3MjE2ZGRjZC9pbWFnZS8_dXBkYXRlZD0xNzAyNjMxMzU2MDAw.webp&w=750&q=100",
+    "description": "90s, classic rock, general, rock, slow rock",
+    "language": "Malay",
+    "country": "MY",
+    "categories": [
+      "90s",
+      "classic rock",
+      "general",
+      "rock",
+      "slow rock"
+    ],
+    "website": "https://zeno.fm/",
+    "isFeatured": false
+  },
+  {
     "id": "radio-rmf-fm-pl",
     "name": "RMF FM",
     "type": "radio",
@@ -6657,22 +6636,24 @@
     "isFeatured": false
   },
   {
-    "id": "radio-rai-radio-1-it",
-    "name": "Rai Radio 1",
+    "id": "radio-christmas-vinyl-hd-us",
+    "name": "Christmas Vinyl HD",
     "type": "radio",
-    "streamUrl": "http://icestreaming.rai.it/1.mp3",
-    "logo": "https://www.rai.it/cropgd/560x292/dl/img/2019/01/07/1280x720_1546854278675_conferenza%20radio1.jpg",
-    "description": "news, public radio, rai",
-    "language": "Italian",
-    "country": "IT",
+    "streamUrl": "https://icecast.walmradio.com:8443/christmas",
+    "logo": "https://icecast.walmradio.com:8443/christmas.png",
+    "description": "christian, christmas, easy listening, holiday, otr",
+    "language": "English",
+    "country": "US",
     "categories": [
-      "news",
-      "public radio",
-      "rai"
+      "christian",
+      "christmas",
+      "easy listening",
+      "holiday",
+      "otr"
     ],
-    "website": "http://www.radio1.rai.it/",
+    "website": "https://walmradio.com/christmas",
     "isFeatured": false,
-    "color": "#4a4dc7"
+    "color": "#fcea05"
   },
   {
     "id": "radio-smooth-jazz-lounge-br",
@@ -6692,21 +6673,22 @@
     "isFeatured": false
   },
   {
-    "id": "radio-only-hits-k-pop-us",
-    "name": "Only Hits K-Pop",
+    "id": "radio-rai-radio-1-it",
+    "name": "Rai Radio 1",
     "type": "radio",
-    "streamUrl": "https://kpop.onlyhit.us/play",
-    "logo": "https://cdn.onlyhitsradio.net/logo/kpop.png",
-    "description": "kpop, korean pop",
-    "language": "English",
-    "country": "US",
+    "streamUrl": "http://icestreaming.rai.it/1.mp3",
+    "logo": "https://www.rai.it/cropgd/560x292/dl/img/2019/01/07/1280x720_1546854278675_conferenza%20radio1.jpg",
+    "description": "news, public radio, rai",
+    "language": "Italian",
+    "country": "IT",
     "categories": [
-      "kpop",
-      "korean pop"
+      "news",
+      "public radio",
+      "rai"
     ],
-    "website": "https://onlyhit.us/en/radio/kpop",
+    "website": "http://www.radio1.rai.it/",
     "isFeatured": false,
-    "color": "#a31761"
+    "color": "#4a4dc7"
   },
   {
     "id": "radio-los40-classic-es",
@@ -6741,21 +6723,6 @@
     "color": "#127aff"
   },
   {
-    "id": "radio-lbc-radio-gb",
-    "name": "LBC Radio",
-    "type": "radio",
-    "streamUrl": "http://media-sov.musicradio.com/LBC973MP3Low",
-    "logo": "http://www.lbc.co.uk/assets_v4r/lbc/img/favicon-196x196.png",
-    "description": "political talk",
-    "language": "English",
-    "country": "GB",
-    "categories": [
-      "political talk"
-    ],
-    "website": "http://www.lbc.co.uk/",
-    "isFeatured": false
-  },
-  {
     "id": "radio-baba-radyo-tr",
     "name": "baba radyo",
     "type": "radio",
@@ -6772,22 +6739,18 @@
     "color": "#213b77"
   },
   {
-    "id": "radio-slow-rock-90-my",
-    "name": "Slow Rock 90'",
+    "id": "radio-lbc-radio-gb",
+    "name": "LBC Radio",
     "type": "radio",
-    "streamUrl": "https://stream.zeno.fm/hiut6cwfoneuv",
-    "logo": "https://zeno.fm/_next/image/?url=https%3A%2F%2Fimages.zeno.fm%2FrKtC0NpB5ZmSBUWmZtAUn1sM1w_Owj9kNo-Xuc310Ak%2Frs%3Afit%3A240%3A240%2Fg%3Ace%3A0%3A0%2FaHR0cHM6Ly9zdHJlYW0tdG9vbHMuemVub21lZGlhLmNvbS9jb250ZW50L3N0YXRpb25zLzg3MzhjNDA0LTMzODItNDgxMC04YWE3LTEwZjE3MjE2ZGRjZC9pbWFnZS8_dXBkYXRlZD0xNzAyNjMxMzU2MDAw.webp&w=750&q=100",
-    "description": "90s, classic rock, general, rock, slow rock",
-    "language": "Malay",
-    "country": "MY",
+    "streamUrl": "http://media-sov.musicradio.com/LBC973MP3Low",
+    "logo": "http://www.lbc.co.uk/assets_v4r/lbc/img/favicon-196x196.png",
+    "description": "political talk",
+    "language": "English",
+    "country": "GB",
     "categories": [
-      "90s",
-      "classic rock",
-      "general",
-      "rock",
-      "slow rock"
+      "political talk"
     ],
-    "website": "https://zeno.fm/",
+    "website": "http://www.lbc.co.uk/",
     "isFeatured": false
   },
   {
@@ -6823,6 +6786,20 @@
     "color": "#e63213"
   },
   {
+    "id": "radio--ru",
+    "name": "РАДИО ВАНЯ",
+    "type": "radio",
+    "streamUrl": "https://icecast-radiovanya.cdnvideo.ru/radiovanya",
+    "description": "pop",
+    "language": "Russian",
+    "country": "RU",
+    "categories": [
+      "pop"
+    ],
+    "website": "http://www.radiovanya.ru/",
+    "isFeatured": false
+  },
+  {
     "id": "radio-r-dio-jovem-pan-100-9-fm-br",
     "name": "Rádio Jovem Pan 100.9 FM",
     "type": "radio",
@@ -6840,20 +6817,6 @@
     "website": "https://jovempan.com.br/",
     "isFeatured": false,
     "color": "#e12f37"
-  },
-  {
-    "id": "radio--ru",
-    "name": "РАДИО ВАНЯ",
-    "type": "radio",
-    "streamUrl": "https://icecast-radiovanya.cdnvideo.ru/radiovanya",
-    "description": "pop",
-    "language": "Russian",
-    "country": "RU",
-    "categories": [
-      "pop"
-    ],
-    "website": "http://www.radiovanya.ru/",
-    "isFeatured": false
   },
   {
     "id": "radio-top-100-dj-charts-dj-remix-charts-radio-tiktok-charts-electronic-music-edm-house-deep-house-dance-music-techno-hypertechno-top40-latin-charts-reggaeton-urban-hiphop-club-party-radio-live-dj-sets-de",
@@ -6910,20 +6873,18 @@
     "isFeatured": false
   },
   {
-    "id": "radio--tw",
-    "name": "中廣新聞網",
+    "id": "radio-npo-radio-1-nl",
+    "name": "NPO Radio 2",
     "type": "radio",
-    "streamUrl": "https://n03.rcs.revma.com/78fm9wyy2tzuv",
-    "logo": "https://www.bcc.com.tw/images/lg1.jpg",
-    "description": "news",
-    "language": "Chinese",
-    "country": "TW",
-    "categories": [
-      "news"
-    ],
-    "website": "https://www.bcc.com.tw/",
+    "streamUrl": "http://icecast.omroep.nl/radio2-sb-aac",
+    "logo": "http://www.nporadio2.nl/apple-touch-icon.png",
+    "description": "Radio station",
+    "language": "Dutch",
+    "country": "NL",
+    "categories": [],
+    "website": "http://www.nporadio2.nl/",
     "isFeatured": false,
-    "color": "#78a8c3"
+    "color": "#dd2e33"
   },
   {
     "id": "radio-radio-kiss-kiss-it",
@@ -6943,18 +6904,20 @@
     "color": "#53b8e0"
   },
   {
-    "id": "radio-npo-radio-1-nl",
-    "name": "NPO Radio 2",
+    "id": "radio--tw",
+    "name": "中廣新聞網",
     "type": "radio",
-    "streamUrl": "http://icecast.omroep.nl/radio2-sb-aac",
-    "logo": "http://www.nporadio2.nl/apple-touch-icon.png",
-    "description": "Radio station",
-    "language": "Dutch",
-    "country": "NL",
-    "categories": [],
-    "website": "http://www.nporadio2.nl/",
+    "streamUrl": "https://n03.rcs.revma.com/78fm9wyy2tzuv",
+    "logo": "https://www.bcc.com.tw/images/lg1.jpg",
+    "description": "news",
+    "language": "Chinese",
+    "country": "TW",
+    "categories": [
+      "news"
+    ],
+    "website": "https://www.bcc.com.tw/",
     "isFeatured": false,
-    "color": "#dd2e33"
+    "color": "#78a8c3"
   },
   {
     "id": "radio-radio-538-nl",
@@ -6985,6 +6948,24 @@
       "top 40"
     ],
     "website": "http://www.105.net/",
+    "isFeatured": false
+  },
+  {
+    "id": "radio-1000-hits-80s-es",
+    "name": "1000 HITS 80s",
+    "type": "radio",
+    "streamUrl": "http://c2.auracast.net:8048/stream",
+    "description": "70s, 80s, 90s, italo, italo dance",
+    "language": "English",
+    "country": "ES",
+    "categories": [
+      "70s",
+      "80s",
+      "90s",
+      "italo",
+      "italo dance"
+    ],
+    "website": "http://www.1000hits80s.eu/",
     "isFeatured": false
   },
   {
@@ -7020,24 +7001,6 @@
     "website": "https://www.mygoldmusic.co.uk/",
     "isFeatured": false,
     "color": "#e3af00"
-  },
-  {
-    "id": "radio-1000-hits-80s-es",
-    "name": "1000 HITS 80s",
-    "type": "radio",
-    "streamUrl": "http://c2.auracast.net:8048/stream",
-    "description": "70s, 80s, 90s, italo, italo dance",
-    "language": "English",
-    "country": "ES",
-    "categories": [
-      "70s",
-      "80s",
-      "90s",
-      "italo",
-      "italo dance"
-    ],
-    "website": "http://www.1000hits80s.eu/",
-    "isFeatured": false
   },
   {
     "id": "radio-retro-r-di-hu",
@@ -7076,20 +7039,6 @@
     "color": "#eb767a"
   },
   {
-    "id": "radio-heart-xmas-gb",
-    "name": "Heart Xmas",
-    "type": "radio",
-    "streamUrl": "http://icecast.thisisdax.com/HeartXmasMP3",
-    "logo": "https://www.heart.co.uk/assets_v4r/heart/img/favicon-196x196.png",
-    "description": "Radio station",
-    "language": "English",
-    "country": "GB",
-    "categories": [],
-    "website": "https://www.heart.co.uk/christmas/",
-    "isFeatured": false,
-    "color": "#e5032e"
-  },
-  {
     "id": "radio-radio-navahang-ir",
     "name": "Radio Navahang",
     "type": "radio",
@@ -7104,6 +7053,38 @@
     ],
     "website": "https://www.navahang.com/",
     "isFeatured": false
+  },
+  {
+    "id": "radio-heart-xmas-gb",
+    "name": "Heart Xmas",
+    "type": "radio",
+    "streamUrl": "http://icecast.thisisdax.com/HeartXmasMP3",
+    "logo": "https://www.heart.co.uk/assets_v4r/heart/img/favicon-196x196.png",
+    "description": "Radio station",
+    "language": "English",
+    "country": "GB",
+    "categories": [],
+    "website": "https://www.heart.co.uk/christmas/",
+    "isFeatured": false,
+    "color": "#e5032e"
+  },
+  {
+    "id": "radio-om-kalthom-eg",
+    "name": "OM Kalthom",
+    "type": "radio",
+    "streamUrl": "https://stream.zeno.fm/zsgrfxg71s8uv",
+    "logo": "https://proxy.zeno.fm/content/stations/agxzfnplbm8tc3RhdHNyMgsSCkF1dGhDbGllbnQYgICwmLXj6gkMCxIOU3RhdGlvblByb2ZpbGUYgICwnNazygoMogEEemVubw/image/?u=1660862760000",
+    "description": "classics, music, oriental",
+    "language": "Arabic",
+    "country": "EG",
+    "categories": [
+      "classics",
+      "music",
+      "oriental"
+    ],
+    "website": "https://zeno.fm/radio/om-kalthom/",
+    "isFeatured": false,
+    "color": "#c38452"
   },
   {
     "id": "radio-virgin-radio-italy-it",
@@ -7126,21 +7107,6 @@
     "color": "#f50505"
   },
   {
-    "id": "radio--cn",
-    "name": "怀集音乐之声",
-    "type": "radio",
-    "streamUrl": "https://lhttp.qingting.fm/live/4804/64k.mp3",
-    "logo": "http://www.hj0758.cn/favicon.ico",
-    "description": "music",
-    "language": "Chinese",
-    "country": "CN",
-    "categories": [
-      "music"
-    ],
-    "website": "http://www.hj0758.cn/",
-    "isFeatured": false
-  },
-  {
     "id": "radio-r-dio-mix-106-3-fm-br",
     "name": "Rádio Mix 106.3 FM",
     "type": "radio",
@@ -7157,24 +7123,6 @@
     "website": "https://aovivo.radiomixfm.com.br/",
     "isFeatured": false,
     "color": "#ed4944"
-  },
-  {
-    "id": "radio-om-kalthom-eg",
-    "name": "OM Kalthom",
-    "type": "radio",
-    "streamUrl": "https://stream.zeno.fm/zsgrfxg71s8uv",
-    "logo": "https://proxy.zeno.fm/content/stations/agxzfnplbm8tc3RhdHNyMgsSCkF1dGhDbGllbnQYgICwmLXj6gkMCxIOU3RhdGlvblByb2ZpbGUYgICwnNazygoMogEEemVubw/image/?u=1660862760000",
-    "description": "classics, music, oriental",
-    "language": "Arabic",
-    "country": "EG",
-    "categories": [
-      "classics",
-      "music",
-      "oriental"
-    ],
-    "website": "https://zeno.fm/radio/om-kalthom/",
-    "isFeatured": false,
-    "color": "#c38452"
   },
   {
     "id": "radio-radio-caroline-gb",
@@ -7194,18 +7142,22 @@
     "isFeatured": false
   },
   {
-    "id": "radio-radio-zet-pl",
-    "name": "Radio ZET",
+    "id": "radio-70s-80s-90s-rdmix-network-ca",
+    "name": "# 70s 80s 90s RdMix Network",
     "type": "radio",
-    "streamUrl": "https://hub.radiostream.pl/stream.pls?radio=8400&type=none&dist=zet&app=none&coding=aac&redirect=true",
-    "logo": "https://gfx-player.radiozet.pl/design/player_radiozet/images/favicon/apple-touch-icon.png",
-    "description": "Radio station",
+    "streamUrl": "https://cast1.torontocast.com:1830/stream",
+    "description": "70s, 80s, 90s, 2000s, charts",
     "language": "English",
-    "country": "PL",
-    "categories": [],
-    "website": "https://www.radiozet.pl/",
-    "isFeatured": false,
-    "color": "#d60737"
+    "country": "CA",
+    "categories": [
+      "70s",
+      "80s",
+      "90s",
+      "2000s",
+      "charts"
+    ],
+    "website": "https://radiodimensionemix.torontocast.stream/",
+    "isFeatured": false
   },
   {
     "id": "radio-mosaique-fm-tn",
@@ -7218,44 +7170,6 @@
     "categories": [],
     "website": "http://www.mosaiquefm.net/ar/",
     "isFeatured": false
-  },
-  {
-    "id": "radio-70s-80s-90s-rdmix-network-ca",
-    "name": "# 70s 80s 90s RdMix Network",
-    "type": "radio",
-    "streamUrl": "https://cast1.torontocast.com:1830/stream",
-    "description": "2000s, 70s, 80s, 90s, charts",
-    "language": "English",
-    "country": "CA",
-    "categories": [
-      "2000s",
-      "70s",
-      "80s",
-      "90s",
-      "charts"
-    ],
-    "website": "https://radiodimensionemix.torontocast.stream/",
-    "isFeatured": false
-  },
-  {
-    "id": "radio-intense-radio-we-love-dance-256k-nl",
-    "name": "Intense Radio - We love Dance 256K",
-    "type": "radio",
-    "streamUrl": "https://secure.live-streams.nl/main",
-    "logo": "https://www.intenseradio.net/wp-content/uploads/2023/09/intense-radio-vierkant-4d-2026.jpg",
-    "description": "clubhouse, dance, electronic, house, melodic",
-    "language": "Belarusian",
-    "country": "NL",
-    "categories": [
-      "clubhouse",
-      "dance",
-      "electronic",
-      "house",
-      "melodic"
-    ],
-    "website": "https://www.intenseradio.net/",
-    "isFeatured": false,
-    "color": "#a56122"
   },
   {
     "id": "radio-100-greatest-heavy-metal-ca",
@@ -7277,21 +7191,18 @@
     "isFeatured": false
   },
   {
-    "id": "radio-antena-1-s-o-paulo-sp-zyd823-94-7-mhz-fm-aac-br",
-    "name": "Antena 1 São Paulo, SP (ZYD823 94,7 MHz FM) [aac]",
+    "id": "radio-radio-zet-pl",
+    "name": "Radio ZET",
     "type": "radio",
-    "streamUrl": "http://antena1.newradio.it/stream?ext=.mp3",
-    "description": "adult contemporary, jazz, pop, smooth jazz",
-    "language": "Portuguese",
-    "country": "BR",
-    "categories": [
-      "adult contemporary",
-      "jazz",
-      "pop",
-      "smooth jazz"
-    ],
-    "website": "http://antena1.com.br/",
-    "isFeatured": false
+    "streamUrl": "https://hub.radiostream.pl/stream.pls?radio=8400&type=none&dist=zet&app=none&coding=aac&redirect=true",
+    "logo": "https://gfx-player.radiozet.pl/design/player_radiozet/images/favicon/apple-touch-icon.png",
+    "description": "Radio station",
+    "language": "English",
+    "country": "PL",
+    "categories": [],
+    "website": "https://www.radiozet.pl/",
+    "isFeatured": false,
+    "color": "#d60737"
   },
   {
     "id": "radio-fm4-orf-hq-at",
@@ -7314,27 +7225,10 @@
     "color": "#f6dd01"
   },
   {
-    "id": "radio-sertaneja-106-7-br",
-    "name": "Sertaneja 106.7",
-    "type": "radio",
-    "streamUrl": "https://sc4s.cdn.upx.com:8067/stream",
-    "logo": "https://assets.clubefm.com.br/uploads/site/logo/2/106-sertaneja-4fff3e1f118ab621432fa4d74136e042e86b6eedbabf561ded0dfd61123d980e.png",
-    "description": "country, sertanejo",
-    "language": "Brazilian Portuguese",
-    "country": "BR",
-    "categories": [
-      "country",
-      "sertanejo"
-    ],
-    "website": "https://www.106sertaneja.com.br/",
-    "isFeatured": false,
-    "color": "#c99c13"
-  },
-  {
     "id": "radio-eska-rock-pl",
     "name": "ESKA ROCK",
     "type": "radio",
-    "streamUrl": "http://n08-eu1.rcs.revma.com/1nnezw8qz7zuv",
+    "streamUrl": "http://n05-eu2.rcs.revma.com/1nnezw8qz7zuv",
     "logo": "https://cdn.radios.smcloud.net/t/radios/ESKA_ROCK500_rp-ew5e-TH25-89A9_500x500.jpg",
     "description": "alternative, electro rock, indie rock, metal, rock",
     "language": "English",
@@ -7351,20 +7245,58 @@
     "color": "#aa1d22"
   },
   {
-    "id": "radio-sound-up-station-nfrs-jp",
-    "name": "SOUND UP STATION NFRS",
+    "id": "radio-intense-radio-we-love-dance-256k-nl",
+    "name": "Intense Radio - We love Dance 256K",
     "type": "radio",
-    "streamUrl": "https://stream2.rcast.net/70945",
-    "logo": "https://static.wixstatic.com/ficons/1173e1_15807acf4a474b03a67c854178f38727~mv2.ico",
-    "description": "indie, jpop",
-    "language": "Japanese",
-    "country": "JP",
+    "streamUrl": "https://secure.live-streams.nl/main",
+    "logo": "https://www.intenseradio.net/wp-content/uploads/2023/09/intense-radio-vierkant-4d-2026.jpg",
+    "description": "clubhouse, dance, electronic, house, melodic",
+    "language": "Belarusian",
+    "country": "NL",
     "categories": [
-      "indie",
-      "jpop"
+      "clubhouse",
+      "dance",
+      "electronic",
+      "house",
+      "melodic"
     ],
-    "website": "https://www.nfrsradio.com/",
+    "website": "https://www.intenseradio.net/",
+    "isFeatured": false,
+    "color": "#a56122"
+  },
+  {
+    "id": "radio-antena-1-s-o-paulo-sp-zyd823-94-7-mhz-fm-aac-br",
+    "name": "Antena 1 São Paulo, SP (ZYD823 94,7 MHz FM) [aac]",
+    "type": "radio",
+    "streamUrl": "http://antena1.newradio.it/stream?ext=.mp3",
+    "description": "adult contemporary, jazz, pop, smooth jazz",
+    "language": "Portuguese",
+    "country": "BR",
+    "categories": [
+      "adult contemporary",
+      "jazz",
+      "pop",
+      "smooth jazz"
+    ],
+    "website": "http://antena1.com.br/",
     "isFeatured": false
+  },
+  {
+    "id": "radio-sertaneja-106-7-br",
+    "name": "Sertaneja 106.7",
+    "type": "radio",
+    "streamUrl": "https://sc4s.cdn.upx.com:8067/stream",
+    "logo": "https://assets.clubefm.com.br/uploads/site/logo/2/106-sertaneja-4fff3e1f118ab621432fa4d74136e042e86b6eedbabf561ded0dfd61123d980e.png",
+    "description": "country, sertanejo",
+    "language": "Brazilian Portuguese",
+    "country": "BR",
+    "categories": [
+      "country",
+      "sertanejo"
+    ],
+    "website": "https://www.106sertaneja.com.br/",
+    "isFeatured": false,
+    "color": "#c99c13"
   },
   {
     "id": "radio-rtl-102-5-it",
@@ -7412,22 +7344,6 @@
     "color": "#0944bd"
   },
   {
-    "id": "radio-dfm-90-ru",
-    "name": "DFM Дискач 90-х",
-    "type": "radio",
-    "streamUrl": "https://dfm-disc90.hostingradio.ru/disc9096.aacp",
-    "description": "90-е, eurodance, nostalgia",
-    "language": "Russian",
-    "country": "RU",
-    "categories": [
-      "90-е",
-      "eurodance",
-      "nostalgia"
-    ],
-    "website": "https://dfm.ru/",
-    "isFeatured": false
-  },
-  {
     "id": "radio-radio-rmf-fm-pl",
     "name": "Radio RMF FM",
     "type": "radio",
@@ -7442,6 +7358,38 @@
     "website": "http://www.rmf.fm/",
     "isFeatured": false,
     "color": "#fdcb01"
+  },
+  {
+    "id": "radio-dfm-90-ru",
+    "name": "DFM Дискач 90-х",
+    "type": "radio",
+    "streamUrl": "https://dfm-disc90.hostingradio.ru/disc9096.aacp",
+    "description": "90s, eurodance, nostalgia",
+    "language": "Russian",
+    "country": "RU",
+    "categories": [
+      "90s",
+      "eurodance",
+      "nostalgia"
+    ],
+    "website": "https://dfm.ru/",
+    "isFeatured": false
+  },
+  {
+    "id": "radio-sound-up-station-nfrs-jp",
+    "name": "SOUND UP STATION NFRS",
+    "type": "radio",
+    "streamUrl": "https://stream2.rcast.net/70945",
+    "logo": "https://static.wixstatic.com/ficons/1173e1_15807acf4a474b03a67c854178f38727~mv2.ico",
+    "description": "indie, jpop",
+    "language": "Japanese",
+    "country": "JP",
+    "categories": [
+      "indie",
+      "jpop"
+    ],
+    "website": "https://www.nfrsradio.com/",
+    "isFeatured": false
   },
   {
     "id": "radio-deep-house-radio-bucharest-romania-ro",
@@ -7460,19 +7408,18 @@
     "color": "#0a2269"
   },
   {
-    "id": "radio-parsa-ir",
-    "name": "parsa",
+    "id": "radio-nogoum-fm-eg",
+    "name": "Nogoum FM",
     "type": "radio",
-    "streamUrl": "http://parsa.icdndhcp.com:18000/stream",
-    "logo": "https://lh5.googleusercontent.com/proxy/25PMsUBa3Z6So8cdvAyZT7_93NyV26cJNuTTDY4xk6aJU1lcKPByf2C7o2HbrGrv-QxPvbI3dio2D39zYlgi1v6nLg",
-    "description": "classical",
-    "language": "English",
-    "country": "IR",
-    "categories": [
-      "classical"
-    ],
-    "website": "http://radio.sarcheshmeh.us/parsa.html",
-    "isFeatured": false
+    "streamUrl": "https://stream-159.zeno.fm/qb1zvsykm98uv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJxYjF6dnN5a205OHV2IiwiaG9zdCI6InN0cmVhbS0xNTkuemVuby5mbSIsInJ0dGwiOjUsImp0aSI6Ild2WTItbVhJU2Z5VlBEOHc3a2J1X0EiLCJpYXQiOjE3NzA5ODcyOTUsImV4cCI6MTc3MDk4NzM1NX0.ob8jdjoAgAzIcrxMk5b127wgaxpnJHEASSChnE5v5ro",
+    "logo": "https://www.nogoumfm.net/wp-content/uploads/2019/12/logo-nogoum-1.png",
+    "description": "Radio station",
+    "language": "Arabic",
+    "country": "EG",
+    "categories": [],
+    "website": "https://www.nogoumfm.net/live-radio-stream/",
+    "isFeatured": false,
+    "color": "#f8a421"
   },
   {
     "id": "radio-npo-2-nl",
@@ -7489,17 +7436,18 @@
     "color": "#dc2a30"
   },
   {
-    "id": "radio-pyongyang-fm-radio-kp",
-    "name": "Pyongyang FM Radio",
+    "id": "radio-parsa-ir",
+    "name": "parsa",
     "type": "radio",
-    "streamUrl": "http://myradio24.org/69366",
-    "description": "folk music",
-    "language": "Korea",
-    "country": "KP",
+    "streamUrl": "http://parsa.icdndhcp.com:18000/stream",
+    "logo": "https://lh5.googleusercontent.com/proxy/25PMsUBa3Z6So8cdvAyZT7_93NyV26cJNuTTDY4xk6aJU1lcKPByf2C7o2HbrGrv-QxPvbI3dio2D39zYlgi1v6nLg",
+    "description": "classical",
+    "language": "English",
+    "country": "IR",
     "categories": [
-      "folk music"
+      "classical"
     ],
-    "website": "https://myradio24.com/69366",
+    "website": "http://radio.sarcheshmeh.us/parsa.html",
     "isFeatured": false
   },
   {
@@ -7538,36 +7486,6 @@
     "color": "#35d027"
   },
   {
-    "id": "radio-nogoum-fm-eg",
-    "name": "Nogoum FM",
-    "type": "radio",
-    "streamUrl": "https://stream-159.zeno.fm/qb1zvsykm98uv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJxYjF6dnN5a205OHV2IiwiaG9zdCI6InN0cmVhbS0xNTkuemVuby5mbSIsInJ0dGwiOjUsImp0aSI6Ild2WTItbVhJU2Z5VlBEOHc3a2J1X0EiLCJpYXQiOjE3NzA5ODcyOTUsImV4cCI6MTc3MDk4NzM1NX0.ob8jdjoAgAzIcrxMk5b127wgaxpnJHEASSChnE5v5ro",
-    "logo": "https://www.nogoumfm.net/wp-content/uploads/2019/12/logo-nogoum-1.png",
-    "description": "Radio station",
-    "language": "Arabic",
-    "country": "EG",
-    "categories": [],
-    "website": "https://www.nogoumfm.net/live-radio-stream/",
-    "isFeatured": false,
-    "color": "#f8a421"
-  },
-  {
-    "id": "radio-prambors-fm-id",
-    "name": "Prambors FM",
-    "type": "radio",
-    "streamUrl": "https://stream.rcs.revma.com/h77wwp48kxcwv",
-    "logo": "https://www.pramborsfm.com/logo.png",
-    "description": "pop",
-    "language": "Id",
-    "country": "ID",
-    "categories": [
-      "pop"
-    ],
-    "website": "https://www.pramborsfm.com/",
-    "isFeatured": false,
-    "color": "#d0c80b"
-  },
-  {
     "id": "radio-fm-aac-ru",
     "name": "Вести FM",
     "type": "radio",
@@ -7582,53 +7500,6 @@
     ],
     "website": "https://radiovesti.ru/",
     "isFeatured": false
-  },
-  {
-    "id": "radio-tinder-radio-christmas-pop-ae",
-    "name": "Tinder Radio - Christmas Pop",
-    "type": "radio",
-    "streamUrl": "https://streaming.exclusive.radio/er/christmaspop/icecast.audio",
-    "description": "pop",
-    "language": "English",
-    "country": "AE",
-    "categories": [
-      "pop"
-    ],
-    "website": "https://tinder.radio/",
-    "isFeatured": false
-  },
-  {
-    "id": "radio-r-dio-studio-flashback-br",
-    "name": "Rádio Studio Flashback",
-    "type": "radio",
-    "streamUrl": "https://stream-163.zeno.fm/6gv76f1xruquv?zs=SvdWy-tsTtCXPZ9IZC0ASA",
-    "logo": "https://pbs.twimg.com/media/GE7jNgZWQAEcxNb?format=png&name=240x240",
-    "description": "2000s, 2000's, 70s, 80s, 90s",
-    "language": "Brazilian Portuguese",
-    "country": "BR",
-    "categories": [
-      "2000s",
-      "2000's",
-      "70s",
-      "80s",
-      "90s"
-    ],
-    "website": "https://studioflashback.com.br/",
-    "isFeatured": false
-  },
-  {
-    "id": "radio-vox-fm-pl",
-    "name": "VOX FM",
-    "type": "radio",
-    "streamUrl": "http://ic1.smcdn.pl/3990-1.mp3",
-    "logo": "https://www.voxfm.pl/apple-touch-icon.png",
-    "description": "Radio station",
-    "language": "English",
-    "country": "PL",
-    "categories": [],
-    "website": "https://www.voxfm.pl/",
-    "isFeatured": false,
-    "color": "#0670ff"
   },
   {
     "id": "radio-radio-ibiza-it",
@@ -7649,35 +7520,33 @@
     "color": "#e3292d"
   },
   {
-    "id": "radio-antena-1-fm-94-7-s-o-paulo-br",
-    "name": "Antena 1 FM 94.7 São Paulo",
+    "id": "radio-prambors-fm-id",
+    "name": "Prambors FM",
     "type": "radio",
-    "streamUrl": "http://antena1.newradio.it/stream",
-    "logo": "https://www.antena1.com.br/apple-touch-icon.png",
-    "description": "adult contemporary, lite",
-    "language": "Portuguese",
-    "country": "BR",
+    "streamUrl": "https://stream.rcs.revma.com/h77wwp48kxcwv",
+    "logo": "https://www.pramborsfm.com/logo.png",
+    "description": "pop",
+    "language": "Id",
+    "country": "ID",
     "categories": [
-      "adult contemporary",
-      "lite"
+      "pop"
     ],
-    "website": "https://www.antena1.com.br/",
+    "website": "https://www.pramborsfm.com/",
     "isFeatured": false,
-    "color": "#dc363b"
+    "color": "#d0c80b"
   },
   {
-    "id": "radio-dfm-russian-dance-ru",
-    "name": "DFM RUSSIAN DANCE",
+    "id": "radio-tinder-radio-christmas-pop-ae",
+    "name": "Tinder Radio - Christmas Pop",
     "type": "radio",
-    "streamUrl": "https://dfm-dfmrusdance.hostingradio.ru/dfmrusdance96.aacp?0.9987259013359274",
-    "logo": "https://dfm.ru/uploads/favicon.ico",
-    "description": "dance",
-    "language": "Russian",
-    "country": "RU",
+    "streamUrl": "https://streaming.exclusive.radio/er/christmaspop/icecast.audio",
+    "description": "pop",
+    "language": "English",
+    "country": "AE",
     "categories": [
-      "dance"
+      "pop"
     ],
-    "website": "https://dfm.ru/",
+    "website": "https://tinder.radio/",
     "isFeatured": false
   },
   {
@@ -7697,6 +7566,153 @@
     "website": "https://my.radioalgerie.dz/ar/chaine1",
     "isFeatured": false,
     "color": "#6896c5"
+  },
+  {
+    "id": "radio-la-100-99-9-fm-grupo-clar-n-buenos-aires-argentina-ar",
+    "name": "La 100 - 99.9 FM - Grupo Clarín - Buenos Aires, Argentina",
+    "type": "radio",
+    "streamUrl": "https://playerservices.streamtheworld.com/api/livestream-redirect/FM999_56.mp3",
+    "logo": "http://cdn-profiles.tunein.com/s6984/images/logod.jpg",
+    "description": "99.9 fm, buenos aires, entretenimiento, estación, grupo clarín",
+    "language": "Spanish",
+    "country": "AR",
+    "categories": [
+      "99.9 fm",
+      "buenos aires",
+      "entretenimiento",
+      "estación",
+      "grupo clarín"
+    ],
+    "website": "https://la100.cienradios.com/",
+    "isFeatured": false
+  },
+  {
+    "id": "radio-vox-fm-pl",
+    "name": "VOX FM",
+    "type": "radio",
+    "streamUrl": "http://ic1.smcdn.pl/3990-1.mp3",
+    "logo": "https://www.voxfm.pl/apple-touch-icon.png",
+    "description": "Radio station",
+    "language": "English",
+    "country": "PL",
+    "categories": [],
+    "website": "https://www.voxfm.pl/",
+    "isFeatured": false,
+    "color": "#0670ff"
+  },
+  {
+    "id": "radio-r-dio-studio-flashback-br",
+    "name": "Rádio Studio Flashback",
+    "type": "radio",
+    "streamUrl": "https://stream-163.zeno.fm/6gv76f1xruquv?zs=SvdWy-tsTtCXPZ9IZC0ASA",
+    "logo": "https://pbs.twimg.com/media/GE7jNgZWQAEcxNb?format=png&name=240x240",
+    "description": "70s, 80s, 90s, 2000s, adult contemporary",
+    "language": "Brazilian Portuguese",
+    "country": "BR",
+    "categories": [
+      "70s",
+      "80s",
+      "90s",
+      "2000s",
+      "adult contemporary"
+    ],
+    "website": "https://studioflashback.com.br/",
+    "isFeatured": false
+  },
+  {
+    "id": "radio-kiss-fm-ro",
+    "name": "Kiss Fm Ro",
+    "type": "radio",
+    "streamUrl": "https://live.kissfm.ro/kissfm.aacp",
+    "description": "romanian pop",
+    "language": "Romanian",
+    "country": "RO",
+    "categories": [
+      "romanian pop"
+    ],
+    "website": "https://www.kissfm.ro/",
+    "isFeatured": false
+  },
+  {
+    "id": "radio-90s-dance-by-mix-dance-de-los-90-mx",
+    "name": "90S DANCE by Mix: Dance de los 90",
+    "type": "radio",
+    "streamUrl": "https://playerservices.streamtheworld.com/api/livestream-redirect/ACIR11_s01AAC.aac",
+    "logo": "https://i.iheart.com/v3/re/new_assets/5c769b2fe7770a23546c3d7f",
+    "description": "bailable, club dance, clásicos, clásicos en inglés, dance",
+    "language": "Spanish",
+    "country": "MX",
+    "categories": [
+      "bailable",
+      "club dance",
+      "clásicos",
+      "clásicos en inglés",
+      "dance"
+    ],
+    "website": "https://www.iheart.com/live/90s-dance-by-mix-8052/",
+    "isFeatured": false,
+    "color": "#f95e85"
+  },
+  {
+    "id": "radio-pyongyang-fm-radio-kp",
+    "name": "Pyongyang FM Radio",
+    "type": "radio",
+    "streamUrl": "http://myradio24.org/69366",
+    "description": "folk music",
+    "language": "Korea",
+    "country": "KP",
+    "categories": [
+      "folk music"
+    ],
+    "website": "https://myradio24.com/69366",
+    "isFeatured": false
+  },
+  {
+    "id": "radio-dfm-russian-dance-ru",
+    "name": "DFM RUSSIAN DANCE",
+    "type": "radio",
+    "streamUrl": "https://dfm-dfmrusdance.hostingradio.ru/dfmrusdance96.aacp?0.9987259013359274",
+    "logo": "https://dfm.ru/uploads/favicon.ico",
+    "description": "dance",
+    "language": "Russian",
+    "country": "RU",
+    "categories": [
+      "dance"
+    ],
+    "website": "https://dfm.ru/",
+    "isFeatured": false
+  },
+  {
+    "id": "radio-antena-1-fm-94-7-s-o-paulo-br",
+    "name": "Antena 1 FM 94.7 São Paulo",
+    "type": "radio",
+    "streamUrl": "http://antena1.newradio.it/stream",
+    "logo": "https://www.antena1.com.br/apple-touch-icon.png",
+    "description": "adult contemporary, lite",
+    "language": "Portuguese",
+    "country": "BR",
+    "categories": [
+      "adult contemporary",
+      "lite"
+    ],
+    "website": "https://www.antena1.com.br/",
+    "isFeatured": false,
+    "color": "#dc363b"
+  },
+  {
+    "id": "radio-jazz-sakura-asia-dream-radio-jp",
+    "name": "Jazz Sakura (asia dream radio)",
+    "type": "radio",
+    "streamUrl": "http://kathy.torontocast.com:3330/stream/1/?esPlayer&cb=82181.mp3",
+    "description": "japanese music, jazz",
+    "language": "Japanese",
+    "country": "JP",
+    "categories": [
+      "japanese music",
+      "jazz"
+    ],
+    "website": "https://asiadreamradio.torontocast.stream/stations/en/index.html",
+    "isFeatured": false
   },
   {
     "id": "radio-instrumental-jazz-ru",
@@ -7733,35 +7749,6 @@
     "isFeatured": false
   },
   {
-    "id": "radio-jazz-sakura-asia-dream-radio-jp",
-    "name": "Jazz Sakura (asia dream radio)",
-    "type": "radio",
-    "streamUrl": "http://kathy.torontocast.com:3330/stream/1/?esPlayer&cb=82181.mp3",
-    "description": "japanese music, jazz",
-    "language": "Japanese",
-    "country": "JP",
-    "categories": [
-      "japanese music",
-      "jazz"
-    ],
-    "website": "https://asiadreamradio.torontocast.stream/stations/en/index.html",
-    "isFeatured": false
-  },
-  {
-    "id": "radio-kiss-fm-ro",
-    "name": "Kiss Fm Ro",
-    "type": "radio",
-    "streamUrl": "https://live.kissfm.ro/kissfm.aacp",
-    "description": "romanian pop",
-    "language": "Romanian",
-    "country": "RO",
-    "categories": [
-      "romanian pop"
-    ],
-    "website": "https://www.kissfm.ro/",
-    "isFeatured": false
-  },
-  {
     "id": "radio-magic-fm-ro",
     "name": "Magic FM",
     "type": "radio",
@@ -7775,56 +7762,6 @@
     ],
     "website": "https://www.magicfm.ro/",
     "isFeatured": false
-  },
-  {
-    "id": "radio-orf-hitradio-3-at",
-    "name": "ORF Hitradio Ö3",
-    "type": "radio",
-    "streamUrl": "https://ors-sn03.ors-shoutcast.at/oe3-q1a",
-    "logo": "https://tubestatic.orf.at/mojo/1_3/storyserver//tube/common/images/apple-icons/oe3.png",
-    "description": "pop",
-    "language": "German",
-    "country": "AT",
-    "categories": [
-      "pop"
-    ],
-    "website": "http://oe3.orf.at/",
-    "isFeatured": false,
-    "color": "#e31b43"
-  },
-  {
-    "id": "radio-saudi-quran1-sa",
-    "name": "Saudi Quran1",
-    "type": "radio",
-    "streamUrl": "http://n01.radiojar.com/0tpy1h0kxtzuv?rj-ttl=5&rj-tok=AAABjrUiYUAAxwNU2wDdcOap9w",
-    "logo": "https://aloula.faulio.com/storage/mediagallery/c9/19/small_144a972e52acb9b4a3a3151fb0b7aa84509d14b5.png",
-    "description": "Radio station",
-    "language": "Arabic",
-    "country": "SA",
-    "categories": [],
-    "website": "https://www.aloula.sa/ar/live/quranradio",
-    "isFeatured": false,
-    "color": "#957b27"
-  },
-  {
-    "id": "radio-90s-dance-by-mix-dance-de-los-90-mx",
-    "name": "90S DANCE by Mix: Dance de los 90",
-    "type": "radio",
-    "streamUrl": "https://playerservices.streamtheworld.com/api/livestream-redirect/ACIR11_s01AAC.aac",
-    "logo": "https://i.iheart.com/v3/re/new_assets/5c769b2fe7770a23546c3d7f",
-    "description": "bailable, club dance, clásicos, clásicos en inglés, dance",
-    "language": "Spanish",
-    "country": "MX",
-    "categories": [
-      "bailable",
-      "club dance",
-      "clásicos",
-      "clásicos en inglés",
-      "dance"
-    ],
-    "website": "https://www.iheart.com/live/90s-dance-by-mix-8052/",
-    "isFeatured": false,
-    "color": "#f95e85"
   },
   {
     "id": "radio-f-103-1-ua",
@@ -7842,56 +7779,20 @@
     "isFeatured": false
   },
   {
-    "id": "radio-sbs-power-fm-kr",
-    "name": "SBS Power FM",
+    "id": "radio-orf-hitradio-3-at",
+    "name": "ORF Hitradio Ö3",
     "type": "radio",
-    "streamUrl": "https://radiolive.sbs.co.kr/powerpc/powerfm.stream/playlist.m3u8?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTgwOTMyMDUsInBhdGgiOiIvcG93ZXJmbS5zdHJlYW0iLCJkdXJhdGlvbiI6LTEsInVubyI6ImNmYmRkMmFlLTY1NDEtNDgwNy05ZTliLWZlYTIwZTU2MTVhNSIsImlhdCI6MTc5ODA1MDAwNX0.QqCvdb6a_MVvrPsAKE5qIuKgSb2sEbqT9-azSyMrjyA",
-    "description": "Radio station",
-    "language": "Korean",
-    "country": "KR",
-    "categories": [],
-    "website": "https://www.sbs.co.kr/",
-    "isFeatured": false
-  },
-  {
-    "id": "radio-rdmix-djset-70s-80s-90s-ca",
-    "name": "# RdMix DJSET 70s 80s 90s",
-    "type": "radio",
-    "streamUrl": "https://cast1.torontocast.com:4560/stream",
-    "logo": "https://static.wixstatic.com/media/f361b3_ee09b4fc28354c5287c3be2392e0b1e3~mv2.png",
-    "description": "70s, 80s, 90s, 70s disco, anni 70",
-    "language": "English",
-    "country": "CA",
+    "streamUrl": "https://ors-sn03.ors-shoutcast.at/oe3-q1a",
+    "logo": "https://tubestatic.orf.at/mojo/1_3/storyserver//tube/common/images/apple-icons/oe3.png",
+    "description": "pop",
+    "language": "German",
+    "country": "AT",
     "categories": [
-      "70s",
-      "80s",
-      "90s",
-      "70s disco",
-      "anni 70"
+      "pop"
     ],
-    "website": "https://radiodimensionemix.torontocast.stream/",
+    "website": "http://oe3.orf.at/",
     "isFeatured": false,
-    "color": "#ed2927"
-  },
-  {
-    "id": "radio-rock-en-espa-ol-rock-de-m-xico-espa-a-y-argentina-mx",
-    "name": "ROCK EN ESPAÑOL: Rock de México, España y Argentina",
-    "type": "radio",
-    "streamUrl": "https://playerservices.streamtheworld.com/api/livestream-redirect/ACIR20_s01AAC.aac",
-    "logo": "https://i.iheart.com/v3/re/new_assets/5bc5ed6ac7977ca1c9302285",
-    "description": "80s, 90s, 80s en español, américa, clásicos",
-    "language": "Spanish",
-    "country": "MX",
-    "categories": [
-      "80s",
-      "90s",
-      "80s en español",
-      "américa",
-      "clásicos"
-    ],
-    "website": "https://www.iheart.com/live/rock-en-espanol-8061/",
-    "isFeatured": false,
-    "color": "#ea0001"
+    "color": "#e31b43"
   },
   {
     "id": "radio-r-dio-comercial-pt",
@@ -7925,51 +7826,30 @@
     "isFeatured": false
   },
   {
-    "id": "radio-nhk-jp",
-    "name": "NHKワールド・ラジオ日本",
+    "id": "radio-sbs-power-fm-kr",
+    "name": "SBS Power FM",
     "type": "radio",
-    "streamUrl": "https://masterpl.hls.nhkworld.jp/hls/r1/live/master.m3u8",
-    "logo": "https://www3.nhk.or.jp/nhkworld/assets/images/statics/ja_nw_premium_img_2019.png",
+    "streamUrl": "https://radiolive.sbs.co.kr/powerpc/powerfm.stream/playlist.m3u8?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTgxMTM2MDksInBhdGgiOiIvcG93ZXJmbS5zdHJlYW0iLCJkdXJhdGlvbiI6LTEsInVubyI6IjI2MWJmNzgxLTAzNWUtNGRmNy1hZTNlLTMxNmVlZjI1NmI3ZiIsImlhdCI6MTc5ODA3MDQwOX0.nAMYpWuK_wLtc4u7PqMt9PaVOThVjlZzhgaV_JqLuCA",
     "description": "Radio station",
-    "language": "Japanese",
-    "country": "JP",
+    "language": "Korean",
+    "country": "KR",
     "categories": [],
-    "website": "https://www3.nhk.or.jp/nhkworld/ja/",
-    "isFeatured": false,
-    "color": "#ee707a"
-  },
-  {
-    "id": "radio-kiss-fm-ukrainian-ua",
-    "name": "Kiss FM Ukrainian",
-    "type": "radio",
-    "streamUrl": "https://online.kissfm.ua/KissFM_Ukr",
-    "logo": "https://www.kissfm.ua/static/img/kissicon-app.webp",
-    "description": "dance",
-    "language": "Ukrainian",
-    "country": "UA",
-    "categories": [
-      "dance"
-    ],
-    "website": "https://www.kissfm.ua/",
+    "website": "https://www.sbs.co.kr/",
     "isFeatured": false
   },
   {
-    "id": "radio-fairuz-lb",
-    "name": "Fairuz فيروز",
+    "id": "radio-saudi-quran1-sa",
+    "name": "Saudi Quran1",
     "type": "radio",
-    "streamUrl": "https://stream.zeno.fm/xkhnk4vee18uv",
-    "logo": "https://proxy.zeno.fm/content/stations/agxzfnplbm8tc3RhdHNyMgsSCkF1dGhDbGllbnQYgICQr4HTxQsMCxIOU3RhdGlvblByb2ZpbGUYgICw9euSvggMogEEemVubw/image/?u=166170323300",
-    "description": "classics, music, oriental",
+    "streamUrl": "http://n01.radiojar.com/0tpy1h0kxtzuv?rj-ttl=5&rj-tok=AAABjrUiYUAAxwNU2wDdcOap9w",
+    "logo": "https://aloula.faulio.com/storage/mediagallery/c9/19/small_144a972e52acb9b4a3a3151fb0b7aa84509d14b5.png",
+    "description": "Radio station",
     "language": "Arabic",
-    "country": "LB",
-    "categories": [
-      "classics",
-      "music",
-      "oriental"
-    ],
-    "website": "https://zeno.fm/radio/faerowz/",
+    "country": "SA",
+    "categories": [],
+    "website": "https://www.aloula.sa/ar/live/quranradio",
     "isFeatured": false,
-    "color": "#7a5133"
+    "color": "#957b27"
   },
   {
     "id": "radio-anime-para-ti-jp",
@@ -7991,6 +7871,59 @@
     "color": "#aeb00d"
   },
   {
+    "id": "radio-fairuz-lb",
+    "name": "Fairuz فيروز",
+    "type": "radio",
+    "streamUrl": "https://stream.zeno.fm/xkhnk4vee18uv",
+    "logo": "https://proxy.zeno.fm/content/stations/agxzfnplbm8tc3RhdHNyMgsSCkF1dGhDbGllbnQYgICQr4HTxQsMCxIOU3RhdGlvblByb2ZpbGUYgICw9euSvggMogEEemVubw/image/?u=166170323300",
+    "description": "classics, music, oriental",
+    "language": "Arabic",
+    "country": "LB",
+    "categories": [
+      "classics",
+      "music",
+      "oriental"
+    ],
+    "website": "https://zeno.fm/radio/faerowz/",
+    "isFeatured": false,
+    "color": "#7a5133"
+  },
+  {
+    "id": "radio-rdmix-djset-70s-80s-90s-ca",
+    "name": "# RdMix DJSET 70s 80s 90s",
+    "type": "radio",
+    "streamUrl": "https://cast1.torontocast.com:4560/stream",
+    "logo": "https://static.wixstatic.com/media/f361b3_ee09b4fc28354c5287c3be2392e0b1e3~mv2.png",
+    "description": "70s, 80s, 90s, 70s disco, anni 70",
+    "language": "English",
+    "country": "CA",
+    "categories": [
+      "70s",
+      "80s",
+      "90s",
+      "70s disco",
+      "anni 70"
+    ],
+    "website": "https://radiodimensionemix.torontocast.stream/",
+    "isFeatured": false,
+    "color": "#ed2927"
+  },
+  {
+    "id": "radio-kiss-fm-ukrainian-ua",
+    "name": "Kiss FM Ukrainian",
+    "type": "radio",
+    "streamUrl": "https://online.kissfm.ua/KissFM_Ukr",
+    "logo": "https://www.kissfm.ua/static/img/kissicon-app.webp",
+    "description": "dance",
+    "language": "Ukrainian",
+    "country": "UA",
+    "categories": [
+      "dance"
+    ],
+    "website": "https://www.kissfm.ua/",
+    "isFeatured": false
+  },
+  {
     "id": "radio-sana-a-radio-ye",
     "name": "Sana’a Radio راديو صنعاء",
     "type": "radio",
@@ -8003,34 +7936,38 @@
     "isFeatured": false
   },
   {
-    "id": "radio-cool-fahrenheit-th",
-    "name": "Cool fahrenheit",
+    "id": "radio-nhk-jp",
+    "name": "NHKワールド・ラジオ日本",
     "type": "radio",
-    "streamUrl": "https://coolism-web3rd.cdn.byteark.com/stream/1/",
-    "logo": "http://www.coolism.net/favicon.ico",
+    "streamUrl": "https://masterpl.hls.nhkworld.jp/hls/r1/live/master.m3u8",
+    "logo": "https://www3.nhk.or.jp/nhkworld/assets/images/statics/ja_nw_premium_img_2019.png",
     "description": "Radio station",
-    "language": "Thai",
-    "country": "TH",
+    "language": "Japanese",
+    "country": "JP",
     "categories": [],
-    "website": "http://www.coolism.net/",
-    "isFeatured": false
+    "website": "https://www3.nhk.or.jp/nhkworld/ja/",
+    "isFeatured": false,
+    "color": "#ee707a"
   },
   {
-    "id": "radio--ua",
-    "name": "Радио НВ",
+    "id": "radio-rock-en-espa-ol-rock-de-m-xico-espa-a-y-argentina-mx",
+    "name": "ROCK EN ESPAÑOL: Rock de México, España y Argentina",
     "type": "radio",
-    "streamUrl": "http://91.218.212.84:8000/radionv.mp3",
-    "logo": "https://d3e54v103j8qbb.cloudfront.net/static/designer_favicon.5ea478d03e.png",
-    "description": "news, politics",
-    "language": "Ukrainian",
-    "country": "UA",
+    "streamUrl": "https://playerservices.streamtheworld.com/api/livestream-redirect/ACIR20_s01AAC.aac",
+    "logo": "https://i.iheart.com/v3/re/new_assets/5bc5ed6ac7977ca1c9302285",
+    "description": "80s, 90s, 80s en español, américa, clásicos",
+    "language": "Spanish",
+    "country": "MX",
     "categories": [
-      "news",
-      "politics"
+      "80s",
+      "90s",
+      "80s en español",
+      "américa",
+      "clásicos"
     ],
-    "website": "https://radio.nv.ua/ru",
+    "website": "https://www.iheart.com/live/rock-en-espanol-8061/",
     "isFeatured": false,
-    "color": "#4354ff"
+    "color": "#ea0001"
   },
   {
     "id": "radio-sumerfm-iraq-iq",
@@ -8051,6 +7988,42 @@
     "isFeatured": false
   },
   {
+    "id": "radio-a-mississippi-blues-ca",
+    "name": "A MISSISSIPPI BLUES",
+    "type": "radio",
+    "streamUrl": "https://cast1.torontocast.com:4450/;?type=http&nocache=1745625391",
+    "logo": "https://d1ujqdpfgkvqfi.cloudfront.net/favicon-generator/htdocs/favicons/2025-04-26/7358e7e8c2649a65c1a9d821887e32e3.ico.png",
+    "description": "blues, bluesrock, country, delta blues, guitar",
+    "language": "English",
+    "country": "CA",
+    "categories": [
+      "blues",
+      "bluesrock",
+      "country",
+      "delta blues",
+      "guitar"
+    ],
+    "website": "https://radiosuitenetwork.torontocast.stream/amississippiblues/",
+    "isFeatured": false
+  },
+  {
+    "id": "radio--ua",
+    "name": "Радио НВ",
+    "type": "radio",
+    "streamUrl": "http://91.218.212.84:8000/radionv.mp3",
+    "logo": "https://d3e54v103j8qbb.cloudfront.net/static/designer_favicon.5ea478d03e.png",
+    "description": "news, politics",
+    "language": "Ukrainian",
+    "country": "UA",
+    "categories": [
+      "news",
+      "politics"
+    ],
+    "website": "https://radio.nv.ua/ru",
+    "isFeatured": false,
+    "color": "#4354ff"
+  },
+  {
     "id": "radio-box-japan-city-pop-jp",
     "name": "BOX : Japan City Pop - 日本のシティポップ",
     "type": "radio",
@@ -8064,6 +8037,24 @@
     ],
     "website": "https://boxradio.net/",
     "isFeatured": false
+  },
+  {
+    "id": "radio-christmas-fm-classical-carols-ie",
+    "name": "Christmas FM Classical & Carols",
+    "type": "radio",
+    "streamUrl": "https://christmasfm.cdnstream1.com/2549_64.aac",
+    "logo": "https://christmasfm.com/wp-content/uploads/cropped-cfm-hat-512x512-1-180x180.png",
+    "description": "carols, christmas, classical",
+    "language": "English",
+    "country": "IE",
+    "categories": [
+      "carols",
+      "christmas",
+      "classical"
+    ],
+    "website": "https://christmasfm.com/",
+    "isFeatured": false,
+    "color": "#b31e1d"
   },
   {
     "id": "radio-el-bahdja-dz",
@@ -8084,41 +8075,18 @@
     "color": "#bc962e"
   },
   {
-    "id": "radio-radio-romania-actualit-i-ro",
-    "name": "Radio Romania Actualități",
+    "id": "radio-gegar-muzik-fm-my",
+    "name": "GeGar Muzik FM",
     "type": "radio",
-    "streamUrl": "http://89.238.227.6:8006/;",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Logo_Radio_Rom%C3%A2nia_Actualit%C4%83%C8%9Bi_%282008%29.svg/500px-Logo_Radio_Rom%C3%A2nia_Actualit%C4%83%C8%9Bi_%282008%29.svg.png",
-    "description": "folk, news, pop, talk",
-    "language": "Romanian",
-    "country": "RO",
-    "categories": [
-      "folk",
-      "news",
-      "pop",
-      "talk"
-    ],
-    "website": "http://www.romania-actualitati.ro/",
-    "isFeatured": false,
-    "color": "#d50000"
-  },
-  {
-    "id": "radio-christmas-fm-classical-carols-ie",
-    "name": "Christmas FM Classical & Carols",
-    "type": "radio",
-    "streamUrl": "https://christmasfm.cdnstream1.com/2549_64.aac",
-    "logo": "https://christmasfm.com/wp-content/uploads/cropped-cfm-hat-512x512-1-180x180.png",
-    "description": "carols, christmas, classical",
+    "streamUrl": "https://usa3.fastcast4u.com/proxy/gegarmuzikfm?mp=/1",
+    "logo": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEie__OgjMEpFaTgcnehruvZX0UvTWmnEQr1JWK4MJ2HewULVmoSLWT_iRv8v008duMvIIvDD5a-egT6iKOSTmeXhe_Grabae9GUpgvKJBAbu6sW9_wnTRjTgvCmlom_UHeg5Hw5r5WcxCY/s72-c/received_2119351704769153.png",
+    "description": "Radio station",
     "language": "English",
-    "country": "IE",
-    "categories": [
-      "carols",
-      "christmas",
-      "classical"
-    ],
-    "website": "https://christmasfm.com/",
+    "country": "MY",
+    "categories": [],
+    "website": "http://gegarmuzikfm.blogspot.com/?m=1",
     "isFeatured": false,
-    "color": "#b31e1d"
+    "color": "#ab6314"
   },
   {
     "id": "radio-kbs-cn",
@@ -8154,21 +8122,16 @@
     "color": "#b00c8c"
   },
   {
-    "id": "radio-rfe-rl-radio-farda-cz",
-    "name": "RFE/RL Radio Farda",
+    "id": "radio-cool-fahrenheit-th",
+    "name": "Cool fahrenheit",
     "type": "radio",
-    "streamUrl": "http://rfe21.akacast.akamaistream.net/7/751/437779/v1/ibb.akacast.akamaistream.net/rfe21",
-    "logo": "http://www.radiofarda.com//Content/responsive/RFE/img/webApp/favicon.ico",
-    "description": "music, news, rfe-rl, talk",
-    "language": "Persian",
-    "country": "CZ",
-    "categories": [
-      "music",
-      "news",
-      "rfe-rl",
-      "talk"
-    ],
-    "website": "http://www.radiofarda.com/",
+    "streamUrl": "https://coolism-web3rd.cdn.byteark.com/stream/1/",
+    "logo": "http://www.coolism.net/favicon.ico",
+    "description": "Radio station",
+    "language": "Thai",
+    "country": "TH",
+    "categories": [],
+    "website": "http://www.coolism.net/",
     "isFeatured": false
   },
   {
@@ -8187,22 +8150,18 @@
     "isFeatured": false
   },
   {
-    "id": "radio-a-mississippi-blues-ca",
-    "name": "A MISSISSIPPI BLUES",
+    "id": "radio-1-fm-deep-house-radio-ch",
+    "name": "1.FM - Deep House Radio",
     "type": "radio",
-    "streamUrl": "https://cast1.torontocast.com:4450/;?type=http&nocache=1745625391",
-    "logo": "https://d1ujqdpfgkvqfi.cloudfront.net/favicon-generator/htdocs/favicons/2025-04-26/7358e7e8c2649a65c1a9d821887e32e3.ico.png",
-    "description": "blues, bluesrock, country, delta blues, guitar",
+    "streamUrl": "http://strm112.1.fm/deephouse_mobile_mp3",
+    "description": "deep house, techno",
     "language": "English",
-    "country": "CA",
+    "country": "CH",
     "categories": [
-      "blues",
-      "bluesrock",
-      "country",
-      "delta blues",
-      "guitar"
+      "deep house",
+      "techno"
     ],
-    "website": "https://radiosuitenetwork.torontocast.stream/amississippiblues/",
+    "website": "http://www.1.fm/",
     "isFeatured": false
   },
   {
@@ -8221,6 +8180,25 @@
     "website": "https://mixmix.neocities.org/fm/drama",
     "isFeatured": false,
     "color": "#0c2ba1"
+  },
+  {
+    "id": "radio-radio-romania-actualit-i-ro",
+    "name": "Radio Romania Actualități",
+    "type": "radio",
+    "streamUrl": "http://89.238.227.6:8006/;",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Logo_Radio_Rom%C3%A2nia_Actualit%C4%83%C8%9Bi_%282008%29.svg/500px-Logo_Radio_Rom%C3%A2nia_Actualit%C4%83%C8%9Bi_%282008%29.svg.png",
+    "description": "folk, news, pop, talk",
+    "language": "Romanian",
+    "country": "RO",
+    "categories": [
+      "folk",
+      "news",
+      "pop",
+      "talk"
+    ],
+    "website": "http://www.romania-actualitati.ro/",
+    "isFeatured": false,
+    "color": "#d50000"
   },
   {
     "id": "radio-digi-fm-ro",
@@ -8253,18 +8231,194 @@
     "isFeatured": false
   },
   {
-    "id": "radio-1-fm-deep-house-radio-ch",
-    "name": "1.FM - Deep House Radio",
+    "id": "radio-radio-rosak-my",
+    "name": "Radio Rosak",
     "type": "radio",
-    "streamUrl": "http://strm112.1.fm/deephouse_mobile_mp3",
-    "description": "deep house, techno",
-    "language": "English",
-    "country": "CH",
+    "streamUrl": "https://radiorosak.radioca.st/stream",
+    "description": "alternative rock, jazz, pop dance",
+    "language": "Malay",
+    "country": "MY",
     "categories": [
-      "deep house",
-      "techno"
+      "alternative rock",
+      "jazz",
+      "pop dance"
     ],
-    "website": "http://www.1.fm/",
+    "website": "http://radiorosak.com/",
+    "isFeatured": false
+  },
+  {
+    "id": "radio-caracol-radio-bogot-100-9-fm-810-am-hjgl-hjcy-prisa-radio-bogot-colombia-co",
+    "name": "Caracol Radio (Bogotá) - 100.9 FM / 810 AM - HJGL / HJCY - PRISA Radio - Bogotá, Colombia",
+    "type": "radio",
+    "streamUrl": "https://playerservices.streamtheworld.com/api/livestream-redirect/CARACOL_RADIOAAC.aac",
+    "logo": "https://caracol.com.co/pf/resources/caracol-colombia/touch-icon-ipad.png?d=174",
+    "description": "100.9 fm, 810 am, bogotá, caracol radio, combo",
+    "language": "Spanish",
+    "country": "CO",
+    "categories": [
+      "100.9 fm",
+      "810 am",
+      "bogotá",
+      "caracol radio",
+      "combo"
+    ],
+    "website": "https://caracol.com.co/",
+    "isFeatured": false,
+    "color": "#c10e16"
+  },
+  {
+    "id": "radio-891-cn",
+    "name": "891线上音乐台 高清",
+    "type": "radio",
+    "streamUrl": "https://live.fm891.net/192k.aac",
+    "logo": "https://pic.qtfm.cn/2025/1001/20251001070637.png",
+    "description": "music",
+    "language": "Chinese",
+    "country": "CN",
+    "categories": [
+      "music"
+    ],
+    "website": "https://www.fm891.net/",
+    "isFeatured": false
+  },
+  {
+    "id": "radio-radio-aswat-ma",
+    "name": "Radio Aswat",
+    "type": "radio",
+    "streamUrl": "http://broadcast.ice.infomaniak.ch/aswat-high.mp3?.mp3",
+    "logo": "http://www.radioaswat.ma/favicon.ico",
+    "description": "Radio station",
+    "language": "Arabic",
+    "country": "MA",
+    "categories": [],
+    "website": "http://www.radioaswat.ma/",
+    "isFeatured": false,
+    "color": "#177faa"
+  },
+  {
+    "id": "radio-fm-ua",
+    "name": "Хіт FM",
+    "type": "radio",
+    "streamUrl": "https://online.hitfm.ua/HitFM_HD",
+    "logo": "https://www.hitfm.ua/static/img/fav-icon/apple-icon-120x120.png",
+    "description": "pop",
+    "language": "Ukrainian",
+    "country": "UA",
+    "categories": [
+      "pop"
+    ],
+    "website": "https://www.hitfm.ua/",
+    "isFeatured": false,
+    "color": "#e42522"
+  },
+  {
+    "id": "radio-kenya1-fm-ke",
+    "name": "KENYA1 FM",
+    "type": "radio",
+    "streamUrl": "https://stream.zeno.fm/cmgkmed5u18uv",
+    "description": "comedy, music, news, talkshow",
+    "language": "Kikuyu Swahili",
+    "country": "KE",
+    "categories": [
+      "comedy",
+      "music",
+      "news",
+      "talkshow"
+    ],
+    "website": "https://stream.zeno.fm/cmgkmed5u18uv",
+    "isFeatured": false
+  },
+  {
+    "id": "radio-nuru-naiangaze-radio-tz",
+    "name": "Nuru Naiangaze Radio",
+    "type": "radio",
+    "streamUrl": "https://a2.asurahosting.com:6110/radio.mp3",
+    "logo": "https://ui-avatars.com/api/?name=Nuru+Naiangaze+Radio&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "description": "Radio station",
+    "language": "English",
+    "country": "TZ",
+    "categories": [],
+    "website": "https://a2.asurahosting.com/",
+    "isFeatured": false,
+    "color": "#1d4f92"
+  },
+  {
+    "id": "radio-on-air-church-media-tz",
+    "name": "On Air Church Media",
+    "type": "radio",
+    "streamUrl": "https://stream.zeno.fm/4a73xnfmgxuuv",
+    "logo": "https://ui-avatars.com/api/?name=On+Air+Church+Media&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "description": "Radio station",
+    "language": "English",
+    "country": "TZ",
+    "categories": [],
+    "isFeatured": false,
+    "color": "#1d4f92"
+  },
+  {
+    "id": "radio-voria-fm-tz",
+    "name": "VORIA FM",
+    "type": "radio",
+    "streamUrl": "https://radio.bravecode.net/listen/voriafm/radio.mp3",
+    "description": "community radio, gospel, music, news, storytelling",
+    "language": "English",
+    "country": "TZ",
+    "categories": [
+      "community radio",
+      "gospel",
+      "music",
+      "news",
+      "storytelling"
+    ],
+    "website": "https://voriamedia.com/",
+    "isFeatured": false
+  },
+  {
+    "id": "radio-moro-online-radio-tz",
+    "name": "Moro Online Radio",
+    "type": "radio",
+    "streamUrl": "https://stream.zeno.fm/15vv25cpg5zuv",
+    "logo": "https://ui-avatars.com/api/?name=Moro+Online+Radio&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
+    "description": "Radio station",
+    "language": "English",
+    "country": "TZ",
+    "categories": [],
+    "isFeatured": false,
+    "color": "#1d4f91"
+  },
+  {
+    "id": "radio-only-hits-k-pop-us",
+    "name": "Only Hits K-Pop",
+    "type": "radio",
+    "streamUrl": "https://kpop.onlyhit.us/play",
+    "logo": "https://cdn.onlyhitsradio.net/logo/kpop.png",
+    "description": "kpop, korean pop",
+    "language": "English",
+    "country": "US",
+    "categories": [
+      "kpop",
+      "korean pop"
+    ],
+    "website": "https://onlyhit.us/en/radio/kpop",
+    "isFeatured": false,
+    "color": "#a31761"
+  },
+  {
+    "id": "radio-rfe-rl-radio-farda-cz",
+    "name": "RFE/RL Radio Farda",
+    "type": "radio",
+    "streamUrl": "http://rfe21.akacast.akamaistream.net/7/751/437779/v1/ibb.akacast.akamaistream.net/rfe21",
+    "logo": "http://www.radiofarda.com//Content/responsive/RFE/img/webApp/favicon.ico",
+    "description": "music, news, rfe-rl, talk",
+    "language": "Persian",
+    "country": "CZ",
+    "categories": [
+      "music",
+      "news",
+      "rfe-rl",
+      "talk"
+    ],
+    "website": "http://www.radiofarda.com/",
     "isFeatured": false
   },
   {
@@ -8353,19 +8507,6 @@
     "website": "https://www.radiomaria.co.ke/",
     "isFeatured": false,
     "color": "#438cc8"
-  },
-  {
-    "id": "radio-ebony-fm-tz",
-    "name": "ebony Fm",
-    "type": "radio",
-    "streamUrl": "https://stream.zeno.fm/zedt9fv1w0hvv",
-    "logo": "https://ui-avatars.com/api/?name=ebony+Fm&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
-    "description": "Radio station",
-    "language": "English",
-    "country": "TZ",
-    "categories": [],
-    "isFeatured": false,
-    "color": "#1c4f91"
   },
   {
     "id": "radio-tamu-fm-tz",
@@ -8687,21 +8828,6 @@
       "music"
     ],
     "website": "https://stream.zeno.fm/9vrahqqfuuhvv",
-    "isFeatured": false
-  },
-  {
-    "id": "radio-891-cn",
-    "name": "891线上音乐台 高清",
-    "type": "radio",
-    "streamUrl": "https://live.fm891.net/192k.aac",
-    "logo": "https://pic.qtfm.cn/2025/1001/20251001070637.png",
-    "description": "music",
-    "language": "Chinese",
-    "country": "CN",
-    "categories": [
-      "music"
-    ],
-    "website": "https://www.fm891.net/",
     "isFeatured": false
   },
   {
@@ -9131,19 +9257,6 @@
     "color": "#e72d36"
   },
   {
-    "id": "radio-street-one-radio-tz",
-    "name": "Street One Radio",
-    "type": "radio",
-    "streamUrl": "https://listen.openstream.co/5234/audio",
-    "logo": "https://ui-avatars.com/api/?name=Street+One+Radio&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
-    "description": "Radio station",
-    "language": "English",
-    "country": "TZ",
-    "categories": [],
-    "isFeatured": false,
-    "color": "#1d4f91"
-  },
-  {
     "id": "radio-chili-radio-thailand-th",
     "name": "Chili Radio Thailand",
     "type": "radio",
@@ -9177,19 +9290,6 @@
     "website": "https://great93.jimdofree.com/",
     "isFeatured": false,
     "color": "#42c7e2"
-  },
-  {
-    "id": "radio-mbingu-duniani-fm-tz",
-    "name": "Mbingu Duniani Fm",
-    "type": "radio",
-    "streamUrl": "https://stream.zeno.fm/sx1rtiepnwitv",
-    "logo": "https://ui-avatars.com/api/?name=Mbingu+Duniani+Fm&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
-    "description": "Radio station",
-    "language": "English",
-    "country": "TZ",
-    "categories": [],
-    "isFeatured": false,
-    "color": "#1d4f92"
   },
   {
     "id": "radio-bons-tempos-fm-br",
@@ -9524,22 +9624,6 @@
     "isFeatured": false
   },
   {
-    "id": "radio-fm-ua",
-    "name": "Хіт FM",
-    "type": "radio",
-    "streamUrl": "https://online.hitfm.ua/HitFM_HD",
-    "logo": "https://www.hitfm.ua/static/img/fav-icon/apple-icon-120x120.png",
-    "description": "pop",
-    "language": "Ukrainian",
-    "country": "UA",
-    "categories": [
-      "pop"
-    ],
-    "website": "https://www.hitfm.ua/",
-    "isFeatured": false,
-    "color": "#e42522"
-  },
-  {
     "id": "radio-feel-jah-ke",
     "name": "FEEL JAH",
     "type": "radio",
@@ -9604,34 +9688,6 @@
     "country": "KR",
     "categories": [],
     "isFeatured": false
-  },
-  {
-    "id": "radio-habari-njema-radio-tz",
-    "name": "Habari Njema Radio",
-    "type": "radio",
-    "streamUrl": "https://uk4-vn.mixstream.net/8084/listen.mp3",
-    "logo": "https://ui-avatars.com/api/?name=Habari+Njema+Radio&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
-    "description": "Radio station",
-    "language": "English",
-    "country": "TZ",
-    "categories": [],
-    "website": "https://uk4-vn.mixstream.net/",
-    "isFeatured": false,
-    "color": "#1c4e91"
-  },
-  {
-    "id": "radio-radio-aswat-ma",
-    "name": "Radio Aswat",
-    "type": "radio",
-    "streamUrl": "http://broadcast.ice.infomaniak.ch/aswat-high.mp3?.mp3",
-    "logo": "http://www.radioaswat.ma/favicon.ico",
-    "description": "Radio station",
-    "language": "Arabic",
-    "country": "MA",
-    "categories": [],
-    "website": "http://www.radioaswat.ma/",
-    "isFeatured": false,
-    "color": "#177faa"
   },
   {
     "id": "radio-hum-fm-106-2-pk",
@@ -10134,19 +10190,6 @@
     "categories": [],
     "isFeatured": false,
     "color": "#1c4f91"
-  },
-  {
-    "id": "radio-sulwe-fm-ke",
-    "name": "Sulwe FM",
-    "type": "radio",
-    "streamUrl": "https://sulwefm-atunwadigital.streamguys1.com/sulwefm",
-    "logo": "https://ui-avatars.com/api/?name=Sulwe+FM&background=1d4f91&color=fff&size=128&format=png&rounded=true&bold=true",
-    "description": "africa, ke, kenya",
-    "language": "English",
-    "country": "KE",
-    "categories": [],
-    "isFeatured": false,
-    "color": "#1d4f91"
   },
   {
     "id": "radio-radio-safina-ke",
@@ -12142,25 +12185,6 @@
     "isFeatured": false
   },
   {
-    "id": "radio-christmas-vinyl-hd-us",
-    "name": "Christmas Vinyl HD",
-    "type": "radio",
-    "streamUrl": "https://icecast.walmradio.com:8443/christmas",
-    "logo": "https://icecast.walmradio.com:8443/christmas.png",
-    "description": "christian, christmas, easy listening, hd, holiday",
-    "language": "English",
-    "country": "US",
-    "categories": [
-      "christian",
-      "christmas",
-      "easy listening",
-      "holiday"
-    ],
-    "website": "https://walmradio.com/christmas",
-    "isFeatured": false,
-    "color": "#fcea05"
-  },
-  {
     "id": "radio-radio-mirchi-hindi-in",
     "name": "Radio Mirchi Hindi",
     "type": "radio",
@@ -12955,18 +12979,6 @@
     "country": "ZA",
     "categories": [],
     "website": "https://www.ukhozifm.co.za/",
-    "isFeatured": false
-  },
-  {
-    "id": "radio-korean-city-pop-kr",
-    "name": "Korean city pop",
-    "type": "radio",
-    "streamUrl": "http://65.21.61.215:8000/citypoptwo",
-    "description": "Radio station",
-    "language": "English",
-    "country": "KR",
-    "categories": [],
-    "website": "http://ntv.de/",
     "isFeatured": false
   },
   {
